@@ -20,19 +20,32 @@ jobs:
       - name: Accept all SDK licenses
         run: |
           yes | sdkmanager --licenses > /dev/null 2>&1 || true
-      - run: |
+      - name: Build web assets and Capacitor
+        run: |
+          rm -rf app_src
           mkdir -p app_src/www
-          if [ -f index.html ]; then
-            cp index.html app_src/www/index.html
-          else
-            echo "<h1>HuSo</h1>" > app_src/www/index.html
-          fi
+          cp index.html app_src/www/index.html
           cd app_src
-          npm init -y
-          npm install --no-audit --no-fund @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init HuSo com.huso.app --web-dir www
+          cat <<'EOF' > package.json
+          {
+            "name": "huso",
+            "version": "1.0.0",
+            "dependencies": {
+              "@capacitor/core": "^6.0.0",
+              "@capacitor/cli": "^6.0.0",
+              "@capacitor/android": "^6.0.0"
+            }
+          }
+          EOF
+          npm install --no-audit --no-fund
+          cat <<'EOF' > capacitor.config.json
+          {
+            "appId": "com.huso.app",
+            "appName": "HuSo",
+            "webDir": "www"
+          }
+          EOF
           npx cap add android
-          npx cap copy android
           npx cap sync android
       - name: Apply HuSo app icon
         run: |
@@ -75,7 +88,8 @@ jobs:
               resized.save(os.path.join(out_dir, "ic_launcher_foreground.png"))
           EOF
           fi
-      - run: |
+      - name: Assemble debug APK
+        run: |
           cd app_src/android
           chmod +x gradlew
           ./gradlew assembleDebug
