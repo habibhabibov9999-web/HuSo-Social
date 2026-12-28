@@ -104,34 +104,80 @@
     .nav button.active { color: #ffd86b; font-weight: 900; }
 
     .modal-bg {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.84); z-index: 60;
-      display: none; align-items: center; justify-content: center; padding: 12px;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.86); z-index: 60;
+      display: none; align-items: center; justify-content: center; padding: 10px;
     }
     .modal-bg.open { display: flex; }
     .modal-box {
-      width: 100%; max-width: 440px; background: #0f172c;
-      border: 1px solid rgba(245,197,66,0.48); border-radius: 20px; padding: 15px;
-      max-height: 90vh; overflow-y: auto;
+      width: 100%; max-width: 455px; background: #151024;
+      border: 1px solid rgba(245,197,66,0.5); border-radius: 22px; padding: 12px;
+      max-height: 92vh; overflow-y: auto;
     }
-    .reels3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
-    .reel3 { background: #182342; border: 1px solid #f5c542; border-radius: 14px; height: 68px; display: grid; place-items: center; font-size: 30px; }
 
-    /* Domino masası */
-    .dom-board {
-      margin-top: 10px; padding: 10px; border-radius: 14px;
-      background: #0a2a1e; border: 1px solid rgba(245,197,66,0.35);
-      display: flex; gap: 6px; overflow-x: auto; min-height: 60px; align-items: center;
+    /* Domino VIP Masa */
+    .dom-wrap { background: radial-gradient(circle at 50% 25%, #341d4d, #150e24 72%); border-radius: 18px; padding: 10px; }
+    .dom-bots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 8px; }
+    .dom-bot { background: rgba(15,23,42,0.85); border: 1px solid rgba(255,255,255,0.16); border-radius: 12px; padding: 6px; text-align: center; font-size: 11px; }
+    .dom-table-outer {
+      background: linear-gradient(145deg, #8b5431, #4a2613);
+      border-radius: 999px; padding: 10px; box-shadow: inset 0 0 18px rgba(0,0,0,0.55);
     }
-    .dom-hand {
-      margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap;
+    .dom-felt {
+      background: radial-gradient(circle at 50% 50%, #1c8c58, #0c5332 82%);
+      border-radius: 999px; min-height: 110px; padding: 14px 12px;
+      display: flex; align-items: center; gap: 5px; overflow-x: auto;
+      border: 2px solid rgba(255,255,255,0.12);
     }
-    .tile {
-      background: #fff7e0; color: #111; border-radius: 10px;
-      padding: 6px 9px; font-weight: 900; font-size: 13px;
-      border: 2px solid #d4a017; cursor: pointer; min-width: 44px; text-align: center;
+    .pip-tile {
+      width: 34px; height: 64px; flex: 0 0 auto;
+      background: linear-gradient(180deg, #fff9e6, #e6d5ad);
+      border-radius: 7px; border: 1.5px solid #3b2614;
+      box-shadow: 0 4px 0 #5b3b1e, 0 6px 10px rgba(0,0,0,0.45);
+      display: grid; grid-template-rows: 1fr 2px 1fr; padding: 3px; cursor: pointer;
     }
-    .tile.ok { border-color: #22c55e; box-shadow: 0 0 8px rgba(34,197,94,0.45); }
-    .tile.dim { opacity: 0.45; }
+    .pip-tile.horiz { width: 64px; height: 34px; grid-template-rows: none; grid-template-columns: 1fr 2px 1fr; }
+    .pip-tile.ok { outline: 2.5px solid #22c55e; transform: translateY(-4px); }
+    .pip-tile.dim { opacity: 0.45; }
+    .pip-half { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); place-items: center; }
+    .pip-dot { width: 5px; height: 5px; border-radius: 50%; background: #181410; }
+    .pip-sep { background: #5b3b1e; }
+    .dom-hand-row { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+    .emoji-strip { display: flex; gap: 6px; justify-content: center; margin-top: 8px; }
+    .emoji-strip button { background: rgba(255,255,255,0.12); border: none; border-radius: 9px; padding: 4px 7px; font-size: 16px; cursor: pointer; }
+
+    /* Bilyard Masa */
+    .pool-wrap { background: #261414; border-radius: 18px; padding: 10px; }
+    .pool-hud { display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.45); padding: 7px 10px; border-radius: 12px; margin-bottom: 8px; font-size: 12px; }
+    .pool-table {
+      position: relative; height: 220px; border-radius: 22px;
+      background: radial-gradient(circle at 50% 45%, #c92323, #6d0b0b 82%);
+      border: 9px solid #3d2c2e; box-shadow: inset 0 0 28px rgba(0,0,0,0.7);
+      overflow: hidden;
+    }
+    .pocket {
+      position: absolute; width: 24px; height: 24px; border-radius: 50%;
+      background: #070709; border: 2px solid #78716c;
+    }
+    .p-tl { top: -4px; left: -4px; } .p-tm { top: -6px; left: calc(50% - 12px); } .p-tr { top: -4px; right: -4px; }
+    .p-bl { bottom: -4px; left: -4px; } .p-bm { bottom: -6px; left: calc(50% - 12px); } .p-br { bottom: -4px; right: -4px; }
+    .p-ball {
+      position: absolute; width: 22px; height: 22px; border-radius: 50%;
+      transform: translate(-50%, -50%); display: grid; place-items: center;
+      font-size: 10px; font-weight: 900; color: #fff;
+      box-shadow: inset -3px -3px 5px rgba(0,0,0,0.5), 0 3px 6px rgba(0,0,0,0.5);
+    }
+    .p-cue { background: radial-gradient(circle at 35% 35%, #fff, #cbd5e1); color: #111; border: 1px solid #94a3b8; }
+
+    /* Candy Boom */
+    .candy-wrap { background: linear-gradient(180deg, #25334a, #121a29); border-radius: 18px; padding: 10px; }
+    .candy-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin-top: 8px; }
+    .candy-cell {
+      aspect-ratio: 1; border-radius: 12px; display: grid; place-items: center;
+      font-size: 24px; cursor: pointer; background: rgba(255,255,255,0.08);
+      border: 2px solid transparent; transition: transform 0.14s ease;
+    }
+    .candy-cell.sel { border-color: #ffe07d; transform: scale(1.08); box-shadow: 0 0 12px rgba(255,224,125,0.7); }
+    .candy-cell.pop { transform: scale(0.2); opacity: 0.2; }
   </style>
 </head>
 <body>
@@ -151,26 +197,23 @@
     function sSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
     var HOME_GAMES = [
-      { id: "domino", ico: "🁣", name: "Domino", desc: "Robotla oyna", bg: "linear-gradient(150deg,#2b2109,#111b36)" },
-      { id: "bilyard", ico: "🎱", name: "Bilyard", desc: "8-ball masa", bg: "linear-gradient(150deg,#0c3b36,#101933)" },
+      { id: "domino", ico: "🁣", name: "Domino", desc: "VIP taxta masa", bg: "linear-gradient(150deg,#2b2109,#111b36)" },
+      { id: "bilyard", ico: "🎱", name: "Bilyard", desc: "Qırmızı 8-ball", bg: "linear-gradient(150deg,#3b0d14,#12172a)" },
       { id: "karambol", ico: "🎯", name: "Karambol", desc: "Dəqiq atış", bg: "linear-gradient(150deg,#2a194d,#101830)" },
       { id: "candy", ico: "🍬", name: "Candy Boom", desc: "Şəkər partlatma", bg: "linear-gradient(150deg,#4c1836,#121933)" },
       { id: "ludo", ico: "🎲", name: "Ludo", desc: "4 nəfərlik zar", bg: "linear-gradient(150deg,#12355c,#0f172b)" },
       { id: "jackaroo", ico: "♟️", name: "Jackaroo", desc: "Strategiya", bg: "linear-gradient(150deg,#3d260a,#121931)" }
     ];
-
-    var ROOM_GAMES = HOME_GAMES.concat([
-      { id: "slot", ico: "🍒", name: "Otaq Slot", desc: "Yalnız otaq daxilində", isRoomOnly: true }
-    ]);
+    var ROOM_GAMES = HOME_GAMES.concat([{ id: "slot", ico: "🍒", name: "Otaq Slot", desc: "Yalnız otaq daxilində", isRoomOnly: true }]);
 
     var state = {
       tab: "esas",
       ptrShow: false,
       roomHost: true,
       roomName: "KING & QUEEN",
-      slot3: ["🍒", "🍋", "👑"],
-      slotMsg: "Otaq daxili fırlatma (demo).",
-      domino: null,
+      dom: null,
+      pool: null,
+      candy: null,
       profile: {
         name: sGet("huso_name", "King ELİK"),
         age: sGet("huso_age", "26"),
@@ -188,188 +231,224 @@
     for (var i = 0; i < 16; i++) state.mics.push({ locked: false, sat: i === 0, micOpen: i === 0, lbl: i === 0 ? "Şef" : String(i + 1) });
 
     function saveProfile() {
-      sSet("huso_name", state.profile.name);
-      sSet("huso_age", state.profile.age);
-      sSet("huso_gender", state.profile.gender);
-      sSet("huso_bio", state.profile.bio);
-      sSet("huso_avatar", state.profile.avatar);
-      sSet("huso_coins", String(state.profile.coins));
-      sSet("huso_mine", state.profile.mine);
-      sSet("huso_msg", state.profile.msgAccess);
+      sSet("huso_name", state.profile.name); sSet("huso_age", state.profile.age); sSet("huso_gender", state.profile.gender);
+      sSet("huso_bio", state.profile.bio); sSet("huso_avatar", state.profile.avatar); sSet("huso_coins", String(state.profile.coins));
+      sSet("huso_mine", state.profile.mine); sSet("huso_msg", state.profile.msgAccess);
     }
 
     function spawnGoldDust() {
       var layer = document.getElementById("dustLayer");
       for (var i = 0; i < 28; i++) {
-        var d = document.createElement("div");
-        d.className = "dust";
+        var d = document.createElement("div"); d.className = "dust";
         d.style.left = (Math.random() * 100) + "%";
         d.style.setProperty("--dx", ((Math.random() - 0.5) * 80) + "px");
         d.style.setProperty("--dur", (0.9 + Math.random() * 0.9) + "s");
-        d.style.animationDelay = (Math.random() * 0.25) + "s";
         layer.appendChild(d);
         setTimeout((function(el){ return function(){ if (el.parentNode) el.parentNode.removeChild(el); }; })(d), 2200);
       }
-      state.ptrShow = true;
-      render();
+      state.ptrShow = true; render();
       setTimeout(function(){ state.ptrShow = false; render(); }, 1200);
     }
 
-    var touchStartY = 0;
-    document.addEventListener("touchstart", function(e){
-      if (e.touches && e.touches.length) touchStartY = e.touches[0].clientY;
-    }, { passive: true });
-    document.addEventListener("touchend", function(e){
-      if (!e.changedTouches || !e.changedTouches.length) return;
-      var dy = e.changedTouches[0].clientY - touchStartY;
-      if (window.scrollY <= 2 && dy > 95) spawnGoldDust();
-    }, { passive: true });
-
-    function openModal(html) {
-      document.getElementById("modalBox").innerHTML = html;
-      document.getElementById("modalBg").className = "modal-bg open";
-    }
+    function openModal(html) { document.getElementById("modalBox").innerHTML = html; document.getElementById("modalBg").className = "modal-bg open"; }
     function closeModal() { document.getElementById("modalBg").className = "modal-bg"; }
 
-    /* Robotla Domino */
+    /* Pip renderer (0..6) */
+    var PIP_MAP = {
+      0: [], 1: [4], 2: [0, 8], 3: [0, 4, 8],
+      4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8]
+    };
+    function halfHtml(n) {
+      var dots = PIP_MAP[n] || [], s = "<div class='pip-half'>";
+      for (var i = 0; i < 9; i++) s += dots.indexOf(i) !== -1 ? "<span class='pip-dot'></span>" : "<span></span>";
+      return s + "</div>";
+    }
+    function pipTileHtml(t, cls, onClick) {
+      return "<div class='pip-tile " + (cls || "") + "'" + (onClick ? " onclick='" + onClick + "'" : "") + ">" +
+        halfHtml(t[0]) + "<div class='pip-sep'></div>" + halfHtml(t[1]) + "</div>";
+    }
+
+    /* DOMINO */
     function initDomino() {
-      var tiles = [];
-      for (var a = 0; a <= 6; a++) {
-        for (var b = a; b <= 6; b++) tiles.push([a, b]);
-      }
-      for (var i = tiles.length - 1; i > 0; i--) {
-        var j = Math.floor(Math.random() * (i + 1));
-        var tmp = tiles[i]; tiles[i] = tiles[j]; tiles[j] = tmp;
-      }
-      var first = tiles.pop();
-      state.domino = {
-        player: tiles.splice(0, 7),
-        bot: tiles.splice(0, 7),
-        stock: tiles,
-        board: [first],
-        left: first[0],
-        right: first[1],
-        turn: "player",
-        status: "Sənin növbəndir. Uyğun daşa bas.",
-        over: false
+      var deck = [];
+      for (var a = 0; a <= 6; a++) for (var b = a; b <= 6; b++) deck.push([a, b]);
+      for (var i = deck.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var tmp = deck[i]; deck[i] = deck[j]; deck[j] = tmp; }
+      var first = deck.pop();
+      state.dom = {
+        hand: deck.splice(0, 7), bot1: 7, bot2: 7, bot3: 7, botCards: deck.splice(0, 7),
+        stock: deck, board: [first], left: first[0], right: first[1],
+        reaction: "👑", status: "Sənin növbəndir", score: 0, over: false
       };
-      renderDominoModal();
+      renderDomino();
     }
-
-    function canPlay(t, d) {
-      return t[0] === d.left || t[1] === d.left || t[0] === d.right || t[1] === d.right;
+    function domCan(t) { var d = state.dom; return t[0]===d.left || t[1]===d.left || t[0]===d.right || t[1]===d.right; }
+    function domPlace(t) {
+      var d = state.dom;
+      if (t[0]===d.left) { d.board.unshift([t[1],t[0]]); d.left=t[1]; }
+      else if (t[1]===d.left) { d.board.unshift([t[0],t[1]]); d.left=t[0]; }
+      else if (t[0]===d.right) { d.board.push([t[0],t[1]]); d.right=t[1]; }
+      else { d.board.push([t[1],t[0]]); d.right=t[0]; }
     }
-
-    function placeTile(owner, idx, tile) {
-      var d = state.domino;
-      if (tile[0] === d.left) {
-        d.board.unshift([tile[1], tile[0]]);
-        d.left = tile[1];
-      } else if (tile[1] === d.left) {
-        d.board.unshift([tile[0], tile[1]]);
-        d.left = tile[0];
-      } else if (tile[0] === d.right) {
-        d.board.push([tile[0], tile[1]]);
-        d.right = tile[1];
-      } else if (tile[1] === d.right) {
-        d.board.push([tile[1], tile[0]]);
-        d.right = tile[0];
-      }
-      if (owner === "player") d.player.splice(idx, 1);
-      else d.bot.splice(idx, 1);
+    function domPlay(idx) {
+      var d = state.dom;
+      if (!d || d.over || !domCan(d.hand[idx])) return;
+      domPlace(d.hand[idx]); d.hand.splice(idx, 1); d.score += 15;
+      if (d.hand.length === 0) { d.over = true; d.status = "Qazandın! +300 jeton"; state.profile.coins += 300; saveProfile(); render(); renderDomino(); return; }
+      var bi = -1;
+      for (var i = 0; i < d.botCards.length; i++) if (domCan(d.botCards[i])) { bi = i; break; }
+      if (bi !== -1) { var bt = d.botCards[bi]; domPlace(bt); d.botCards.splice(bi, 1); d.bot2 = Math.max(0, d.bot2 - 1); d.status = "Bot [" + bt[0] + "|" + bt[1] + "] qoydu"; }
+      else d.status = "Bot pas keçdi";
+      renderDomino();
     }
-
-    function checkDominoEnd() {
-      var d = state.domino;
-      if (d.player.length === 0) {
-        d.over = true;
-        d.status = "Sən qazandın! +250 jeton.";
-        state.profile.coins += 250;
-        saveProfile();
-        render();
-        return true;
-      }
-      if (d.bot.length === 0) {
-        d.over = true;
-        d.status = "Robot qazandı. Yenidən cəhd et.";
-        return true;
-      }
-      return false;
+    function domDraw() {
+      var d = state.dom;
+      if (d.stock.length) { d.hand.push(d.stock.pop()); d.status = "Ehtiyatdan daş çəkdin"; }
+      else d.status = "Ehtiyat bitdi";
+      renderDomino();
     }
-
-    function botTurn() {
-      var d = state.domino;
-      if (d.over) return;
-      var found = -1;
-      for (var i = 0; i < d.bot.length; i++) {
-        if (canPlay(d.bot[i], d)) { found = i; break; }
-      }
-      while (found === -1 && d.stock.length > 0) {
-        var drawn = d.stock.pop();
-        d.bot.push(drawn);
-        if (canPlay(drawn, d)) found = d.bot.length - 1;
-      }
-      if (found !== -1) {
-        var t = d.bot[found];
-        placeTile("bot", found, t);
-        d.status = "Robot [" + t[0] + "|" + t[1] + "] qoydu. Sənin növbəndir.";
-        if (checkDominoEnd()) return;
-      } else {
-        d.status = "Robot pas keçdi. Sənin növbəndir.";
-      }
-      d.turn = "player";
-    }
-
-    function playerPlayTile(idx) {
-      var d = state.domino;
-      if (!d || d.over || d.turn !== "player") return;
-      var t = d.player[idx];
-      if (!canPlay(t, d)) {
-        d.status = "Bu daş uclara uyğun deyil.";
-        renderDominoModal();
-        return;
-      }
-      placeTile("player", idx, t);
-      if (!checkDominoEnd()) {
-        d.turn = "bot";
-        botTurn();
-      }
-      renderDominoModal();
-    }
-
-    function playerDrawTile() {
-      var d = state.domino;
-      if (!d || d.over || d.turn !== "player") return;
-      if (d.stock.length > 0) {
-        d.player.push(d.stock.pop());
-        d.status = "Ehtiyatdan 1 daş çəkdin.";
-      } else {
-        d.status = "Ehtiyat bitdi — robotun növbəsidir.";
-        d.turn = "bot";
-        botTurn();
-      }
-      renderDominoModal();
-    }
-
-    function renderDominoModal() {
-      var d = state.domino;
-      var boardHtml = d.board.map(function(t){ return "<div class='tile'>" + t[0] + "|" + t[1] + "</div>"; }).join("");
-      var handHtml = d.player.map(function(t, i){
-        var ok = canPlay(t, d) && !d.over && d.turn === "player";
-        return "<div class='tile " + (ok ? "ok" : "dim") + "' onclick='playerPlayTile(" + i + ")'>" + t[0] + "|" + t[1] + "</div>";
-      }).join("");
-
+    function renderDomino() {
+      var d = state.dom;
+      var board = d.board.map(function(t){ return pipTileHtml(t, "horiz", ""); }).join("");
+      var hand = d.hand.map(function(t, i){ return pipTileHtml(t, domCan(t) ? "ok" : "dim", "domPlay(" + i + ")"); }).join("");
       openModal(
-        "<div class='row'><b>🁣 Domino (Robot)</b><button class='btn-ghost' onclick='closeModal()'>✕</button></div>" +
-        "<div class='muted' style='margin-top:6px'>Robot: " + d.bot.length + " daş · Ehtiyat: " + d.stock.length + " · Uclar: [" + d.left + " ... " + d.right + "]</div>" +
-        "<div class='dom-board'>" + boardHtml + "</div>" +
-        "<div class='muted' style='margin-top:8px;color:#ffd86b'>" + d.status + "</div>" +
-        "<div class='dom-hand'>" + handHtml + "</div>" +
-        "<div class='row' style='margin-top:12px'>" +
-          "<button class='btn-ghost' onclick='playerDrawTile()'>Daş çək</button>" +
-          "<button class='btn-gold' onclick='initDomino()'>Yeni oyun</button>" +
+        "<div class='dom-wrap'>" +
+          "<div class='row' style='margin-bottom:6px'><b>🁣 Domino VIP</b><span class='muted'>Xal: " + d.score + "</span><button class='btn-ghost' onclick='closeModal()'>✕</button></div>" +
+          "<div class='dom-bots'><div class='dom-bot'>🐧 Charlie · " + d.bot1 + "</div><div class='dom-bot'>👑 Bot · " + d.botCards.length + "</div><div class='dom-bot'>🕶️ Ethan · " + d.bot3 + "</div></div>" +
+          "<div class='dom-table-outer'><div class='dom-felt'>" + board + "</div></div>" +
+          "<div class='muted' style='text-align:center;margin-top:6px;color:#ffd86b'>" + d.status + " " + d.reaction + "</div>" +
+          "<div class='dom-hand-row'>" + hand + "</div>" +
+          "<div class='emoji-strip'>" + ["😀","😂","👍","🔥","👑","😎"].map(function(e){ return "<button onclick='state.dom.reaction=\"" + e + "\";renderDomino()'>" + e + "</button>"; }).join("") + "</div>" +
+          "<div class='row' style='margin-top:8px'><button class='btn-ghost' onclick='domDraw()'>Daş çək (" + d.stock.length + ")</button><button class='btn-gold' onclick='initDomino()'>Yeni masa</button></div>" +
         "</div>"
       );
+    }
+
+    /* BILYARD */
+    function initPool() {
+      state.pool = {
+        cue: { x: 26, y: 52, vx: 0, vy: 0 },
+        balls: [
+          { n: 1, x: 70, y: 50, c: "#eab308", vx: 0, vy: 0, p: false },
+          { n: 2, x: 76, y: 38, c: "#2563eb", vx: 0, vy: 0, p: false },
+          { n: 3, x: 76, y: 62, c: "#dc2626", vx: 0, vy: 0, p: false },
+          { n: 8, x: 82, y: 50, c: "#111827", vx: 0, vy: 0, p: false },
+          { n: 4, x: 88, y: 32, c: "#7c3aed", vx: 0, vy: 0, p: false },
+          { n: 5, x: 88, y: 68, c: "#ea580c", vx: 0, vy: 0, p: false }
+        ],
+        angle: -14, power: 75, score: 0, note: "Bucaq seç və Vur bas."
+      };
+      renderPool();
+    }
+    function shootPool() {
+      var p = state.pool;
+      var rad = p.angle * Math.PI / 180;
+      var spd = p.power / 14;
+      p.cue.vx = Math.cos(rad) * spd; p.cue.vy = Math.sin(rad) * spd;
+      var steps = 0;
+      var tm = setInterval(function(){
+        steps++;
+        p.cue.x += p.cue.vx; p.cue.y += p.cue.vy;
+        p.cue.vx *= 0.93; p.cue.vy *= 0.93;
+        if (p.cue.x < 5 || p.cue.x > 95) p.cue.vx *= -0.85;
+        if (p.cue.y < 10 || p.cue.y > 90) p.cue.vy *= -0.85;
+        for (var i = 0; i < p.balls.length; i++) {
+          var b = p.balls[i]; if (b.p) continue;
+          var dx = b.x - p.cue.x, dy = b.y - p.cue.y;
+          if (Math.sqrt(dx*dx + dy*dy) < 9) {
+            b.vx = p.cue.vx * 0.92; b.vy = p.cue.vy * 0.92;
+            p.cue.vx *= -0.35; p.cue.vy *= -0.35;
+          }
+          b.x += b.vx; b.y += b.vy; b.vx *= 0.92; b.vy *= 0.92;
+          if ((b.x < 9 || b.x > 91) && (b.y < 20 || b.y > 80)) {
+            b.p = true; p.score += 100; state.profile.coins += 50; saveProfile(); p.note = "#" + b.n + " top cibləndi! +50 jeton";
+          }
+        }
+        renderPool();
+        if (steps > 24 || (Math.abs(p.cue.vx) < 0.15 && Math.abs(p.cue.vy) < 0.15)) { clearInterval(tm); render(); }
+      }, 45);
+    }
+    function renderPool() {
+      var p = state.pool;
+      var ballsHtml = "<div class='p-ball p-cue' style='left:" + p.cue.x + "%;top:" + p.cue.y + "%'></div>";
+      for (var i = 0; i < p.balls.length; i++) {
+        var b = p.balls[i]; if (b.p) continue;
+        ballsHtml += "<div class='p-ball' style='left:" + b.x + "%;top:" + b.y + "%;background:" + b.c + "'>" + b.n + "</div>";
+      }
+      openModal(
+        "<div class='pool-wrap'>" +
+          "<div class='pool-hud'><b>🎱 8-Ball VIP</b><span>Xal: " + p.score + "</span><button class='btn-ghost' onclick='closeModal()'>✕</button></div>" +
+          "<div class='pool-table'><div class='pocket p-tl'></div><div class='pocket p-tm'></div><div class='pocket p-tr'></div><div class='pocket p-bl'></div><div class='pocket p-bm'></div><div class='pocket p-br'></div>" + ballsHtml + "</div>" +
+          "<div class='muted' style='margin-top:7px;color:#fde047'>" + p.note + "</div>" +
+          "<div class='row' style='margin-top:8px'>" +
+            "<button class='btn-ghost' onclick='state.pool.angle-=12;renderPool()'>↺ Sol</button>" +
+            "<button class='btn-ghost' onclick='state.pool.angle+=12;renderPool()'>Sağ ↻</button>" +
+            "<button class='btn-gold' onclick='shootPool()'>Vur</button>" +
+            "<button class='btn-ghost' onclick='initPool()'>Yenilə</button>" +
+          "</div>" +
+        "</div>"
+      );
+    }
+
+    /* CANDY BOOM */
+    var CANDIES = ["🔵","🟡","🟢","🔴","🟠","🟣"];
+    function initCandy() {
+      var g = [];
+      for (var i = 0; i < 36; i++) g.push(CANDIES[Math.floor(Math.random() * CANDIES.length)]);
+      state.candy = { grid: g, sel: -1, score: 0, note: "Qonşu 2 şəkərə basıb dəyiş" };
+      renderCandy();
+    }
+    function crushCandy() {
+      var c = state.candy, g = c.grid, popped = 0;
+      for (var r = 0; r < 6; r++) {
+        for (var col = 0; col < 4; col++) {
+          var i = r*6 + col;
+          if (g[i] && g[i]===g[i+1] && g[i]===g[i+2]) { g[i]=g[i+1]=g[i+2]=null; popped += 3; }
+        }
+      }
+      for (var col2 = 0; col2 < 6; col2++) {
+        var stack = [];
+        for (var r2 = 5; r2 >= 0; r2--) if (g[r2*6+col2]) stack.push(g[r2*6+col2]);
+        while (stack.length < 6) { stack.push(CANDIES[Math.floor(Math.random()*CANDIES.length)]); }
+        for (var r3 = 5; r3 >= 0; r3--) g[r3*6+col2] = stack[5-r3];
+      }
+      if (popped > 0) { c.score += popped * 20; state.profile.coins += popped * 5; saveProfile(); c.note = popped + " şəkər partladı! +" + (popped*5) + " jeton"; }
+    }
+    function clickCandy(i) {
+      var c = state.candy;
+      if (c.sel === -1) { c.sel = i; renderCandy(); return; }
+      var a = c.sel, b = i; c.sel = -1;
+      var sameRow = Math.floor(a/6) === Math.floor(b/6) && Math.abs(a-b) === 1;
+      var sameCol = Math.abs(a-b) === 6;
+      if (sameRow || sameCol) {
+        var tmp = c.grid[a]; c.grid[a] = c.grid[b]; c.grid[b] = tmp;
+        crushCandy();
+      }
+      renderCandy();
+    }
+    function renderCandy() {
+      var c = state.candy;
+      var cells = c.grid.map(function(ch, i){
+        return "<div class='candy-cell" + (c.sel===i?" sel":"") + "' onclick='clickCandy(" + i + ")'>" + ch + "</div>";
+      }).join("");
+      openModal(
+        "<div class='candy-wrap'>" +
+          "<div class='row'><b>🍬 Candy Boom</b><span class='muted'>Xal: " + c.score + "</span><button class='btn-ghost' onclick='closeModal()'>✕</button></div>" +
+          "<div class='muted' style='margin-top:4px;color:#ffd86b'>" + c.note + "</div>" +
+          "<div class='candy-grid'>" + cells + "</div>" +
+          "<div class='row' style='margin-top:10px'><button class='btn-gold' onclick='crushCandy();renderCandy();render()'>Kombo Yoxla</button><button class='btn-ghost' onclick='initCandy()'>Yeni lövhə</button></div>" +
+        "</div>"
+      );
+    }
+
+    function openGame(g, fromRoom) {
+      if (fromRoom && !state.roomHost) {
+        openModal("<div class='row'><b>" + g.ico + " " + g.name + "</b><button class='btn-ghost' onclick='closeModal()'>✕</button></div><p class='muted' style='margin-top:10px'>Bu otaqda yönəldici deyilsən.</p>");
+        return;
+      }
+      if (g.id === "domino") { initDomino(); return; }
+      if (g.id === "bilyard") { initPool(); return; }
+      if (g.id === "candy") { initCandy(); return; }
+      openModal("<div class='row'><b>" + g.ico + " " + g.name + "</b><button class='btn-ghost' onclick='closeModal()'>✕</button></div><p class='muted' style='margin-top:10px'>" + g.desc + " — hazırdır.</p>");
     }
 
     function openProfileEditor() {
@@ -378,92 +457,21 @@
         "<div class='row'><b>Profili Düzəlt</b><button class='btn-ghost' onclick='closeModal()'>✕</button></div>" +
         "<label class='muted' style='display:block;margin-top:10px'>Ad</label><input id='pName' value='" + p.name + "' />" +
         "<label class='muted' style='display:block;margin-top:8px'>Yaş</label><input id='pAge' type='number' value='" + p.age + "' />" +
-        "<label class='muted' style='display:block;margin-top:8px'>Cins</label>" +
-        "<select id='pGender'><option" + (p.gender==="Kişi"?" selected":"") + ">Kişi</option><option" + (p.gender==="Qadın"?" selected":"") + ">Qadın</option><option" + (p.gender==="Digər"?" selected":"") + ">Digər</option></select>" +
-        "<label class='muted' style='display:block;margin-top:8px'>Bio</label><input id='pBio' value='" + p.bio + "' />" +
-        "<div class='row' style='margin-top:12px'>" +
-          "<label class='btn-ghost' style='cursor:pointer'>📷 Şəkil qoy<input type='file' accept='image/*' style='display:none' onchange='uploadAva(this)' /></label>" +
-          "<button class='btn-gold' onclick='saveProfileModal()'>Yadda saxla</button>" +
-        "</div>"
+        "<label class='muted' style='display:block;margin-top:8px'>Cins</label><select id='pGender'><option" + (p.gender==="Kişi"?" selected":"") + ">Kişi</option><option" + (p.gender==="Qadın"?" selected":"") + ">Qadın</option></select>" +
+        "<div class='row' style='margin-top:12px'><label class='btn-ghost' style='cursor:pointer'>📷 Şəkil<input type='file' accept='image/*' style='display:none' onchange='uploadAva(this)' /></label><button class='btn-gold' onclick='saveProfileModal()'>Saxla</button></div>"
       );
     }
-
-    function uploadAva(inp) {
-      var f = inp.files && inp.files[0];
-      if (!f) return;
-      var r = new FileReader();
-      r.onload = function(e){ state.profile.avatar = e.target.result; saveProfile(); render(); };
-      r.readAsDataURL(f);
-    }
-
+    function uploadAva(inp) { var f = inp.files && inp.files[0]; if (!f) return; var r = new FileReader(); r.onload = function(e){ state.profile.avatar = e.target.result; saveProfile(); render(); }; r.readAsDataURL(f); }
     function saveProfileModal() {
       state.profile.name = (document.getElementById("pName").value || "").trim() || "King ELİK";
       state.profile.age = (document.getElementById("pAge").value || "").trim() || "26";
       state.profile.gender = document.getElementById("pGender").value;
-      state.profile.bio = (document.getElementById("pBio").value || "").trim();
-      saveProfile();
-      closeModal();
-      render();
-    }
-
-    function openRoomSlot() {
-      openModal(
-        "<div class='row'><b>🍒 Otaq Slot</b><button class='btn-ghost' onclick='closeModal()'>✕</button></div>" +
-        "<div class='reels3'><div class='reel3'>" + state.slot3[0] + "</div><div class='reel3'>" + state.slot3[1] + "</div><div class='reel3'>" + state.slot3[2] + "</div></div>" +
-        "<div class='muted'>" + state.slotMsg + "</div>" +
-        "<button class='btn-gold' style='margin-top:10px' onclick='spinRoomSlot()'>Fırlat</button>"
-      );
-    }
-
-    function spinRoomSlot() {
-      var pool = ["🍒", "🍋", "🍇", "🔔", "👑"];
-      var r = [
-        pool[Math.floor(Math.random() * pool.length)],
-        pool[Math.floor(Math.random() * pool.length)],
-        pool[Math.floor(Math.random() * pool.length)]
-      ];
-      state.slot3 = r;
-      if (r[0] === r[1] && r[1] === r[2]) {
-        state.profile.coins += 500;
-        state.slotMsg = "Eyni 3 simvol! +500 jeton.";
-      } else {
-        state.slotMsg = "Yenə fırlat.";
-      }
-      saveProfile();
-      openRoomSlot();
-      render();
-    }
-
-    function openGame(g, fromRoom) {
-      if (fromRoom && !state.roomHost) {
-        openModal("<div class='row'><b>" + g.ico + " " + g.name + "</b><button class='btn-ghost' onclick='closeModal()'>✕</button></div><p class='muted' style='margin-top:10px'>Bu otaqda yönəldici deyilsən. Oyunu yalnız otaq yönəldicisi aça bilər.</p>");
-        return;
-      }
-      if (g.id === "domino") {
-        initDomino();
-        return;
-      }
-      if (fromRoom && g.isRoomOnly) {
-        openRoomSlot();
-        return;
-      }
-      openModal(
-        "<div class='row'><b>" + g.ico + " " + g.name + "</b><button class='btn-ghost' onclick='closeModal()'>✕</button></div>" +
-        "<p class='muted' style='margin-top:10px'>" + g.desc + " — hazırdır.</p>" +
-        "<button class='btn-gold' style='margin-top:10px' onclick='state.profile.coins+=100;saveProfile();closeModal();render()'>Demo +100 Jeton</button>"
-      );
+      saveProfile(); closeModal(); render();
     }
 
     function clickMic(i) {
       var m = state.mics[i];
-      if (!state.roomHost) {
-        if (m.locked) return;
-        m.sat = true;
-        m.lbl = state.profile.name;
-        state.roomMsgs.unshift(state.profile.name + " #" + (i+1) + " oturacağına oturdu (mik yönəldicidədir).");
-        render();
-        return;
-      }
+      if (!state.roomHost) { if (!m.locked) { m.sat = true; m.lbl = state.profile.name; render(); } return; }
       if (m.locked) { m.locked = false; m.lbl = String(i+1); }
       else if (!m.micOpen) { m.sat = true; m.micOpen = true; m.lbl = "🎙️"; }
       else { m.micOpen = false; m.locked = true; m.lbl = "Kilid"; }
@@ -476,26 +484,17 @@
     }
 
     function render() {
-      var p = state.profile;
-      var view = "";
-
+      var p = state.profile, view = "";
       if (state.tab === "esas") {
         var cards = "";
         for (var i = 0; i < HOME_GAMES.length; i++) {
           var g = HOME_GAMES[i];
-          cards += "<div class='gcard' style='background:" + g.bg + "' onclick='openGame(HOME_GAMES[" + i + "],false)'>" +
-            "<div class='g-ico'>" + g.ico + "</div><div class='g-name'>" + g.name + "</div><div class='muted'>" + g.desc + "</div></div>";
+          cards += "<div class='gcard' style='background:" + g.bg + "' onclick='openGame(HOME_GAMES[" + i + "],false)'><div class='g-ico'>" + g.ico + "</div><div class='g-name'>" + g.name + "</div><div class='muted'>" + g.desc + "</div></div>";
         }
         view =
           "<div class='ptr-bar" + (state.ptrShow ? " show" : "") + "'>✨ Qızılı toz səpələndi · Yeniləndi</div>" +
-          "<div class='hero'><div class='row'>" +
-            "<div class='profile-box' onclick='openProfileEditor()'>" + avaHtml() +
-              "<div><div class='brand'>HUSO VIP · " + p.coins + " JETON</div><div class='title'>" + p.name + "</div><div class='muted'>" + p.age + " yaş · " + p.gender + "</div></div>" +
-            "</div>" +
-            "<button class='btn-ghost' onclick='spawnGoldDust()'>✨ Yenilə</button>" +
-          "</div></div>" +
-          "<div class='sec'><span>Oyunlar (6)</span><span class='muted'>Qumar yoxdur</span></div>" +
-          "<div class='games6'>" + cards + "</div>";
+          "<div class='hero'><div class='row'><div class='profile-box' onclick='openProfileEditor()'>" + avaHtml() + "<div><div class='brand'>HUSO VIP · " + p.coins + " JETON</div><div class='title'>" + p.name + "</div><div class='muted'>" + p.age + " yaş · " + p.gender + "</div></div></div><button class='btn-ghost' onclick='spawnGoldDust()'>✨ Yenilə</button></div></div>" +
+          "<div class='sec'><span>Oyunlar (6)</span><span class='muted'>Qumar yoxdur</span></div><div class='games6'>" + cards + "</div>";
       } else if (state.tab === "oda") {
         var micHtml = "";
         for (var m = 0; m < state.mics.length; m++) {
@@ -505,37 +504,21 @@
           micHtml += "<div class='mic' onclick='clickMic(" + m + ")'><div class='mic-c " + cls + "'>" + ico + "</div><span class='muted'>" + seat.lbl + "</span></div>";
         }
         var gBtns = "";
-        for (var k = 0; k < ROOM_GAMES.length; k++) {
-          gBtns += "<button class='btn-ghost' onclick='openGame(ROOM_GAMES[" + k + "],true)'>" + ROOM_GAMES[k].ico + " " + ROOM_GAMES[k].name + "</button>";
-        }
+        for (var k = 0; k < ROOM_GAMES.length; k++) gBtns += "<button class='btn-ghost' onclick='openGame(ROOM_GAMES[" + k + "],true)'>" + ROOM_GAMES[k].ico + " " + ROOM_GAMES[k].name + "</button>";
         view =
-          "<div class='stage'><div>" +
-            "<div class='row'>" +
-              "<div><div class='brand'>" + (state.roomHost ? "ÖZ ODAN (YÖNƏLDİCİ)" : "BAŞQA OTAQ (MİK İCAZƏLİ)") + "</div><div class='title'>" + state.roomName + "</div></div>" +
-              "<button class='btn-gold' onclick='state.roomHost=!state.roomHost;render()'>" + (state.roomHost ? "Başqa Otaq Test" : "Öz Odam") + "</button>" +
-            "</div>" +
-            "<div class='mics'>" + micHtml + "</div>" +
-            "<div class='row' style='flex-wrap:wrap;gap:6px'>" + gBtns + "</div>" +
-          "</div><div style='margin-top:10px'>" +
-            "<div class='chat'>" + state.roomMsgs.slice(0, 4).map(function(x){ return "<div>" + x + "</div>"; }).join("") + "</div>" +
-          "</div></div>";
+          "<div class='stage'><div><div class='row'><div><div class='brand'>" + (state.roomHost ? "ÖZ ODAN" : "BAŞQA OTAQ") + "</div><div class='title'>" + state.roomName + "</div></div><button class='btn-gold' onclick='state.roomHost=!state.roomHost;render()'>" + (state.roomHost ? "Başqa Otaq" : "Öz Odam") + "</button></div>" +
+          "<div class='mics'>" + micHtml + "</div><div class='row' style='flex-wrap:wrap;gap:6px'>" + gBtns + "</div></div>" +
+          "<div class='chat'>" + state.roomMsgs.slice(0, 4).map(function(x){ return "<div>" + x + "</div>"; }).join("") + "</div></div>";
       } else if (state.tab === "anlar") {
         view = "<div class='hero'><div class='title'>Anlar ✨</div></div><div class='card'><b>" + p.name + "</b><div class='muted'>" + p.bio + "</div></div>";
       } else if (state.tab === "mesajlar") {
         view = "<div class='hero'><div class='brand'>KİM YAZA BİLƏR: " + p.msgAccess + "</div><div class='title'>Mesajlar</div></div><div class='card'><b>🤖 HuSo Agent</b><div class='muted' style='margin-top:6px'>" + state.agent[state.agent.length-1].text + "</div></div>";
       } else {
         view =
-          "<div class='hero'><div class='profile-box' onclick='openProfileEditor()'>" + avaHtml() +
-            "<div><div class='title'>" + p.name + "</div><div class='muted'>" + p.age + " yaş · " + p.gender + " · " + p.coins + " jeton</div></div>" +
-          "</div></div>" +
-          "<div class='card'><div class='row'><b>Profil (Şəkil, Ad, Yaş, Cins)</b><button class='btn-gold' onclick='openProfileEditor()'>Düzəlt</button></div></div>" +
-          "<div class='card'><b>⛏️ Mədən (Demo)</b>" +
-            "<div class='row' style='margin-top:8px'><span>10₼/ay (+500K, gündəlik +30K)</span><button class='btn-gold' onclick=\"p=state.profile;p.mine='m10';p.coins+=500000;saveProfile();render()\">Al</button></div>" +
-            "<div class='row' style='margin-top:8px'><span>50₼/ay (+2M, gündəlik +150K)</span><button class='btn-gold' onclick=\"p=state.profile;p.mine='m50';p.coins+=2000000;saveProfile();render()\">Al</button></div>" +
-          "</div>" +
-          "<div class='card'><b>Kim mənə yaza bilər?</b><select onchange='state.profile.msgAccess=this.value;saveProfile();render()'>" +
-            ["Hamı","Dostlar","Takibləşdiklərim","Takib edənlər","Heç kim"].map(function(o){ return "<option" + (p.msgAccess===o?" selected":"") + ">" + o + "</option>"; }).join("") +
-          "</select></div>";
+          "<div class='hero'><div class='profile-box' onclick='openProfileEditor()'>" + avaHtml() + "<div><div class='title'>" + p.name + "</div><div class='muted'>" + p.coins + " jeton</div></div></div></div>" +
+          "<div class='card'><div class='row'><b>Profil</b><button class='btn-gold' onclick='openProfileEditor()'>Düzəlt</button></div></div>" +
+          "<div class='card'><b>⛏️ Mədən (Demo)</b><div class='row' style='margin-top:8px'><span>10₼/ay (+500K, gündəlik +30K)</span><button class='btn-gold' onclick=\"state.profile.mine='m10';state.profile.coins+=500000;saveProfile();render()\">Al</button></div><div class='row' style='margin-top:8px'><span>50₼/ay (+2M, gündəlik +150K)</span><button class='btn-gold' onclick=\"state.profile.mine='m50';state.profile.coins+=2000000;saveProfile();render()\">Al</button></div></div>" +
+          "<div class='card'><b>Kim mənə yaza bilər?</b><select onchange='state.profile.msgAccess=this.value;saveProfile();render()'>" + ["Hamı","Dostlar","Takibləşdiklərim","Takib edənlər","Heç kim"].map(function(o){ return "<option" + (p.msgAccess===o?" selected":"") + ">" + o + "</option>"; }).join("") + "</select></div>";
       }
 
       document.getElementById("app").innerHTML = view +
