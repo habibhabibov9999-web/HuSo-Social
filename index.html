@@ -6,560 +6,295 @@
   <title>HuSo</title>
   <style>
     :root {
-      --bg: #050608;
-      --panel: #10131a;
-      --panel2: #181c26;
-      --gold: #f0c24b;
-      --gold-dim: rgba(240, 194, 75, 0.25);
-      --text: #f5f7fb;
-      --muted: #9aa3b2;
-      --red: #ff3b5c;
+      --bg: #06070a;
+      --surface: #12151f;
+      --surface-2: #1b2030;
+      --gold: #f5c542;
+      --gold-2: #b87914;
+      --text: #f7f8fc;
+      --muted: #9ea7b8;
       --green: #22c55e;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    html, body {
-      margin: 0; padding: 0;
-      background: var(--bg); color: var(--text);
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
       font-family: system-ui, -apple-system, sans-serif;
-      min-height: 100vh; overflow-x: hidden;
+      padding-bottom: 92px;
     }
-    .shell { max-width: 480px; margin: 0 auto; min-height: 100vh; position: relative; }
+    .app { max-width: 480px; margin: 0 auto; min-height: 100vh; }
 
-    /* LOBBY */
-    .lobby { padding-bottom: 78px; background: radial-gradient(circle at top, #1f332c 0%, #091311 38%, var(--bg) 78%); min-height: 100vh; }
-    .l-top {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 12px 14px;
-    }
-    .l-user { display: flex; align-items: center; gap: 8px; }
-    .l-ava {
-      width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--gold);
-      background: #1b170b; display: grid; place-items: center; font-weight: 800; color: var(--gold);
-    }
-    .coin-pill {
-      background: rgba(0,0,0,0.55); border: 1px solid var(--gold-dim);
-      border-radius: 999px; padding: 5px 10px; font-size: 12px; font-weight: 700; color: var(--gold);
-    }
-    .promo {
-      margin: 4px 14px 12px; padding: 12px 14px; border-radius: 16px;
-      background: linear-gradient(90deg, #e76f51, #f4a261);
-      color: #140d08; display: flex; justify-content: space-between; align-items: center;
-      font-weight: 800;
-    }
-    .promo small { display: block; font-weight: 600; opacity: 0.85; }
-    .promo button { background: #fff; color: #b8431b; border: none; border-radius: 999px; padding: 7px 12px; font-weight: 800; }
-
-    .sec-h {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 4px 14px 8px; font-size: 15px; font-weight: 800;
-    }
-    .friends-row {
-      display: flex; gap: 10px; padding: 0 14px 14px; overflow-x: auto;
-    }
-    .fr-item { flex: 0 0 64px; text-align: center; cursor: pointer; }
-    .fr-ring {
-      width: 56px; height: 56px; margin: 0 auto 4px; border-radius: 50%;
-      border: 2px solid #38bdf8; background: var(--panel2);
-      display: grid; place-items: center; font-weight: 800; position: relative;
-    }
-    .fr-ring::after {
-      content: "🏠"; position: absolute; right: -2px; bottom: -2px; font-size: 13px;
-      background: #0d1520; border-radius: 50%; padding: 1px;
-    }
-    .fr-name { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    .banner-game {
-      margin: 0 14px 12px; padding: 18px 16px; border-radius: 18px;
-      background: linear-gradient(125deg, #c94b63, #7c2d57);
-      border: 1px solid rgba(255,255,255,0.16); cursor: pointer;
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .banner-game .tag { background: #e11d48; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; }
-    .games-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0 14px; }
-    .g-card {
-      border-radius: 16px; padding: 14px 8px; text-align: center; cursor: pointer;
-      border: 1px solid rgba(255,255,255,0.12); font-weight: 800;
-    }
-    .g1 { background: linear-gradient(160deg, #f97316, #be123c); }
-    .g2 { background: linear-gradient(160deg, #eab308, #c2410c); }
-    .g3 { background: linear-gradient(160deg, #ec4899, #6d28d9); }
-    .g-sub { font-size: 11px; margin-top: 6px; color: #fff; }
-
-    /* ROOM STAGE (TopTop Style) */
-    .room {
-      min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between;
+    /* Qızılı-tünd saray görünüşlü üst hissə */
+    .hero {
+      padding: 18px 16px 20px;
       background:
-        linear-gradient(180deg, rgba(5,6,8,0.88) 0%, rgba(5,6,8,0.45) 45%, rgba(5,6,8,0.95) 100%),
-        radial-gradient(circle at 50% 56%, rgba(240,194,75,0.14), rgba(5,6,8,0.98) 68%);
-      padding-bottom: 10px;
+        radial-gradient(circle at 50% 0%, rgba(245, 197, 66, 0.36), transparent 62%),
+        linear-gradient(180deg, #2b200b 0%, #12151f 68%, var(--bg) 100%);
+      border-bottom: 1px solid rgba(245, 197, 66, 0.28);
     }
-    .r-top {
+    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .profile-mini { display: flex; align-items: center; gap: 11px; }
+    .crown-ava {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: linear-gradient(145deg, #f5c542, #7c4d06);
+      color: #111; font-weight: 900; font-size: 20px;
+      display: grid; place-items: center;
+      box-shadow: 0 0 18px rgba(245, 197, 66, 0.35);
+    }
+    .brand-tag { font-size: 12px; color: var(--gold); font-weight: 800; letter-spacing: 0.4px; }
+    .user-name { font-size: 17px; font-weight: 900; }
+    .btn-gold {
+      background: linear-gradient(135deg, #ffd86b, #c98312);
+      color: #111; border: none; border-radius: 999px;
+      padding: 10px 15px; font-weight: 900; font-size: 13px; cursor: pointer;
+    }
+
+    .banner {
+      margin-top: 14px; padding: 14px 16px; border-radius: 18px;
+      background: linear-gradient(90deg, rgba(245,197,66,0.22), rgba(184,121,20,0.12));
+      border: 1px solid rgba(245, 197, 66, 0.38);
       display: flex; justify-content: space-between; align-items: center;
-      padding: 10px 12px; gap: 8px;
     }
-    .r-title-box { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .r-ico {
-      width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--gold);
-      background: #1b1609; display: grid; place-items: center; font-size: 18px; flex-shrink: 0;
-    }
-    .r-name { font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .r-id { font-size: 11px; color: var(--muted); }
-    .pill-row { display: flex; gap: 6px; padding: 0 12px 6px; flex-wrap: wrap; align-items: center; }
-    .lv-pill {
-      background: rgba(20, 184, 166, 0.2); border: 1px solid rgba(45, 212, 191, 0.45);
-      color: #99f6e4; border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 700;
-    }
+    .banner strong { font-size: 15px; display: block; }
+    .banner span { font-size: 12px; color: var(--muted); }
 
-    /* 15 Seats Grid */
-    .seats {
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      gap: 12px 8px; padding: 8px 12px;
-    }
-    .seat { display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; position: relative; }
-    .seat-circle {
-      width: 56px; height: 56px; border-radius: 50%;
-      background: rgba(18, 21, 29, 0.85);
-      border: 1.5px solid rgba(255,255,255,0.22);
-      display: grid; place-items: center; font-size: 22px; color: #cbd5e1;
-      position: relative;
-    }
-    .seat-circle.speaking { border-color: var(--green); box-shadow: 0 0 14px rgba(34,197,94,0.65); }
-    .seat-circle.locked { background: rgba(24, 24, 28, 0.95); border-color: rgba(255,255,255,0.12); font-size: 17px; }
-    .mute-badge {
-      position: absolute; top: -3px; right: -2px;
-      width: 18px; height: 18px; border-radius: 50%;
-      background: var(--red); color: #fff; font-size: 10px;
-      display: grid; place-items: center; border: 1.5px solid #050608;
-    }
-    .mute-badge.on { background: var(--green); }
-    .seat-num { font-size: 11px; color: var(--muted); }
-    .seat-user { font-size: 10px; max-width: 74px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
-
-    /* Middle & Chat Area */
-    .mid-bar {
+    .sec-title {
+      padding: 16px 16px 10px;
+      font-size: 16px; font-weight: 900;
       display: flex; justify-content: space-between; align-items: center;
-      padding: 6px 12px;
-    }
-    .mini-btn {
-      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.16);
-      color: #fff; border-radius: 8px; padding: 4px 8px; font-size: 11px; font-weight: 700;
-    }
-    .room-body {
-      display: flex; gap: 8px; padding: 0 12px; align-items: flex-end;
-    }
-    .chat-feed {
-      flex: 1; max-height: 170px; overflow-y: auto;
-      display: flex; flex-direction: column; gap: 6px;
-    }
-    .msg {
-      background: rgba(12, 14, 20, 0.78); border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 12px; padding: 6px 10px; font-size: 12px;
-    }
-    .msg.gold-msg { border-color: var(--gold); background: linear-gradient(90deg, rgba(240,194,75,0.22), rgba(20,16,8,0.85)); color: #fde68a; font-weight: 700; }
-    .side-stack { display: flex; flex-direction: column; gap: 8px; }
-    .side-ico {
-      width: 44px; height: 44px; border-radius: 12px;
-      background: rgba(20,23,31,0.88); border: 1px solid var(--gold-dim);
-      display: grid; place-items: center; font-size: 18px; cursor: pointer;
     }
 
-    /* Bottom Room Bar */
-    .r-bottom {
-      display: flex; align-items: center; gap: 7px;
-      padding: 8px 10px 4px; background: rgba(5,6,8,0.9);
-      border-top: 1px solid rgba(255,255,255,0.08);
+    /* Arkadaşlar dairələri */
+    .friends {
+      display: flex; gap: 14px; padding: 0 16px 6px; overflow-x: auto;
     }
-    .r-inp {
-      flex: 1; min-width: 0; background: rgba(255,255,255,0.1);
-      border: none; border-radius: 999px; padding: 9px 12px; color: #fff; font-size: 13px;
+    .friend { flex: 0 0 auto; width: 68px; text-align: center; }
+    .f-ring {
+      width: 62px; height: 62px; margin: 0 auto 6px; border-radius: 50%;
+      padding: 2px; background: linear-gradient(135deg, var(--gold), #38bdf8);
+      display: grid; place-items: center;
     }
-    .ico-btn {
-      background: none; border: none; color: #fff; font-size: 20px; padding: 4px; cursor: pointer;
+    .f-inner {
+      width: 100%; height: 100%; border-radius: 50%;
+      background: var(--surface); display: grid; place-items: center;
+      font-weight: 900; font-size: 18px;
     }
-    .gift-btn {
-      background: linear-gradient(135deg, #f472b6, #e11d48);
-      border: none; border-radius: 999px; padding: 8px 11px; font-size: 15px; cursor: pointer;
-    }
+    .friend span { font-size: 12px; color: var(--muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    /* Bottom Nav (Lobby/Other tabs) */
-    .bnav {
+    /* Oyun kartları */
+    .games { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 0 16px; }
+    .game-card {
+      border-radius: 22px; padding: 18px 14px; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    }
+    .g1 { background: linear-gradient(155deg, #5a3a09, #171923); border-color: rgba(245,197,66,0.45); }
+    .g2 { background: linear-gradient(155deg, #0d5c3d, #111820); }
+    .g3 { background: linear-gradient(155deg, #7c3aed, #171426); }
+    .g4 { background: linear-gradient(155deg, #b45309, #1b1410); }
+    .g-ico { font-size: 38px; line-height: 1; margin-bottom: 10px; }
+    .g-name { font-size: 18px; font-weight: 900; }
+    .g-desc { font-size: 12px; color: rgba(255,255,255,0.75); margin-top: 3px; }
+
+    /* Bölgə çipləri & siyahı */
+    .chips { display: flex; gap: 8px; padding: 12px 16px; overflow-x: auto; }
+    .chip {
+      background: var(--surface); color: var(--muted); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .chip.active { background: var(--gold); color: #111; border-color: var(--gold); }
+    .card {
+      margin: 0 16px 12px; padding: 15px; border-radius: 18px;
+      background: var(--surface); border: 1px solid rgba(255,255,255,0.08);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .muted { color: var(--muted); font-size: 13px; }
+
+    /* 15 mikrofon */
+    .seats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 8px; padding: 10px 16px 18px; }
+    .seat { display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; }
+    .seat-ring {
+      width: 58px; height: 58px; border-radius: 50%;
+      background: var(--surface-2); border: 2px solid rgba(245,197,66,0.35);
+      display: grid; place-items: center; font-size: 20px;
+    }
+    .seat-ring.on { border-color: var(--green); box-shadow: 0 0 14px rgba(34,197,94,0.5); }
+
+    /* Böyük alt menyu */
+    .nav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
       display: grid; grid-template-columns: repeat(5, 1fr);
-      background: #0b0d12; border-top: 1px solid rgba(255,255,255,0.08);
-      padding: 6px 0 10px;
+      background: #0b0d14; border-top: 1px solid rgba(255,255,255,0.1);
+      padding: 8px 4px 12px;
     }
-    .bnav button {
+    .nav button {
       background: none; border: none; color: var(--muted);
-      font-size: 10px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      font-size: 12px; cursor: pointer;
     }
-    .bnav button.active { color: var(--gold); font-weight: 700; }
+    .nav button .ico { font-size: 25px; line-height: 1; }
+    .nav button.active { color: var(--gold); font-weight: 900; }
 
-    /* Modal / Drawer */
-    .sheet {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 70;
-      display: none; align-items: flex-end; justify-content: center;
+    /* Sadə oyun pəncərəsi */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 60;
+      display: none; align-items: center; justify-content: center; padding: 16px;
     }
-    .sheet.open { display: flex; }
-    .sheet-box {
-      width: 100%; max-width: 480px; background: var(--panel);
-      border-top-left-radius: 20px; border-top-right-radius: 20px;
-      border-top: 1px solid var(--gold-dim); padding: 16px;
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 440px; background: var(--surface);
+      border: 1px solid rgba(245,197,66,0.4); border-radius: 22px; padding: 18px;
     }
-    .sheet-box button {
-      width: 100%; margin-top: 8px; padding: 11px; border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.14); background: var(--panel2);
-      color: #fff; font-weight: 700; font-size: 14px;
-    }
-    .sheet-box button.gold { background: var(--gold); color: #111; border: none; }
-    .sheet-box button.danger { background: rgba(255,59,92,0.18); color: #fecdd3; border-color: var(--red); }
   </style>
 </head>
 <body>
-  <div class="shell" id="app"></div>
+  <div class="app" id="app"></div>
 
-  <div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()">
-    <div class="sheet-box" id="sheetBox"></div>
+  <div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
+    <div class="modal-box" id="modalBox"></div>
   </div>
 
   <script>
-    const DB = {
-      tab: "lobby", // lobby | rooms | moments | msgs | me
-      inRoom: true,
-      user: "King ELİK",
-      coins: 24,
-      filter: "ALL",
-      room: {
-        title: "KING & QUEEN",
-        id: "6618861",
-        lv: 31,
-        speakerOn: true,
-        myMicOn: false,
-        seats: Array.from({ length: 15 }, (_, i) => ({
-          n: i + 1,
-          user: i === 12 ? "Queen Susqun" : (i === 14 ? "King ELİK" : null),
-          locked: i === 13 || i === 14 ? false : (i === 13),
-          muted: true,
-          speaking: false
-        })),
-        chat: [
-          { u: "King ELİK", t: "Xoş gəlmisiniz, mikrofonlar açıqdır!", gold: false },
-          { u: "Queen Susqun", t: "var da ele oyun", gold: true }
-        ]
-      },
-      roomsList: [
-        { title: "KING & QUEEN", id: "6618861", count: 14, tag: "VIP" },
-        { title: "HuSo Gecə Səhnəsi", id: "7741209", count: 9, tag: "OYUN" },
-        { title: "Baku Mafia Klub", id: "8810452", count: 12, tag: "SƏS" }
-      ],
-      moments: [
-        { u: "Queen Susqun", t: "Axşam otaqda ruletka və musiqi var 👑" },
-        { u: "Crazy", t: "Yeni klan turnirinə hazırlaşırıq." }
-      ],
-      dms: [
-        { u: "Queen Susqun", t: "Otağın ID-sini paylaşdım." },
-        { u: "Crazy", t: "Məktubda dəvət var." }
+    const state = {
+      tab: "huso",
+      region: "Hamısı",
+      activeRoom: 0,
+      rooms: [
+        { name: "KING & QUEEN", id: "6618861", region: "Azərbaycan", seats: Array(15).fill(false) },
+        { name: "İstanbul Səs", id: "7741209", region: "Türkiyə", seats: Array(15).fill(false) },
+        { name: "Avropa Zal", id: "8810452", region: "Avropa", seats: Array(15).fill(false) }
       ]
     };
-    DB.room.seats[13].locked = true; // 14-cü yer kilidli
 
-    const esc = s => String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    function openGame(title, text) {
+      document.getElementById("modalBox").innerHTML = `
+        <div class="top-row">
+          <strong style="font-size:18px">${title}</strong>
+          <button class="btn-gold" onclick="closeModal()">Bağla</button>
+        </div>
+        <p class="muted" style="margin-top:12px">${text}</p>
+      `;
+      document.getElementById("modalBg").classList.add("open");
+    }
+    function closeModal() { document.getElementById("modalBg").classList.remove("open"); }
 
     function render() {
       const app = document.getElementById("app");
-      if (DB.tab === "rooms" && DB.inRoom) {
-        renderRoom(app);
-      } else {
-        renderLobbyTabs(app);
-      }
-    }
+      let view = "";
 
-    function renderRoom(app) {
-      const r = DB.room;
-      app.innerHTML = `
-        <div class="room">
-          <div>
-            <div class="r-top">
-              <div class="r-title-box">
-                <button class="ico-btn" onclick="DB.inRoom=false;render()">‹</button>
-                <div class="r-ico">👑</div>
-                <div style="min-width:0">
-                  <div class="r-name">${esc(r.title)}</div>
-                  <div class="r-id">ID:${r.id}</div>
-                </div>
-              </div>
-              <div style="display:flex;gap:6px;align-items:center">
-                <div class="side-ico" style="width:34px;height:34px;font-size:14px" onclick="sendGift('Qızıl Tac',10)">🎁</div>
-                <button class="ico-btn" onclick="openRoomMenu()">•••</button>
-              </div>
-            </div>
-
-            <div class="pill-row">
-              <span class="lv-pill">Lv.${r.lv}</span>
-              <span class="coin-pill" onclick="openDM()">✉️ Məktub</span>
-              <span class="coin-pill" onclick="DB.coins+=50;render()">🪙 ${DB.coins} +</span>
-            </div>
-
-            <div class="seats">
-              ${r.seats.map(s => {
-                const cls = [
-                  "seat-circle",
-                  s.locked ? "locked" : "",
-                  s.user && !s.muted ? "speaking" : ""
-                ].join(" ");
-                const icon = s.locked ? "🔒" : (s.user ? (s.user[0] === "Q" ? "👩" : "🧑") : "+");
-                const badge = s.user ? `<div class="mute-badge ${s.muted ? "" : "on"}">${s.muted ? "🔇" : "🎙️"}</div>` : "";
-                return `
-                  <div class="seat" onclick="onSeat(${s.n})">
-                    <div class="${cls}">${icon}${badge}</div>
-                    <div class="seat-num">${s.n}</div>
-                    <div class="seat-user">${s.locked ? "Kilidli" : (s.user ? esc(s.user) : "Boş")}</div>
-                  </div>
-                `;
-              }).join("")}
-            </div>
-          </div>
-
-          <div>
-            <div class="mid-bar">
-              <div style="display:flex;gap:6px">
-                <button class="mini-btn" onclick="toggleFilter()">${DB.filter}</button>
-                <button class="mini-btn" onclick="spinWheel()">🎲 Ruletka</button>
-              </div>
-              <span class="mini-btn">👁 ${r.seats.filter(x=>x.user).length + 12}</span>
-            </div>
-
-            <div class="room-body">
-              <div class="chat-feed" id="feed">
-                ${r.chat.map(m => `
-                  <div class="msg ${m.gold ? "gold-msg" : ""}">
-                    <strong>${esc(m.u)}:</strong> ${esc(m.t)}
-                  </div>
-                `).join("")}
-              </div>
-              <div class="side-stack">
-                <div class="side-ico" onclick="openDM()" title="Məktub">✉️</div>
-                <div class="side-ico" onclick="sendGift('Gül Dəstəsi',5)" title="Etkinlik">🎉</div>
-              </div>
-            </div>
-
-            <div class="r-bottom">
-              <button class="ico-btn" onclick="r.speakerOn=!r.speakerOn;render()">${r.speakerOn ? "🔊" : "🔇"}</button>
-              <button class="ico-btn" onclick="toggleMyMic()">${r.myMicOn ? "🎙️" : "🎤"}</button>
-              <input class="r-inp" id="chatInput" placeholder="Bir şey söylə..." onkeydown="if(event.key==='Enter')sendChat()" />
-              <button class="ico-btn" onclick="sendChat()">➤</button>
-              <button class="gift-btn" onclick="openGiftSheet()">🎁</button>
-            </div>
-          </div>
-        </div>
-      `;
-      const f = document.getElementById("feed");
-      if (f) f.scrollTop = f.scrollHeight;
-    }
-
-    function renderLobbyTabs(app) {
-      let body = "";
-      if (DB.tab === "lobby") {
-        body = `
-          <div class="lobby">
-            <div class="l-top">
-              <div class="l-user">
-                <div class="l-ava">H</div>
+      if (state.tab === "huso") {
+        view = `
+          <div class="hero">
+            <div class="top-row">
+              <div class="profile-mini">
+                <div class="crown-ava">👑</div>
                 <div>
-                  <div style="font-weight:800;font-size:14px">${esc(DB.user)}</div>
-                  <div style="font-size:11px;color:var(--gold)">🪙 ${DB.coins} +</div>
+                  <div class="brand-tag">HUSO VIP</div>
+                  <div class="user-name">King ELİK</div>
                 </div>
               </div>
-              <button class="coin-pill" onclick="DB.tab='rooms';DB.inRoom=true;render()">🎙️ Otağa keç</button>
+              <button class="btn-gold" onclick="state.tab='oda';render()">Otağa keç</button>
             </div>
-
-            <div class="promo">
+            <div class="banner">
               <div>
-                <div>Jeton Yükleme Fırsatı</div>
-                <small>25% bonus · HuSo VIP</small>
+                <strong>Qızıl Səhnə Hazırdır</strong>
+                <span>15 mikrofon · Bölgə otaqları · Oyunlar</span>
               </div>
-              <button onclick="DB.coins+=25;render()">Kontrol et</button>
+              <span style="color:var(--gold);font-weight:900">LIVE</span>
             </div>
+          </div>
 
-            <div class="sec-h"><span>Arkadaşlara katıl</span></div>
-            <div class="friends-row">
-              ${["Queen", "Stars", "Xaliq", "Sea", "Clans"].map(n => `
-                <div class="fr-item" onclick="DB.tab='rooms';DB.inRoom=true;render()">
-                  <div class="fr-ring">${n[0]}</div>
-                  <div class="fr-name">${n}</div>
-                </div>
-              `).join("")}
-            </div>
-
-            <div class="sec-h">
-              <span>Klasik oyunlar</span>
-              <button class="coin-pill" onclick="createRoomPrompt()">Özel oda +</button>
-            </div>
-
-            <div class="banner-game" onclick="DB.tab='rooms';DB.inRoom=true;spinWheel()">
-              <div>
-                <span class="tag">Yeni</span>
-                <div style="font-size:20px;font-weight:900;margin-top:4px">Tombala</div>
+          <div class="sec-title"><span>Arkadaşlar</span><span class="muted">Sürətli keçid</span></div>
+          <div class="friends">
+            ${["Queen","Crazy","Susqun","Nova","Zafa"].map((n,i)=>`
+              <div class="friend" onclick="state.tab='oda';render()">
+                <div class="f-ring"><div class="f-inner">${n[0]}</div></div>
+                <span>${n}</span>
               </div>
-              <div style="font-size:34px">🎟️</div>
-            </div>
+            `).join("")}
+          </div>
 
-            <div class="games-grid">
-              <div class="g-card g1" onclick="DB.tab='rooms';DB.inRoom=true;render()"><div style="font-size:24px">🃏</div><div class="g-sub">ONO</div></div>
-              <div class="g-card g2" onclick="DB.tab='rooms';DB.inRoom=true;render()"><div style="font-size:24px">🁣</div><div class="g-sub">Domino 50</div></div>
-              <div class="g-card g3" onclick="DB.tab='rooms';DB.inRoom=true;render()"><div style="font-size:24px">🍬</div><div class="g-sub">Candy Boom</div></div>
+          <div class="sec-title"><span>Oyunlar</span><span class="muted">İçinə gir</span></div>
+          <div class="games">
+            <div class="game-card g1" onclick="openGame('🁣 Domino','Domino masası açıldı. Daşları seç və sıranı gözlə.')">
+              <div class="g-ico">🁣</div><div class="g-name">Domino</div><div class="g-desc">Masa oyunu</div>
+            </div>
+            <div class="game-card g2" onclick="openGame('🎱 Bilyard','Bilyard masası hazırdır. Nişan al və zərbə endir.')">
+              <div class="g-ico">🎱</div><div class="g-name">Bilyard</div><div class="g-desc">8-ball masa</div>
+            </div>
+            <div class="game-card g3" onclick="openGame('🎯 Karambol','Karambol taxtası açıldı. Striker ilə hədəfə vur.')">
+              <div class="g-ico">🎯</div><div class="g-name">Karambol</div><div class="g-desc">Taxta oyunu</div>
+            </div>
+            <div class="game-card g4" onclick="openGame('♟️ Jakkaro','Jakkaro lövhəsi hazırdır. Zar at və fişləri irəli apar.')">
+              <div class="g-ico">♟️</div><div class="g-name">Jakkaro</div><div class="g-desc">4 nəfərlik</div>
             </div>
           </div>
         `;
-      } else if (DB.tab === "rooms") {
-        body = `
-          <div class="lobby" style="padding:14px 14px 80px">
-            <div class="sec-h" style="padding:0 0 10px">
-              <span>Otaqlar</span>
-              <button class="coin-pill" onclick="createRoomPrompt()">+ Yeni oda</button>
+      } else if (state.tab === "oda") {
+        const regions = ["Hamısı", "Azərbaycan", "Türkiyə", "Avropa"];
+        const list = state.region === "Hamısı" ? state.rooms : state.rooms.filter(r => r.region === state.region);
+        const cur = state.rooms[state.activeRoom] || state.rooms[0];
+        view = `
+          <div class="hero">
+            <div class="top-row">
+              <div><div class="brand-tag">SƏSLİ OTAQLAR</div><div class="user-name">${cur.name}</div></div>
+              <span class="muted">ID: ${cur.id}</span>
             </div>
-            ${DB.roomsList.map(rm => `
-              <div class="promo" style="background:var(--panel2);color:#fff;border:1px solid var(--gold-dim);margin:0 0 10px;cursor:pointer" onclick="DB.room.title='${esc(rm.title)}';DB.room.id='${rm.id}';DB.inRoom=true;render()">
-                <div>
-                  <div>👑 ${esc(rm.title)}</div>
-                  <small style="color:var(--muted)">ID:${rm.id} · ${rm.count} nəfər</small>
-                </div>
-                <span class="lv-pill">${rm.tag}</span>
+          </div>
+          <div class="chips">
+            ${regions.map(reg => `<button class="chip ${state.region===reg?'active':''}" onclick="state.region='${reg}';render()">${reg}</button>`).join("")}
+          </div>
+          ${list.map((r, idx) => `
+            <div class="card" onclick="state.activeRoom=${idx};render()">
+              <div><strong>${r.name}</strong><div class="muted">${r.region} · ID: ${r.id}</div></div>
+              <button class="btn-gold">Seç</button>
+            </div>
+          `).join("")}
+          <div class="sec-title"><span>15 Mikrofon Yeri</span><span class="muted">Bas və tut</span></div>
+          <div class="seats">
+            ${cur.seats.map((on, i) => `
+              <div class="seat" onclick="curSeat(${i})">
+                <div class="seat-ring ${on?'on':''}">${on?'🎙️':'+'}</div>
+                <span class="muted">#${i+1}</span>
               </div>
             `).join("")}
           </div>
         `;
-      } else if (DB.tab === "moments") {
-        body = `
-          <div class="lobby" style="padding:14px 14px 80px">
-            <div class="sec-h" style="padding:0 0 10px"><span>Anlar</span></div>
-            ${DB.moments.map(m => `<div class="msg" style="margin-bottom:8px"><strong>${esc(m.u)}:</strong> ${esc(m.t)}</div>`).join("")}
-          </div>
+      } else if (state.tab === "anlar") {
+        view = `
+          <div class="hero"><div class="user-name">Anlar</div><div class="muted">Bölgə paylaşımları</div></div>
+          <div class="card" style="margin-top:14px"><div><strong>King ELİK</strong><div class="muted">HuSo yeni görünüş test olunur.</div></div></div>
+          <div class="card"><div><strong>Queen Susqun</strong><div class="muted">Axşam otaqda görüşək.</div></div></div>
         `;
-      } else if (DB.tab === "msgs") {
-        body = `
-          <div class="lobby" style="padding:14px 14px 80px">
-            <div class="sec-h" style="padding:0 0 10px"><span>Mesajlar</span></div>
-            ${DB.dms.map(m => `<div class="msg" style="margin-bottom:8px"><strong>${esc(m.u)}:</strong> ${esc(m.t)}</div>`).join("")}
-          </div>
+      } else if (state.tab === "mesajlar") {
+        view = `
+          <div class="hero"><div class="user-name">Mesajlar</div><div class="muted">Söhbətlər</div></div>
+          <div class="card" style="margin-top:14px"><div><strong>KING & QUEEN Qrupu</strong><div class="muted">Otaq dəvəti göndərildi.</div></div></div>
         `;
       } else {
-        body = `
-          <div class="lobby" style="padding:14px 14px 80px">
-            <div class="sec-h" style="padding:0 0 10px"><span>Ben (Profil)</span></div>
-            <div class="msg"><strong>Ad:</strong> ${esc(DB.user)} · <strong>Jeton:</strong> ${DB.coins}</div>
-          </div>
+        view = `
+          <div class="hero"><div class="user-name">King ELİK</div><div class="muted">ID: 114001831 · Profil görünüşü</div></div>
+          <div class="card" style="margin-top:14px"><strong>Tema</strong><span class="muted">Qızılı-Qara</span></div>
+          <div class="card"><strong>Dil</strong><span class="muted">Azərbaycan</span></div>
         `;
       }
 
-      app.innerHTML = body + `
-        <nav class="bnav">
-          <button class="${DB.tab==="lobby"?"active":""}" onclick="DB.tab='lobby';render()">🎮<span>HuSo</span></button>
-          <button class="${DB.tab==="rooms"?"active":""}" onclick="DB.tab='rooms';DB.inRoom=false;render()">🏠<span>Oda</span></button>
-          <button class="${DB.tab==="moments"?"active":""}" onclick="DB.tab='moments';render()">🧭<span>Anlar</span></button>
-          <button class="${DB.tab==="msgs"?"active":""}" onclick="DB.tab='msgs';render()">💬<span>Mesajlar</span></button>
-          <button class="${DB.tab==="me"?"active":""}" onclick="DB.tab='me';render()">👤<span>Ben</span></button>
+      app.innerHTML = view + `
+        <nav class="nav">
+          <button class="${state.tab==='huso'?'active':''}" onclick="state.tab='huso';render()"><span class="ico">🎮</span><span>HuSo</span></button>
+          <button class="${state.tab==='oda'?'active':''}" onclick="state.tab='oda';render()"><span class="ico">🏠</span><span>Oda</span></button>
+          <button class="${state.tab==='anlar'?'active':''}" onclick="state.tab='anlar';render()"><span class="ico">🧭</span><span>Anlar</span></button>
+          <button class="${state.tab==='mesajlar'?'active':''}" onclick="state.tab='mesajlar';render()"><span class="ico">💬</span><span>Mesajlar</span></button>
+          <button class="${state.tab==='ben'?'active':''}" onclick="state.tab='ben';render()"><span class="ico">👤</span><span>Ben</span></button>
         </nav>
       `;
     }
 
-    function onSeat(n) {
-      const s = DB.room.seats[n - 1];
-      const box = document.getElementById("sheetBox");
-      box.innerHTML = `
-        <div style="font-weight:800;font-size:16px">Mikrofon #${n} ${s.locked ? "🔒" : ""}</div>
-        <div style="color:var(--muted);font-size:12px;margin-top:2px">${s.user ? "Sahibi: " + esc(s.user) : (s.locked ? "Kilidli yer" : "Boş oturacaq")}</div>
-        ${!s.locked && !s.user ? `<button class="gold" onclick="takeSeat(${n})">Oturacağa keç</button>` : ""}
-        ${s.user ? `<button onclick="toggleSeatMute(${n})">${s.muted ? "🎙️ Mikrofonu aç" : "🔇 Mikrofonu bağla"}</button>` : ""}
-        ${s.user ? `<button class="danger" onclick="leaveSeat(${n})">Yerdən düş</button>` : ""}
-        <button onclick="toggleLock(${n})">${s.locked ? "🔓 Kilidi aç" : "🔒 Oturacağı kilidlə"}</button>
-        <button onclick="closeSheet()">Bağla</button>
-      `;
-      document.getElementById("sheet").classList.add("open");
-    }
-
-    function takeSeat(n) {
-      const s = DB.room.seats[n - 1];
-      s.user = DB.user; s.locked = false; s.muted = false;
-      DB.room.chat.push({ u: "Sistem", t: `${DB.user} #${n} mikrofonunu aldı.`, gold: false });
-      closeSheet(); render();
-    }
-    function toggleSeatMute(n) {
-      const s = DB.room.seats[n - 1];
-      s.muted = !s.muted;
-      closeSheet(); render();
-    }
-    function leaveSeat(n) {
-      const s = DB.room.seats[n - 1];
-      s.user = null; s.muted = true;
-      closeSheet(); render();
-    }
-    function toggleLock(n) {
-      const s = DB.room.seats[n - 1];
-      s.locked = !s.locked;
-      if (s.locked) s.user = null;
-      closeSheet(); render();
-    }
-    function toggleMyMic() {
-      DB.room.myMicOn = !DB.room.myMicOn;
-      const mine = DB.room.seats.find(x => x.user === DB.user);
-      if (mine) mine.muted = !DB.room.myMicOn;
+    function curSeat(i) {
+      const cur = state.rooms[state.activeRoom] || state.rooms[0];
+      cur.seats[i] = !cur.seats[i];
       render();
-    }
-    function toggleFilter() {
-      DB.filter = DB.filter === "ALL" ? "VIP" : "ALL";
-      render();
-    }
-    function spinWheel() {
-      const busy = DB.room.seats.filter(x => x.user);
-      const pick = busy.length ? busy[Math.floor(Math.random() * busy.length)].user : DB.user;
-      DB.room.chat.push({ u: "Ruletka", t: `Qalib: ${pick}!`, gold: true });
-      render();
-    }
-    function sendChat() {
-      const inp = document.getElementById("chatInput");
-      if (!inp || !inp.value.trim()) return;
-      DB.room.chat.push({ u: DB.user, t: inp.value.trim(), gold: false });
-      render();
-    }
-    function openGiftSheet() {
-      const box = document.getElementById("sheetBox");
-      box.innerHTML = `
-        <div style="font-weight:800;font-size:16px">Hədiyyə göndər</div>
-        <button class="gold" onclick="sendGift('👑 Qızıl Tac', 10)">👑 Qızıl Tac (10)</button>
-        <button onclick="sendGift('🌹 Gül', 5)">🌹 Gül (5)</button>
-        <button onclick="closeSheet()">Bağla</button>
-      `;
-      document.getElementById("sheet").classList.add("open");
-    }
-    function sendGift(name, cost) {
-      if (DB.coins < cost) return;
-      DB.coins -= cost;
-      DB.room.chat.push({ u: DB.user, t: `${name} hədiyyə etdi!`, gold: true });
-      closeSheet(); render();
-    }
-    function openDM() {
-      DB.tab = "msgs"; DB.inRoom = false; render();
-    }
-    function openRoomMenu() {
-      const box = document.getElementById("sheetBox");
-      box.innerHTML = `
-        <div style="font-weight:800;font-size:16px">Otaq menyusu</div>
-        <button onclick="DB.room.seats.forEach(s=>{if(!s.user)s.locked=true});closeSheet();render()">🔒 Boş yerləri kilidlə</button>
-        <button onclick="DB.room.seats.forEach(s=>s.locked=false);closeSheet();render()">🔓 Hamısını aç</button>
-        <button class="danger" onclick="DB.inRoom=false;closeSheet();render()">Otaqdan çıx</button>
-      `;
-      document.getElementById("sheet").classList.add("open");
-    }
-    function createRoomPrompt() {
-      const title = prompt("Yeni otaq adı:");
-      if (!title) return;
-      const id = String(Math.floor(1000000 + Math.random() * 9000000));
-      DB.roomsList.unshift({ title, id, count: 1, tag: "YENİ" });
-      DB.room.title = title; DB.room.id = id; DB.tab = "rooms"; DB.inRoom = true;
-      render();
-    }
-    function closeSheet() {
-      document.getElementById("sheet").classList.remove("open");
     }
 
     render();
