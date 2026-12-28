@@ -6,188 +6,175 @@
   <title>HuSo</title>
   <style>
     :root {
-      --bg: #07080d;
-      --surface: #131724;
-      --surface-2: #1c2234;
+      --bg: #06070b;
+      --surface: #121622;
+      --surface-2: #1b2133;
       --gold: #f7c948;
       --text: #f7f9fc;
       --muted: #9da8bd;
       --green: #22c55e;
       --red: #ef4444;
+      --purple: #6d28d9;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
-      margin: 0;
-      min-height: 100%;
-      background: var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, sans-serif;
-      padding-bottom: 96px;
+      margin: 0; min-height: 100%; background: var(--bg); color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif; padding-bottom: 92px;
     }
     .app { max-width: 480px; margin: 0 auto; min-height: 100vh; }
-
     .hero {
-      padding: 18px 16px 20px;
-      background:
-        radial-gradient(circle at 50% 0%, rgba(247, 201, 72, 0.34), transparent 62%),
-        linear-gradient(180deg, #352509 0%, #131724 72%, var(--bg) 100%);
-      border-bottom: 1px solid rgba(247, 201, 72, 0.3);
+      padding: 16px;
+      background: linear-gradient(180deg, #352509 0%, #121622 72%, var(--bg) 100%);
+      border-bottom: 1px solid rgba(247, 201, 72, 0.28);
     }
-    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .profile-mini { display: flex; align-items: center; gap: 12px; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .profile-mini { display: flex; align-items: center; gap: 11px; }
     .crown-ava {
-      width: 56px; height: 56px; border-radius: 50%;
+      width: 52px; height: 52px; border-radius: 50%;
       background: linear-gradient(145deg, #ffe07d, #9b5d08);
-      color: #111; font-weight: 900; font-size: 24px;
-      display: grid; place-items: center; overflow: hidden;
-      border: 2px solid var(--gold);
-      box-shadow: 0 0 18px rgba(247, 201, 72, 0.35);
+      color: #111; font-weight: 900; font-size: 22px;
+      display: grid; place-items: center; overflow: hidden; border: 2px solid var(--gold);
     }
     .crown-ava img { width: 100%; height: 100%; object-fit: cover; }
-    .brand-tag { font-size: 11px; color: var(--gold); font-weight: 900; letter-spacing: 1px; }
-    .user-name { font-size: 18px; font-weight: 900; }
+    .brand-tag { font-size: 11px; color: var(--gold); font-weight: 900; letter-spacing: 0.8px; }
+    .user-name { font-size: 17px; font-weight: 900; }
+    .muted { color: var(--muted); font-size: 12px; }
     .btn-gold {
       background: linear-gradient(135deg, #ffe07d, #c88211);
       color: #111; border: none; border-radius: 999px;
-      padding: 10px 15px; font-weight: 900; font-size: 13px; cursor: pointer;
+      padding: 9px 14px; font-weight: 900; font-size: 12px; cursor: pointer;
     }
     .btn-ghost {
       background: var(--surface-2); color: var(--text);
       border: 1px solid rgba(255,255,255,0.14); border-radius: 999px;
-      padding: 8px 13px; font-weight: 800; font-size: 12px; cursor: pointer;
+      padding: 7px 12px; font-weight: 800; font-size: 12px; cursor: pointer;
     }
 
-    .banner {
-      margin-top: 14px; padding: 14px 16px; border-radius: 18px;
-      background: linear-gradient(90deg, rgba(247,201,72,0.2), rgba(196,132,20,0.1));
-      border: 1px solid rgba(247,201,72,0.38);
-      display: flex; justify-content: space-between; align-items: center;
-    }
-
-    .sec-title {
-      padding: 16px 16px 10px;
-      font-size: 16px; font-weight: 900;
-      display: flex; justify-content: space-between; align-items: center;
-    }
-    .muted { color: var(--muted); font-size: 13px; }
-
-    .friends { display: flex; gap: 14px; padding: 0 16px 6px; overflow-x: auto; }
-    .friend { flex: 0 0 auto; cursor: pointer; }
+    .friends { display: flex; gap: 12px; padding: 10px 16px; overflow-x: auto; }
     .f-ring {
-      width: 62px; height: 62px; border-radius: 50%; padding: 2.5px;
+      width: 58px; height: 58px; border-radius: 50%; padding: 2px;
       background: linear-gradient(135deg, var(--gold), #ec4899, #38bdf8);
-      display: grid; place-items: center;
+      display: grid; place-items: center; cursor: pointer;
     }
-    .f-ring.agent { background: linear-gradient(135deg, #22c55e, #f7c948); }
-    .f-inner {
-      width: 100%; height: 100%; border-radius: 50%;
-      background: var(--surface); display: grid; place-items: center;
-      font-weight: 900; font-size: 19px;
-    }
+    .f-inner { width: 100%; height: 100%; border-radius: 50%; background: var(--surface); display: grid; place-items: center; font-weight: 900; }
 
     .games { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 0 16px; }
-    .game-card {
-      border-radius: 22px; padding: 18px 14px; cursor: pointer;
-      border: 1px solid rgba(255,255,255,0.12);
-      box-shadow: 0 10px 24px rgba(0,0,0,0.35);
-    }
-    .g1 { background: linear-gradient(155deg, #5c3b09, #161923); border-color: rgba(247,201,72,0.45); }
+    .game-card { border-radius: 20px; padding: 16px 14px; cursor: pointer; border: 1px solid rgba(255,255,255,0.12); }
+    .g1 { background: linear-gradient(155deg, #5c3b09, #161923); }
     .g2 { background: linear-gradient(155deg, #0c5d3e, #101820); }
     .g3 { background: linear-gradient(155deg, #7328d8, #161326); }
-    .g4 { background: linear-gradient(155deg, #9f1239, #1b1118); border-color: rgba(247,201,72,0.35); }
-    .g-ico { font-size: 38px; margin-bottom: 8px; }
-    .g-name { font-size: 18px; font-weight: 900; }
-    .g-desc { font-size: 12px; color: rgba(255,255,255,0.78); }
+    .g4 { background: linear-gradient(155deg, #9f1239, #1b1118); }
+    .g-ico { font-size: 34px; margin-bottom: 6px; }
+    .g-name { font-size: 17px; font-weight: 900; }
 
-    .slot-reels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 14px 0; }
-    .reel {
-      background: var(--surface-2); border: 2px solid rgba(247,201,72,0.45);
-      border-radius: 18px; height: 84px; display: grid; place-items: center; font-size: 40px;
+    /* Otaq səhnəsi */
+    .room-stage {
+      min-height: calc(100vh - 76px);
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255,255,255,0.10), rgba(0,0,0,0.92) 72%),
+        linear-gradient(180deg, #1b1407 0%, #06070b 45%, #050609 100%);
+      padding: 12px;
+      display: flex; flex-direction: column; justify-content: space-between;
     }
-
-    .room-card {
-      margin: 12px 16px 0; padding: 16px; border-radius: 20px;
-      background: var(--surface); border: 1px solid rgba(255,255,255,0.1);
-      display: flex; justify-content: space-between; align-items: center; gap: 12px; cursor: pointer;
+    .room-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .pill {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(247,201,72,0.35);
+      border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 800; color: var(--gold);
     }
-    .room-card.own {
-      background: linear-gradient(135deg, rgba(247,201,72,0.22), var(--surface));
-      border-color: rgba(247,201,72,0.55);
+    .mics16 {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 6px; margin: 14px 0;
     }
-    .room-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 14px 16px 0; }
-    .mini-col {
-      background: var(--surface); border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 18px; padding: 12px 10px; text-align: center; cursor: pointer;
-    }
-    .mini-col strong { display: block; font-size: 13px; color: var(--gold); margin-bottom: 6px; }
-    .mini-col span { display: block; font-size: 12px; color: var(--text); font-weight: 700; }
-    .mini-col small { display: block; font-size: 11px; color: var(--muted); margin-top: 3px; }
-
-    .mics16 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 8px; padding: 12px 16px 18px; }
-    .mic { display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; }
+    .mic { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
     .mic-c {
-      width: 58px; height: 58px; border-radius: 50%;
-      background: var(--surface-2); border: 2px solid rgba(247,201,72,0.45);
-      display: grid; place-items: center; font-size: 20px;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: rgba(18,22,34,0.88); border: 2px solid rgba(255,255,255,0.22);
+      display: grid; place-items: center; font-size: 20px; position: relative;
     }
-    .mic-c.live { border-color: var(--green); box-shadow: 0 0 12px rgba(34,197,94,0.45); }
-    .mic-c.locked { border-color: var(--red); background: rgba(239,68,68,0.16); }
-    .mic span { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .mic-c.live { border-color: var(--green); box-shadow: 0 0 12px rgba(34,197,94,0.5); }
+    .mic-c.locked { border-color: var(--red); background: rgba(239,68,68,0.22); }
+    .mic span { font-size: 11px; color: var(--muted); }
+
+    .room-chat {
+      background: rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px; padding: 10px; max-height: 130px; overflow-y: auto; font-size: 12px;
+    }
+    .room-bar { display: flex; gap: 8px; margin-top: 8px; align-items: center; }
+    .room-bar input { margin: 0; flex: 1; }
+
+    /* Frenzy Jackpot modal */
+    .slot-shell {
+      background: linear-gradient(180deg, #4c1d95, #1e1b4b 55%, #090b14);
+      border: 2px solid #f7c948; border-radius: 22px; padding: 14px;
+    }
+    .slot-title { text-align: center; font-weight: 900; font-size: 20px; color: #fde047; letter-spacing: 0.6px; }
+    .ticker {
+      margin-top: 8px; background: rgba(0,0,0,0.45); border-radius: 14px; padding: 8px 10px;
+      font-size: 11px; color: #f3e8ff;
+    }
+    .grid5x3 {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+      margin-top: 10px; background: rgba(0,0,0,0.5); padding: 8px; border-radius: 16px;
+      border: 1px solid rgba(253,224,71,0.45);
+    }
+    .cell {
+      background: linear-gradient(180deg, #2e1065, #120926);
+      border-radius: 12px; height: 58px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; font-size: 22px; font-weight: 900;
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .cell small { font-size: 9px; color: #fde047; }
+    .slot-hud {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center;
+      margin-top: 10px; font-size: 11px; background: rgba(0,0,0,0.4); padding: 8px; border-radius: 12px;
+    }
+    .slot-controls { display: flex; gap: 8px; margin-top: 10px; align-items: center; justify-content: space-between; }
+    .btn-spin {
+      background: linear-gradient(180deg, #4ade80, #15803d); color: #fff;
+      border: none; border-radius: 16px; padding: 12px 20px; font-weight: 900; font-size: 15px; cursor: pointer;
+    }
+    .btn-auto {
+      background: linear-gradient(180deg, #facc15, #ca8a04); color: #111;
+      border: none; border-radius: 16px; padding: 12px 14px; font-weight: 900; font-size: 13px; cursor: pointer;
+    }
 
     .card {
-      margin: 12px 16px 0; padding: 15px; border-radius: 18px;
+      margin: 12px 16px 0; padding: 14px; border-radius: 18px;
       background: var(--surface); border: 1px solid rgba(255,255,255,0.08);
     }
     .mine-card {
-      margin-top: 10px; padding: 13px; border-radius: 16px;
+      margin-top: 10px; padding: 12px; border-radius: 14px;
       background: var(--surface-2); border: 1px solid rgba(247,201,72,0.28);
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
-    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     input, select {
       width: 100%; background: var(--surface-2); color: var(--text);
-      border: 1px solid rgba(255,255,255,0.14); border-radius: 14px;
-      padding: 11px 13px; font-size: 14px; margin-top: 8px;
+      border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 10px 12px; font-size: 14px;
     }
-
-    .chat-box { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; max-height: 280px; overflow-y: auto; }
-    .msg { padding: 10px 12px; border-radius: 14px; font-size: 13px; max-width: 85%; }
-    .msg.bot { background: var(--surface-2); border: 1px solid rgba(247,201,72,0.3); align-self: flex-start; }
+    .chat-box { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; max-height: 260px; overflow-y: auto; }
+    .msg { padding: 9px 12px; border-radius: 14px; font-size: 13px; max-width: 85%; }
+    .msg.bot { background: var(--surface-2); align-self: flex-start; }
     .msg.me { background: linear-gradient(135deg, #ffe07d, #c88211); color: #111; font-weight: 700; align-self: flex-end; }
 
     .nav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
       display: grid; grid-template-columns: repeat(5, 1fr);
-      background: #090b12; border-top: 1px solid rgba(247,201,72,0.22);
-      padding: 8px 4px 12px;
+      background: #090b12; border-top: 1px solid rgba(247,201,72,0.22); padding: 7px 4px 11px;
     }
-    .nav button {
-      background: none; border: none; color: var(--muted);
-      display: flex; flex-direction: column; align-items: center; gap: 4px;
-      font-size: 11px; cursor: pointer;
-    }
-    .nav button .ico { font-size: 25px; line-height: 1; transition: transform 0.15s; }
+    .nav button { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; }
+    .nav button .ico { font-size: 24px; line-height: 1; }
     .nav button.active { color: var(--gold); font-weight: 900; }
-    .nav button.active .ico { transform: scale(1.12); }
 
     .modal-bg {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 60;
-      display: none; align-items: center; justify-content: center; padding: 16px;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.84); z-index: 60;
+      display: none; align-items: center; justify-content: center; padding: 12px;
     }
     .modal-bg.open { display: flex; }
-    .modal-box {
-      width: 100%; max-width: 440px; background: var(--surface);
-      border: 1px solid rgba(247,201,72,0.45); border-radius: 22px;
-      padding: 18px; max-height: 85vh; overflow-y: auto;
-    }
+    .modal-box { width: 100%; max-width: 450px; max-height: 92vh; overflow-y: auto; }
   </style>
 </head>
 <body>
-  <div class="app" id="app">
-    <div class="hero"><div class="user-name">HuSo yüklənir...</div></div>
-  </div>
-
-  <div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
+  <div class="app" id="app"></div>
+  <div class="modal-bg" id="modalBg" onclick="if(event.target===this)stopAutoAndClose()">
     <div class="modal-box" id="modalBox"></div>
   </div>
 
@@ -197,48 +184,59 @@
       if (el) el.innerHTML = "<div style='padding:24px;color:#ffe07d'><h3>Xəta</h3><p>" + String(msg) + "</p></div>";
     };
 
-    function safeGet(key, fallback) {
-      try {
-        var v = localStorage.getItem(key);
-        return v === null ? fallback : v;
-      } catch (e) {
-        return fallback;
-      }
-    }
-    function safeSet(key, val) {
-      try { localStorage.setItem(key, val); } catch (e) {}
-    }
+    function safeGet(k, f) { try { var v = localStorage.getItem(k); return v === null ? f : v; } catch (e) { return f; } }
+    function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
     var MINES = [
       { id: "m10", name: "Kiçik Mədən", price: "10 ₼ / ay", instant: 500000, daily: 30000 },
       { id: "m50", name: "Böyük Mədən", price: "50 ₼ / ay", instant: 2000000, daily: 150000 }
     ];
-    var FRUITS = ["🍒", "🍋", "🍇", "🍉", "🔔", "👑"];
+
+    var SYMBOLS = [
+      { ico: "🦁", tag: "WILD", mult: 8 },
+      { ico: "🐯", tag: "WILD", mult: 6 },
+      { ico: "🦅", tag: "VIP", mult: 5 },
+      { ico: "🎰", tag: "JACKPOT", mult: 12 },
+      { ico: "🪙", tag: "FREE", mult: 4 },
+      { ico: "💎", tag: "GEM", mult: 3 },
+      { ico: "👑", tag: "K", mult: 2 },
+      { ico: "🔥", tag: "Q", mult: 2 }
+    ];
 
     var state = {
-      tab: "esas",
-      slot: ["🍒", "🍋", "👑"],
-      slotNote: "Fırlat və şansını yoxla (50 jeton).",
+      tab: "oda",
+      roomMode: "own", // own | list | other
+      bet: 10,
+      lastWin: 0,
+      jackpot: 7700,
+      autoTimer: null,
+      reels: Array.from({ length: 15 }, function(_, i) { return SYMBOLS[i % SYMBOLS.length]; }),
+      ticker: [
+        "King ELİK qazandı · Kazanç 110000",
+        "Queen Susqun qazandı · Kazanç 230000",
+        "Crazy qazandı · Kazanç 103200"
+      ],
+      roomMsgs: [
+        "Queen Susqun odaya girdi",
+        "King ELİK: Xoş gəldiniz KING & QUEEN otağına"
+      ],
+      ownMics: Array.from({ length: 16 }, function(_, i) {
+        return { locked: false, live: i === 0, label: i === 0 ? "Şef" : String(i + 1) };
+      }),
       profile: {
         name: safeGet("huso_name", "King ELİK"),
-        id: "114001831",
+        id: "6618861",
         avatar: safeGet("huso_avatar", ""),
         bio: safeGet("huso_bio", "KING & QUEEN Sahibi"),
-        coins: Number(safeGet("huso_coins", "1000")) || 1000,
+        coins: Number(safeGet("huso_coins", "5000")) || 5000,
         activeMine: safeGet("huso_mine", ""),
         msgAccess: safeGet("huso_msg_access", "Dostlar")
       },
-      openedRoom: null,
-      ownMics: Array.from({ length: 16 }, function(_, i) {
-        return { locked: false, live: i === 0, label: i === 0 ? "Şef" : "Boş" };
-      }),
-      otherRoom: { name: "İstanbul Səs", host: "Anadolu", myMicOpen: false, requested: false },
       posts: [
-        { user: "Queen", text: "Bu gecə KING & QUEEN səhnəsində musiqi var ✨", tag: "VIP" },
-        { user: "Crazy", text: "Yeni turnirə kim qoşulur? 🔥", tag: "Oyun" }
+        { user: "Queen", text: "Bu gecə KING & QUEEN səhnəsində Frenzy Jackpot gecəsi ✨", tag: "VIP" }
       ],
       agentChats: [
-        { from: "bot", text: "Salam! Mən HuSo Agentəm. Problemini və ya sualını bura yaz, dərhal qeydə alım." }
+        { from: "bot", text: "Salam! Mən HuSo Agentəm. Problemini və ya sualını bura yaz." }
       ]
     };
 
@@ -261,199 +259,35 @@
       document.getElementById("modalBox").innerHTML = html;
       document.getElementById("modalBg").classList.add("open");
     }
-    function closeModal() { document.getElementById("modalBg").classList.remove("open"); }
-
-    function avatarHtml(sizeClass) {
-      var cls = sizeClass || "crown-ava";
-      if (state.profile.avatar) return '<div class="' + cls + '"><img src="' + state.profile.avatar + '" alt="avatar" /></div>';
-      return '<div class="' + cls + '">👑</div>';
+    function stopAutoAndClose() {
+      if (state.autoTimer) { clearInterval(state.autoTimer); state.autoTimer = null; }
+      document.getElementById("modalBg").classList.remove("open");
     }
 
-    function renderSlotModal() {
-      openModal(
-        '<div class="row"><strong style="font-size:18px">🍒 Meyvə Slot</strong><button class="btn-ghost" onclick="closeModal()">✕</button></div>' +
-        '<div class="muted" style="margin-top:6px">Balans: <strong style="color:var(--gold)">' + fmtCoins(state.profile.coins) + '</strong> jeton</div>' +
-        '<div class="slot-reels"><div class="reel">' + state.slot[0] + '</div><div class="reel">' + state.slot[1] + '</div><div class="reel">' + state.slot[2] + '</div></div>' +
-        '<div class="muted">' + state.slotNote + '</div>' +
-        '<div class="row" style="margin-top:14px"><button class="btn-gold" onclick="spinSlot()">Fırlat (-50)</button><button class="btn-ghost" onclick="state.profile.coins+=1000;saveProfile();renderSlotModal();render();">Demo +1000</button></div>'
-      );
-    }
-
-    function spinSlot() {
-      var bet = 50;
-      if (state.profile.coins < bet) {
-        state.slotNote = "Jeton azdır. Demo +1000 bas.";
-        renderSlotModal();
-        return;
-      }
-      state.profile.coins -= bet;
-      var r = [0, 1, 2].map(function() { return FRUITS[Math.floor(Math.random() * FRUITS.length)]; });
-      state.slot = r;
-      if (r[0] === r[1] && r[1] === r[2]) {
-        var win = r[0] === "👑" ? 1500 : 500;
-        state.profile.coins += win;
-        state.slotNote = "JACKPOT! +" + win + " jeton qazandın!";
-      } else if (r[0] === r[1] || r[1] === r[2] || r[0] === r[2]) {
-        state.profile.coins += 100;
-        state.slotNote = "Cüt meyvə! +100 jeton.";
-      } else {
-        state.slotNote = "Bu dəfə düşmədi. Yenə fırlat!";
-      }
-      saveProfile();
-      renderSlotModal();
-      render();
-    }
-
-    function buyMine(id) {
-      var m = MINES.find(function(x) { return x.id === id; });
-      if (!m) return;
-      state.profile.activeMine = m.id;
-      state.profile.coins += m.instant;
-      saveProfile();
-      openModal(
-        '<div class="row"><strong>⛏️ ' + m.name + ' Aktivdir</strong><button class="btn-ghost" onclick="closeModal()">✕</button></div>' +
-        '<p class="muted" style="margin-top:10px">Demo aktivləşdirmə: +' + fmtCoins(m.instant) + ' jeton əlavə olundu. Gündəlik +' + fmtCoins(m.daily) + ' jeton toplaya bilərsən.</p>'
-      );
-      render();
-    }
-
-    function claimDailyMine() {
-      var m = MINES.find(function(x) { return x.id === state.profile.activeMine; });
-      if (!m) return;
-      state.profile.coins += m.daily;
-      saveProfile();
-      render();
-    }
-
-    function openAgentChat() { state.tab = "mesajlar"; render(); }
-
-    function sendAgentMsg() {
-      var inp = document.getElementById("agentInput");
-      if (!inp) return;
-      var txt = inp.value.trim();
-      if (!txt) return;
-      state.agentChats.push({ from: "me", text: txt });
-      var reply = 'Problemin qeydə alındı: "' + txt + '". Komandaya ötürüldü.';
-      var low = txt.toLowerCase();
-      if (low.indexOf("salam") !== -1) reply = "Salam! Necə kömək edə bilərəm?";
-      else if (low.indexOf("mədən") !== -1 || low.indexOf("jeton") !== -1) reply = "Ben bölməsində 10₼ (500K + gündəlik 30K) və 50₼ (2M + gündəlik 150K) mədən var.";
-      else if (low.indexOf("yaz") !== -1 || low.indexOf("mesaj") !== -1) reply = "Mesaj icazəsi: " + state.profile.msgAccess + ".";
-      state.agentChats.push({ from: "bot", text: reply });
-      render();
-    }
-
-    function toggleOwnMic(i) {
-      var m = state.ownMics[i];
-      openModal(
-        '<div class="row"><strong>Mikrofon #' + (i + 1) + ' (Öz Odan)</strong><button class="btn-ghost" onclick="closeModal()">✕</button></div>' +
-        '<p class="muted" style="margin-top:10px">Status: ' + (m.locked ? "🔒 Kilidli" : (m.live ? "🎙️ Açıq" : "Boş")) + '</p>' +
-        '<div class="row" style="margin-top:14px;flex-wrap:wrap">' +
-        '<button class="btn-gold" onclick="state.ownMics[' + i + '].locked=!state.ownMics[' + i + '].locked;if(state.ownMics[' + i + '].locked)state.ownMics[' + i + '].live=false;closeModal();render();">' + (m.locked ? "Kilidi Aç" : "Kilidlə") + '</button>' +
-        '<button class="btn-ghost" onclick="if(!state.ownMics[' + i + '].locked){state.ownMics[' + i + '].live=!state.ownMics[' + i + '].live;state.ownMics[' + i + '].label=state.ownMics[' + i + '].live?\'Sən\':\'Boş\';}closeModal();render();">' + (m.live ? "Səsi Bağla" : "Səsi Aç") + '</button>' +
-        '</div>'
-      );
-    }
-
-    function openOtherRoom() { state.openedRoom = "other"; render(); }
-
-    function openGame(title, desc) {
-      openModal('<div class="row"><strong style="font-size:18px">' + title + '</strong><button class="btn-gold" onclick="closeModal()">Bağla</button></div><p class="muted" style="margin-top:12px">' + desc + '</p>');
-    }
-
-    function handleAvatarUpload(input) {
-      var file = input.files && input.files[0];
-      if (!file) return;
-      var reader = new FileReader();
-      reader.onload = function(e) {
-        state.profile.avatar = e.target.result;
-        saveProfile();
-        render();
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function render() {
-      var app = document.getElementById("app");
-      var view = "";
-
-      if (state.tab === "esas") {
-        view =
-          '<div class="hero"><div class="top-row"><div class="profile-mini">' + avatarHtml("crown-ava") +
-          '<div><div class="brand-tag">HUSO VIP · ' + fmtCoins(state.profile.coins) + ' JETON</div><div class="user-name">' + state.profile.name + '</div></div></div>' +
-          '<button class="btn-gold" onclick="state.tab=\'oda\';state.openedRoom=\'own\';render()">Öz Odam</button></div>' +
-          '<div class="banner"><div><strong>Qızıl Səhnə Hazırdır</strong><div class="muted">16 mikrofon · Bölmə otaqları · Oyunlar</div></div><span style="color:var(--gold);font-weight:900">LIVE</span></div></div>' +
-          '<div class="sec-title"><span>Arkadaşlar</span><span class="muted">Sürətli keçid</span></div><div class="friends">' +
-          '<div class="friend" onclick="openAgentChat()"><div class="f-ring agent"><div class="f-inner">🤖</div></div></div>' +
-          ["Q","C","S","N","Z"].map(function(ch){ return '<div class="friend" onclick="state.tab=\'oda\';render()"><div class="f-ring"><div class="f-inner">' + ch + '</div></div></div>'; }).join("") +
-          '</div><div class="sec-title"><span>Oyunlar</span><span class="muted">Daxil ol</span></div><div class="games">' +
-          '<div class="game-card g1" onclick="openGame(\'🁣 Domino\',\'Domino masası açıldı.\')"><div class="g-ico">🁣</div><div class="g-name">Domino</div><div class="g-desc">Masa oyunu</div></div>' +
-          '<div class="game-card g2" onclick="openGame(\'🎱 Bilyard\',\'Bilyard masası hazırdır.\')"><div class="g-ico">🎱</div><div class="g-name">Bilyard</div><div class="g-desc">8-ball masa</div></div>' +
-          '<div class="game-card g3" onclick="openGame(\'🎯 Karambol\',\'Karambol taxtası açıldı.\')"><div class="g-ico">🎯</div><div class="g-name">Karambol</div><div class="g-desc">Taxta oyunu</div></div>' +
-          '<div class="game-card g4" onclick="renderSlotModal()"><div class="g-ico">🍒</div><div class="g-name">Meyvə Slot</div><div class="g-desc">Şans çarxı</div></div></div>';
-      } else if (state.tab === "oda") {
-        if (state.openedRoom === "own") {
-          view =
-            '<div class="hero"><div class="top-row"><div><div class="brand-tag">ÖZ ODAN</div><div class="user-name">KING & QUEEN</div></div><button class="btn-ghost" onclick="state.openedRoom=null;render()">← Geri</button></div><div class="muted" style="margin-top:6px">Oturacağa bas: kilidlə, aç və ya səsini idarə et.</div></div>' +
-            '<div class="mics16">' +
-            state.ownMics.map(function(m, i){
-              var cls = m.locked ? "locked" : (m.live ? "live" : "");
-              var ico = m.locked ? "🔒" : (m.live ? "🎙️" : "+");
-              var lbl = m.locked ? "Kilid" : m.label;
-              return '<div class="mic" onclick="toggleOwnMic(' + i + ')"><div class="mic-c ' + cls + '">' + ico + '</div><span>' + lbl + '</span></div>';
-            }).join("") + '</div>';
-        } else if (state.openedRoom === "other") {
-          view =
-            '<div class="hero"><div class="top-row"><div><div class="brand-tag">BAŞQA OTAQ</div><div class="user-name">' + state.otherRoom.name + '</div></div><button class="btn-ghost" onclick="state.openedRoom=null;render()">← Geri</button></div></div>' +
-            '<div class="card"><strong>Yönəldici: ' + state.otherRoom.host + '</strong><div class="muted">Öz odan deyil — səs icazə ilə açılır.</div></div>' +
-            '<div class="card"><div class="row"><div><strong>Sənin mikrofonun</strong><div class="muted">' + (state.otherRoom.myMicOpen ? "🎙️ Yönəldici açdı" : "🔇 Bağlıdır") + '</div></div><button class="btn-gold" onclick="state.otherRoom.requested=true;render()">' + (state.otherRoom.requested ? "İstək göndərildi" : "Səs istə") + '</button></div></div>';
-        } else {
-          view =
-            '<div class="hero"><div class="brand-tag">OTAQLAR</div><div class="user-name">Səsli Mərkəz</div></div>' +
-            '<div class="room-card own" onclick="state.openedRoom=\'own\';render()"><div><div class="brand-tag">ÖZ ODAN</div><strong style="font-size:17px">KING & QUEEN</strong><div class="muted">16 mikrofon · Kilid və səs nəzarəti</div></div><button class="btn-gold">Aç</button></div>' +
-            '<div class="room-grid3"><div class="mini-col" onclick="openOtherRoom()"><strong>Üyə</strong><span>KING & QUEEN</span><small>Üzv otaq</small></div><div class="mini-col" onclick="openOtherRoom()"><strong>Takib Edilən</strong><span>İstanbul Səs</span><small>İzlənilən</small></div><div class="mini-col" onclick="openOtherRoom()"><strong>Son Giriş</strong><span>Avropa Zal</span><small>Son otaq</small></div></div>';
-        }
-      } else if (state.tab === "anlar") {
-        view =
-          '<div class="hero"><div class="brand-tag">CANLI AXIN</div><div class="user-name">Anlar ✨</div></div>' +
-          '<div class="card"><input id="newPost" placeholder="Yeni an paylaş..." onkeydown="if(event.key===\'Enter\'&&this.value.trim()){state.posts.unshift({user:state.profile.name,text:this.value.trim(),tag:\'Yeni\'});render();}" /></div>' +
-          state.posts.map(function(p){ return '<div class="card"><div class="row"><strong>' + p.user + '</strong><span class="btn-ghost">' + p.tag + '</span></div><p class="muted" style="margin:8px 0 0">' + p.text + '</p></div>'; }).join("");
-      } else if (state.tab === "mesajlar") {
-        view =
-          '<div class="hero"><div class="brand-tag">DƏSTƏK · KİM YAZA BİLƏR: ' + state.profile.msgAccess.toUpperCase() + '</div><div class="user-name">Mesajlar</div></div>' +
-          '<div class="card"><div class="row"><div><strong>🤖 HuSo Agent</strong><div class="muted">Avtomatik problem və sual köməkçisi</div></div><span class="btn-gold">Aktiv</span></div>' +
-          '<div class="chat-box">' + state.agentChats.map(function(m){ return '<div class="msg ' + m.from + '">' + m.text + '</div>'; }).join("") + '</div>' +
-          '<div class="row" style="margin-top:10px"><input id="agentInput" style="margin-top:0" placeholder="Salam yaz və ya problemi bildir..." onkeydown="if(event.key===\'Enter\')sendAgentMsg()" /><button class="btn-gold" onclick="sendAgentMsg()">Göndər</button></div></div>';
-      } else {
-        var activeMineObj = MINES.find(function(x){ return x.id === state.profile.activeMine; });
-        view =
-          '<div class="hero"><div class="profile-mini">' + avatarHtml("crown-ava") + '<div><div class="brand-tag">PROFİL · ' + fmtCoins(state.profile.coins) + ' JETON</div><div class="user-name">' + state.profile.name + '</div><div class="muted">ID: ' + state.profile.id + '</div></div></div></div>' +
-          '<div class="card"><strong>⛏️ Mədən Alışı (Demo)</strong><div class="muted" style="margin-top:4px">Aylıq paket al, dərhal jeton və gündəlik bonus götür.</div>' +
-          MINES.map(function(m){
-            return '<div class="mine-card"><div><strong>' + m.name + ' (' + m.price + ')</strong><div class="muted">İlk: +' + fmtCoins(m.instant) + ' · Gündəlik: +' + fmtCoins(m.daily) + '</div></div><button class="btn-gold" onclick="buyMine(\'' + m.id + '\')">' + (state.profile.activeMine===m.id?'Aktiv':'Al') + '</button></div>';
-          }).join("") +
-          (activeMineObj ? '<div class="row" style="margin-top:12px"><span class="muted">Aktiv: <strong>' + activeMineObj.name + '</strong></span><button class="btn-ghost" onclick="claimDailyMine()">+' + fmtCoins(activeMineObj.daily) + ' Topla</button></div>' : '') +
-          '</div>' +
-          '<div class="card"><strong>⚙️ Parametrlər — Kim mənə yaza bilər?</strong><select id="msgAccessSel" onchange="state.profile.msgAccess=this.value;saveProfile();render();">' +
-          ["Hamı","Dostlar","Takibləşdiklərim","Takib edənlər","Heç kim"].map(function(opt){ return '<option value="' + opt + '"' + (state.profile.msgAccess===opt?' selected':'') + '>' + opt + '</option>'; }).join("") +
-          '</select></div>' +
-          '<div class="card"><strong>Profil Ayarları — Ad və Şəkil</strong>' +
-          '<input id="editName" value="' + state.profile.name + '" placeholder="Adın" />' +
-          '<input id="editBio" value="' + state.profile.bio + '" placeholder="Qısa status" />' +
-          '<div style="margin-top:10px"><label class="btn-ghost" style="display:inline-block;cursor:pointer">📷 Şəkil seç<input type="file" accept="image/*" style="display:none" onchange="handleAvatarUpload(this)" /></label>' +
-          '<button class="btn-gold" style="margin-left:8px" onclick="state.profile.name=document.getElementById(\'editName\').value.trim()||\'King ELİK\';state.profile.bio=document.getElementById(\'editBio\').value.trim();saveProfile();render();">Yadda saxla</button></div></div>';
-      }
-
-      app.innerHTML = view +
-        '<nav class="nav">' +
-        '<button class="' + (state.tab==='esas'?'active':'') + '" onclick="state.tab=\'esas\';render()"><span class="ico">🏡</span><span>Əsas</span></button>' +
-        '<button class="' + (state.tab==='oda'?'active':'') + '" onclick="state.tab=\'oda\';state.openedRoom=null;render()"><span class="ico">🎙️</span><span>Oda</span></button>' +
-        '<button class="' + (state.tab==='anlar'?'active':'') + '" onclick="state.tab=\'anlar\';render()"><span class="ico">✨</span><span>Anlar</span></button>' +
-        '<button class="' + (state.tab==='mesajlar'?'active':'') + '" onclick="state.tab=\'mesajlar\';render()"><span class="ico">💌</span><span>Mesajlar</span></button>' +
-        '<button class="' + (state.tab==='ben'?'active':'') + '" onclick="state.tab=\'ben\';render()"><span class="ico">⚙️</span><span>Ben</span></button>' +
-        '</nav>';
-    }
-
-    render();
-  </script>
-</body>
-</html>
+    function openRoomGamesDrawer() {
+      openModal(`
+        <div class="slot-shell">
+          <div class="row" style="margin-bottom:8px">
+            <span class="pill">ODA OYUNLARI</span>
+            <button class="btn-ghost" onclick="stopAutoAndClose()">✕ Bağla</button>
+          </div>
+          <div class="slot-title">FRENZY JACKPOT</div>
+          <div class="ticker">
+            ${state.ticker.slice(0, 3).map(function(t){ return "<div>🏆 " + t + "</div>"; }).join("")}
+            <div style="text-align:center;color:#fde047;font-weight:900;margin-top:4px">Jackpot ${state.jackpot}</div>
+          </div>
+          <div class="grid5x3">
+            ${state.reels.map(function(s){
+              return '<div class="cell"><div>' + s.ico + '</div><small>' + s.tag + '</small></div>';
+            }).join("")}
+          </div>
+          <div class="slot-hud">
+            <div><div class="muted">Jeton</div><strong>${fmtCoins(state.profile.coins)}</strong></div>
+            <div><div class="muted">Mərc</div><strong>${state.bet}</strong></div>
+            <div><div class="muted">Kazanç</div><strong style="color:#fde047">${state.lastWin}</strong></div>
+          </div>
+          <div class="slot-controls">
+            <div class="row" style="gap:4px">
+              <button class="btn-ghost" onclick="state.bet=Math.max(10,state.bet-10);openRoomGamesDrawer()">-</button>
+              <button class="btn-ghost" onclick="state.bet=Math.min(500,state.bet+10);openRoomGamesDrawer()">+</button>
+              <button class="btn-ghost" onclick="state.profile.coins+=5000;saveProfile();openRoomGamesDrawer();render()">+
