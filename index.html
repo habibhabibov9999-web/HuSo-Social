@@ -10,7 +10,6 @@
       --surface: #131724;
       --surface-2: #1c2234;
       --gold: #f7c948;
-      --gold-2: #c48414;
       --text: #f7f9fc;
       --muted: #9da8bd;
       --green: #22c55e;
@@ -72,7 +71,6 @@
     }
     .muted { color: var(--muted); font-size: 13px; }
 
-    /* Arkadaşlar — ad yazılmır */
     .friends { display: flex; gap: 14px; padding: 0 16px 6px; overflow-x: auto; }
     .friend { flex: 0 0 auto; cursor: pointer; }
     .f-ring {
@@ -87,7 +85,6 @@
       font-weight: 900; font-size: 19px;
     }
 
-    /* Oyunlar */
     .games { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 0 16px; }
     .game-card {
       border-radius: 22px; padding: 18px 14px; cursor: pointer;
@@ -102,7 +99,6 @@
     .g-name { font-size: 18px; font-weight: 900; }
     .g-desc { font-size: 12px; color: rgba(255,255,255,0.78); }
 
-    /* Oda kartları & 3 bölmə */
     .room-card {
       margin: 12px 16px 0; padding: 16px; border-radius: 20px;
       background: var(--surface); border: 1px solid rgba(255,255,255,0.1);
@@ -124,7 +120,6 @@
     .mini-col span { display: block; font-size: 12px; color: var(--text); font-weight: 700; }
     .mini-col small { display: block; font-size: 11px; color: var(--muted); margin-top: 3px; }
 
-    /* 16 yumru mikrofon */
     .mics16 {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 8px;
       padding: 12px 16px 18px;
@@ -139,25 +134,27 @@
     .mic-c.locked { border-color: var(--red); background: rgba(239,68,68,0.16); }
     .mic span { font-size: 11px; color: var(--muted); font-weight: 700; }
 
-    /* Kartlar & inputlar */
     .card {
       margin: 12px 16px 0; padding: 15px; border-radius: 18px;
       background: var(--surface); border: 1px solid rgba(255,255,255,0.08);
     }
+    .mine-card {
+      margin-top: 10px; padding: 13px; border-radius: 16px;
+      background: var(--surface-2); border: 1px solid rgba(247,201,72,0.28);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
     .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    input, textarea {
+    input, select {
       width: 100%; background: var(--surface-2); color: var(--text);
       border: 1px solid rgba(255,255,255,0.14); border-radius: 14px;
       padding: 11px 13px; font-size: 14px; margin-top: 8px;
     }
 
-    /* Chat */
     .chat-box { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; max-height: 280px; overflow-y: auto; }
     .msg { padding: 10px 12px; border-radius: 14px; font-size: 13px; max-width: 85%; }
     .msg.bot { background: var(--surface-2); border: 1px solid rgba(247,201,72,0.3); align-self: flex-start; }
     .msg.me { background: linear-gradient(135deg, #ffe07d, #c88211); color: #111; font-weight: 700; align-self: flex-end; }
 
-    /* Alt menyu */
     .nav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
       display: grid; grid-template-columns: repeat(5, 1fr);
@@ -173,7 +170,6 @@
     .nav button.active { color: var(--gold); font-weight: 900; }
     .nav button.active .ico { transform: scale(1.12); }
 
-    /* Modal */
     .modal-bg {
       position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 60;
       display: none; align-items: center; justify-content: center; padding: 16px;
@@ -199,15 +195,23 @@
         "<div style='padding:24px;color:#ffe07d'><h3>Xəta</h3><p>" + msg + "</p></div>";
     };
 
+    const MINES = [
+      { id: "m10", name: "Kiçik Mədən", price: "10 ₼ / ay", instant: 500000, daily: 30000 },
+      { id: "m50", name: "Böyük Mədən", price: "50 ₼ / ay", instant: 2000000, daily: 150000 }
+    ];
+
     const state = {
       tab: "esas",
       profile: {
         name: localStorage.getItem("huso_name") || "King ELİK",
         id: "114001831",
         avatar: localStorage.getItem("huso_avatar") || "",
-        bio: localStorage.getItem("huso_bio") || "KING & QUEEN Sahibi"
+        bio: localStorage.getItem("huso_bio") || "KING & QUEEN Sahibi",
+        coins: Number(localStorage.getItem("huso_coins") || 0),
+        activeMine: localStorage.getItem("huso_mine") || "",
+        msgAccess: localStorage.getItem("huso_msg_access") || "Dostlar"
       },
-      openedRoom: null, // null = otaq siyahısı, "own" = öz odan (16 mik), "other" = başqa otaq
+      openedRoom: null,
       ownMics: Array.from({ length: 16 }, (_, i) => ({
         locked: false,
         live: i === 0,
@@ -228,10 +232,40 @@
       ]
     };
 
+    const fmtCoins = (n) => {
+      if (n >= 1000000) return (n / 1000000).toFixed(2).replace(/\.00$/, "") + "M";
+      if (n >= 1000) return Math.round(n / 1000) + "K";
+      return String(n);
+    };
+
     function saveProfile() {
       localStorage.setItem("huso_name", state.profile.name);
       localStorage.setItem("huso_avatar", state.profile.avatar);
       localStorage.setItem("huso_bio", state.profile.bio);
+      localStorage.setItem("huso_coins", String(state.profile.coins));
+      localStorage.setItem("huso_mine", state.profile.activeMine);
+      localStorage.setItem("huso_msg_access", state.profile.msgAccess);
+    }
+
+    function buyMine(id) {
+      const m = MINES.find(x => x.id === id);
+      if (!m) return;
+      state.profile.activeMine = m.id;
+      state.profile.coins += m.instant;
+      saveProfile();
+      openModal(`
+        <div class="row"><strong>⛏️ ${m.name} Aktivdir</strong><button class="btn-ghost" onclick="closeModal()">✕</button></div>
+        <p class="muted" style="margin-top:10px">Demo aktivləşdirmə: +${fmtCoins(m.instant)} jeton hesabına əlavə olundu. Gündəlik +${fmtCoins(m.daily)} jeton toplaya bilərsən.</p>
+      `);
+      render();
+    }
+
+    function claimDailyMine() {
+      const m = MINES.find(x => x.id === state.profile.activeMine);
+      if (!m) return;
+      state.profile.coins += m.daily;
+      saveProfile();
+      render();
     }
 
     function openModal(html) {
@@ -261,8 +295,8 @@
       let reply = "Problemin qeydə alındı: \"" + txt + "\". Komandaya ötürüldü.";
       const low = txt.toLowerCase();
       if (low.includes("salam")) reply = "Salam! Necə kömək edə bilərəm? Hansı bölmədə problem var?";
-      else if (low.includes("mik") || low.includes("səs")) reply = "Öz odanda oturacağa basıb kilidləyə/aça bilərsən. Başqa odada isə səs icazə ilə açılır.";
-      else if (low.includes("ad") || low.includes("şəkil")) reply = "Ben bölməsindən adını və şəklini dərhal dəyişə bilərsən.";
+      else if (low.includes("mədən") || low.includes("jeton")) reply = "Ben bölməsində 10₼ (500K + gündəlik 30K) və 50₼ (2M + gündəlik 150K) mədən kartları var.";
+      else if (low.includes("yaz") || low.includes("mesaj")) reply = "Mesaj icazəsi indi: " + state.profile.msgAccess + ". Ben → Parametrlər-dən dəyişə bilərsən.";
       state.agentChats.push({ from: "bot", text: reply });
       render();
     }
@@ -324,7 +358,7 @@
               <div class="profile-mini">
                 ${avatarHtml("crown-ava")}
                 <div>
-                  <div class="brand-tag">HUSO VIP</div>
+                  <div class="brand-tag">HUSO VIP · ${fmtCoins(state.profile.coins)} JETON</div>
                   <div class="user-name">${state.profile.name}</div>
                 </div>
               </div>
@@ -471,7 +505,7 @@
       } else if (state.tab === "mesajlar") {
         view = `
           <div class="hero">
-            <div class="brand-tag">DƏSTƏK & SÖHBƏT</div>
+            <div class="brand-tag">DƏSTƏK · KİM YAZA BİLƏR: ${state.profile.msgAccess.toUpperCase()}</div>
             <div class="user-name">Mesajlar</div>
           </div>
           <div class="card">
@@ -489,12 +523,13 @@
           </div>
         `;
       } else {
+        const activeMineObj = MINES.find(x => x.id === state.profile.activeMine);
         view = `
           <div class="hero">
             <div class="profile-mini">
               ${avatarHtml("crown-ava")}
               <div>
-                <div class="brand-tag">PROFİL & AYARLAR</div>
+                <div class="brand-tag">PROFİL · ${fmtCoins(state.profile.coins)} JETON</div>
                 <div class="user-name">${state.profile.name}</div>
                 <div class="muted">ID: ${state.profile.id}</div>
               </div>
@@ -502,7 +537,36 @@
           </div>
 
           <div class="card">
-            <strong>Ayarlar — Ad və Şəkil</strong>
+            <strong>⛏️ Mədən Alışı (Demo)</strong>
+            <div class="muted" style="margin-top:4px">Aylıq paket al, dərhal jeton və gündəlik bonus götür.</div>
+            ${MINES.map(m => `
+              <div class="mine-card">
+                <div>
+                  <strong>${m.name} (${m.price})</strong>
+                  <div class="muted">İlk: +${fmtCoins(m.instant)} · Gündəlik: +${fmtCoins(m.daily)}</div>
+                </div>
+                <button class="btn-gold" onclick="buyMine('${m.id}')">${state.profile.activeMine===m.id?'Aktiv':'Al'}</button>
+              </div>
+            `).join("")}
+            ${activeMineObj ? `
+              <div class="row" style="margin-top:12px">
+                <span class="muted">Aktiv: <strong>${activeMineObj.name}</strong></span>
+                <button class="btn-ghost" onclick="claimDailyMine()">+${fmtCoins(activeMineObj.daily)} Topla</button>
+              </div>
+            ` : ""}
+          </div>
+
+          <div class="card">
+            <strong>⚙️ Parametrlər — Kim mənə yaza bilər?</strong>
+            <select id="msgAccessSel" onchange="state.profile.msgAccess=this.value;saveProfile();render();">
+              ${["Hamı","Dostlar","Takibləşdiklərim","Takib edənlər","Heç kim"].map(opt => `
+                <option value="${opt}" ${state.profile.msgAccess===opt?'selected':''}>${opt}</option>
+              `).join("")}
+            </select>
+          </div>
+
+          <div class="card">
+            <strong>Profil Ayarları — Ad və Şəkil</strong>
             <input id="editName" value="${state.profile.name}" placeholder="Adın" />
             <input id="editBio" value="${state.profile.bio}" placeholder="Qısa status" />
             <div style="margin-top:10px">
@@ -514,12 +578,6 @@
                 Yadda saxla
               </button>
             </div>
-          </div>
-
-          <div class="card">
-            <div class="row"><span>Dil</span><strong>Azərbaycan</strong></div>
-            <div class="row" style="margin-top:10px"><span>Tema</span><strong>Qızılı-Qara</strong></div>
-            <div class="row" style="margin-top:10px"><span>Dəstək</span><button class="btn-ghost" onclick="openAgentChat()">HuSo Agent</button></div>
           </div>
         `;
       }
