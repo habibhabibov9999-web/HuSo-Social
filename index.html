@@ -6,13 +6,15 @@
   <title>HuSo</title>
   <style>
     :root {
-      --bg: #0b0d14;
-      --surface: #151926;
-      --surface-2: #1f2538;
-      --gold: #f5c542;
-      --text: #f7f8fc;
-      --muted: #a3aec2;
+      --bg: #07080d;
+      --surface: #131724;
+      --surface-2: #1c2234;
+      --gold: #f7c948;
+      --gold-2: #c48414;
+      --text: #f7f9fc;
+      --muted: #9da8bd;
       --green: #22c55e;
+      --red: #ef4444;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -21,74 +23,171 @@
       background: var(--bg);
       color: var(--text);
       font-family: system-ui, -apple-system, sans-serif;
-      padding-bottom: 92px;
+      padding-bottom: 96px;
     }
     .app { max-width: 480px; margin: 0 auto; min-height: 100vh; }
+
     .hero {
       padding: 18px 16px 20px;
-      background: linear-gradient(180deg, #3a2909 0%, #151926 70%, var(--bg) 100%);
-      border-bottom: 1px solid rgba(245, 197, 66, 0.35);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(247, 201, 72, 0.34), transparent 62%),
+        linear-gradient(180deg, #352509 0%, #131724 72%, var(--bg) 100%);
+      border-bottom: 1px solid rgba(247, 201, 72, 0.3);
     }
     .top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .profile-mini { display: flex; align-items: center; gap: 11px; }
+    .profile-mini { display: flex; align-items: center; gap: 12px; }
     .crown-ava {
-      width: 52px; height: 52px; border-radius: 50%;
-      background: linear-gradient(145deg, #ffd86b, #8a5607);
-      color: #111; font-weight: 900; font-size: 22px;
-      display: grid; place-items: center;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: linear-gradient(145deg, #ffe07d, #9b5d08);
+      color: #111; font-weight: 900; font-size: 24px;
+      display: grid; place-items: center; overflow: hidden;
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 18px rgba(247, 201, 72, 0.35);
     }
-    .brand-tag { font-size: 12px; color: var(--gold); font-weight: 800; }
+    .crown-ava img { width: 100%; height: 100%; object-fit: cover; }
+    .brand-tag { font-size: 11px; color: var(--gold); font-weight: 900; letter-spacing: 1px; }
     .user-name { font-size: 18px; font-weight: 900; }
     .btn-gold {
-      background: linear-gradient(135deg, #ffd86b, #c98312);
+      background: linear-gradient(135deg, #ffe07d, #c88211);
       color: #111; border: none; border-radius: 999px;
       padding: 10px 15px; font-weight: 900; font-size: 13px; cursor: pointer;
     }
+    .btn-ghost {
+      background: var(--surface-2); color: var(--text);
+      border: 1px solid rgba(255,255,255,0.14); border-radius: 999px;
+      padding: 8px 13px; font-weight: 800; font-size: 12px; cursor: pointer;
+    }
+
     .banner {
       margin-top: 14px; padding: 14px 16px; border-radius: 18px;
-      background: rgba(245, 197, 66, 0.14);
-      border: 1px solid rgba(245, 197, 66, 0.4);
+      background: linear-gradient(90deg, rgba(247,201,72,0.2), rgba(196,132,20,0.1));
+      border: 1px solid rgba(247,201,72,0.38);
       display: flex; justify-content: space-between; align-items: center;
     }
-    .sec-title { padding: 16px 16px 10px; font-size: 16px; font-weight: 900; display: flex; justify-content: space-between; }
-    .friends { display: flex; gap: 14px; padding: 0 16px 6px; overflow-x: auto; }
-    .friend { flex: 0 0 auto; width: 66px; text-align: center; }
-    .f-ring {
-      width: 60px; height: 60px; margin: 0 auto 6px; border-radius: 50%; padding: 2px;
-      background: linear-gradient(135deg, var(--gold), #38bdf8); display: grid; place-items: center;
+
+    .sec-title {
+      padding: 16px 16px 10px;
+      font-size: 16px; font-weight: 900;
+      display: flex; justify-content: space-between; align-items: center;
     }
-    .f-inner { width: 100%; height: 100%; border-radius: 50%; background: var(--surface); display: grid; place-items: center; font-weight: 900; }
-    .games { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 0 16px; }
-    .game-card { border-radius: 20px; padding: 18px 14px; cursor: pointer; border: 1px solid rgba(255,255,255,0.12); }
-    .g1 { background: linear-gradient(155deg, #5a3a09, #171923); }
-    .g2 { background: linear-gradient(155deg, #0d5c3d, #111820); }
-    .g3 { background: linear-gradient(155deg, #6d28d9, #171426); }
-    .g4 { background: linear-gradient(155deg, #b45309, #1b1410); }
-    .g-ico { font-size: 36px; margin-bottom: 8px; }
-    .g-name { font-size: 18px; font-weight: 900; }
-    .g-desc { font-size: 12px; color: var(--muted); }
-    .chips { display: flex; gap: 8px; padding: 12px 16px; overflow-x: auto; }
-    .chip { background: var(--surface); color: var(--muted); border: 1px solid rgba(255,255,255,0.12); border-radius: 999px; padding: 8px 14px; font-weight: 800; }
-    .chip.active { background: var(--gold); color: #111; }
-    .card { margin: 0 16px 12px; padding: 15px; border-radius: 18px; background: var(--surface); display: flex; justify-content: space-between; align-items: center; }
     .muted { color: var(--muted); font-size: 13px; }
-    .seats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 8px; padding: 10px 16px 18px; }
-    .seat { display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; }
-    .seat-ring { width: 56px; height: 56px; border-radius: 50%; background: var(--surface-2); border: 2px solid rgba(245,197,66,0.4); display: grid; place-items: center; font-size: 20px; }
-    .seat-ring.on { border-color: var(--green); }
-    .nav { position: fixed; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(5, 1fr); background: #090b11; border-top: 1px solid rgba(255,255,255,0.1); padding: 8px 4px 12px; }
-    .nav button { background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; }
-    .nav button .ico { font-size: 24px; }
+
+    /* Arkadaşlar — ad yazılmır */
+    .friends { display: flex; gap: 14px; padding: 0 16px 6px; overflow-x: auto; }
+    .friend { flex: 0 0 auto; cursor: pointer; }
+    .f-ring {
+      width: 62px; height: 62px; border-radius: 50%; padding: 2.5px;
+      background: linear-gradient(135deg, var(--gold), #ec4899, #38bdf8);
+      display: grid; place-items: center;
+    }
+    .f-ring.agent { background: linear-gradient(135deg, #22c55e, #f7c948); }
+    .f-inner {
+      width: 100%; height: 100%; border-radius: 50%;
+      background: var(--surface); display: grid; place-items: center;
+      font-weight: 900; font-size: 19px;
+    }
+
+    /* Oyunlar */
+    .games { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 0 16px; }
+    .game-card {
+      border-radius: 22px; padding: 18px 14px; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+    }
+    .g1 { background: linear-gradient(155deg, #5c3b09, #161923); border-color: rgba(247,201,72,0.45); }
+    .g2 { background: linear-gradient(155deg, #0c5d3e, #101820); }
+    .g3 { background: linear-gradient(155deg, #7328d8, #161326); }
+    .g4 { background: linear-gradient(155deg, #b45309, #1b1410); }
+    .g-ico { font-size: 38px; margin-bottom: 8px; }
+    .g-name { font-size: 18px; font-weight: 900; }
+    .g-desc { font-size: 12px; color: rgba(255,255,255,0.78); }
+
+    /* Oda kartları & 3 bölmə */
+    .room-card {
+      margin: 12px 16px 0; padding: 16px; border-radius: 20px;
+      background: var(--surface); border: 1px solid rgba(255,255,255,0.1);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; cursor: pointer;
+    }
+    .room-card.own {
+      background: linear-gradient(135deg, rgba(247,201,72,0.22), var(--surface));
+      border-color: rgba(247,201,72,0.55);
+    }
+    .room-grid3 {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+      padding: 14px 16px 0;
+    }
+    .mini-col {
+      background: var(--surface); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 18px; padding: 12px 10px; text-align: center; cursor: pointer;
+    }
+    .mini-col strong { display: block; font-size: 13px; color: var(--gold); margin-bottom: 6px; }
+    .mini-col span { display: block; font-size: 12px; color: var(--text); font-weight: 700; }
+    .mini-col small { display: block; font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+    /* 16 yumru mikrofon */
+    .mics16 {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 8px;
+      padding: 12px 16px 18px;
+    }
+    .mic { display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; }
+    .mic-c {
+      width: 58px; height: 58px; border-radius: 50%;
+      background: var(--surface-2); border: 2px solid rgba(247,201,72,0.45);
+      display: grid; place-items: center; font-size: 20px;
+    }
+    .mic-c.live { border-color: var(--green); box-shadow: 0 0 12px rgba(34,197,94,0.45); }
+    .mic-c.locked { border-color: var(--red); background: rgba(239,68,68,0.16); }
+    .mic span { font-size: 11px; color: var(--muted); font-weight: 700; }
+
+    /* Kartlar & inputlar */
+    .card {
+      margin: 12px 16px 0; padding: 15px; border-radius: 18px;
+      background: var(--surface); border: 1px solid rgba(255,255,255,0.08);
+    }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    input, textarea {
+      width: 100%; background: var(--surface-2); color: var(--text);
+      border: 1px solid rgba(255,255,255,0.14); border-radius: 14px;
+      padding: 11px 13px; font-size: 14px; margin-top: 8px;
+    }
+
+    /* Chat */
+    .chat-box { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; max-height: 280px; overflow-y: auto; }
+    .msg { padding: 10px 12px; border-radius: 14px; font-size: 13px; max-width: 85%; }
+    .msg.bot { background: var(--surface-2); border: 1px solid rgba(247,201,72,0.3); align-self: flex-start; }
+    .msg.me { background: linear-gradient(135deg, #ffe07d, #c88211); color: #111; font-weight: 700; align-self: flex-end; }
+
+    /* Alt menyu */
+    .nav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      background: #090b12; border-top: 1px solid rgba(247,201,72,0.22);
+      padding: 8px 4px 12px;
+    }
+    .nav button {
+      background: none; border: none; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      font-size: 11px; cursor: pointer;
+    }
+    .nav button .ico { font-size: 25px; line-height: 1; transition: transform 0.15s; }
     .nav button.active { color: var(--gold); font-weight: 900; }
-    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .nav button.active .ico { transform: scale(1.12); }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 60;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
     .modal-bg.open { display: flex; }
-    .modal-box { width: 100%; max-width: 420px; background: var(--surface); border: 1px solid rgba(245,197,66,0.4); border-radius: 20px; padding: 18px; }
+    .modal-box {
+      width: 100%; max-width: 440px; background: var(--surface);
+      border: 1px solid rgba(247,201,72,0.45); border-radius: 22px;
+      padding: 18px; max-height: 85vh; overflow-y: auto;
+    }
   </style>
 </head>
 <body>
-  <div class="app" id="app">
-    <div class="hero"><div class="user-name">HuSo açılır...</div></div>
-  </div>
+  <div class="app" id="app"></div>
 
   <div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
     <div class="modal-box" id="modalBox"></div>
@@ -97,72 +196,353 @@
   <script>
     window.onerror = function(msg) {
       document.getElementById("app").innerHTML =
-        "<div style='padding:24px;color:#ffd86b'><h3>Xəta</h3><p>" + msg + "</p></div>";
+        "<div style='padding:24px;color:#ffe07d'><h3>Xəta</h3><p>" + msg + "</p></div>";
     };
 
     const state = {
-      tab: "huso",
-      region: "Hamısı",
-      activeRoom: 0,
-      rooms: [
-        { name: "KING & QUEEN", id: "6618861", region: "Azərbaycan", seats: Array(15).fill(false) },
-        { name: "İstanbul Səs", id: "7741209", region: "Türkiyə", seats: Array(15).fill(false) },
-        { name: "Avropa Zal", id: "8810452", region: "Avropa", seats: Array(15).fill(false) }
+      tab: "esas",
+      profile: {
+        name: localStorage.getItem("huso_name") || "King ELİK",
+        id: "114001831",
+        avatar: localStorage.getItem("huso_avatar") || "",
+        bio: localStorage.getItem("huso_bio") || "KING & QUEEN Sahibi"
+      },
+      openedRoom: null, // null = otaq siyahısı, "own" = öz odan (16 mik), "other" = başqa otaq
+      ownMics: Array.from({ length: 16 }, (_, i) => ({
+        locked: false,
+        live: i === 0,
+        label: i === 0 ? "Şef" : "Boş"
+      })),
+      otherRoom: {
+        name: "İstanbul Səs",
+        host: "Anadolu",
+        myMicOpen: false,
+        requested: false
+      },
+      posts: [
+        { user: "Queen", text: "Bu gecə KING & QUEEN səhnəsində musiqi var ✨", tag: "VIP" },
+        { user: "Crazy", text: "Yeni turnirə kim qoşulur? 🔥", tag: "Oyun" }
+      ],
+      agentChats: [
+        { from: "bot", text: "Salam! Mən HuSo Agentəm. Problemini və ya sualını bura yaz, dərhal qeydə alım." }
       ]
     };
 
-    function openGame(title, text) {
-      document.getElementById("modalBox").innerHTML =
-        "<div class='top-row'><strong>" + title + "</strong><button class='btn-gold' onclick='closeModal()'>Bağla</button></div>" +
-        "<p class='muted' style='margin-top:12px'>" + text + "</p>";
+    function saveProfile() {
+      localStorage.setItem("huso_name", state.profile.name);
+      localStorage.setItem("huso_avatar", state.profile.avatar);
+      localStorage.setItem("huso_bio", state.profile.bio);
+    }
+
+    function openModal(html) {
+      document.getElementById("modalBox").innerHTML = html;
       document.getElementById("modalBg").classList.add("open");
     }
     function closeModal() { document.getElementById("modalBg").classList.remove("open"); }
 
+    function avatarHtml(sizeClass = "crown-ava") {
+      if (state.profile.avatar) {
+        return `<div class="${sizeClass}"><img src="${state.profile.avatar}" alt="avatar" /></div>`;
+      }
+      return `<div class="${sizeClass}">👑</div>`;
+    }
+
+    function openAgentChat() {
+      state.tab = "mesajlar";
+      render();
+    }
+
+    function sendAgentMsg() {
+      const inp = document.getElementById("agentInput");
+      if (!inp) return;
+      const txt = inp.value.trim();
+      if (!txt) return;
+      state.agentChats.push({ from: "me", text: txt });
+      let reply = "Problemin qeydə alındı: \"" + txt + "\". Komandaya ötürüldü.";
+      const low = txt.toLowerCase();
+      if (low.includes("salam")) reply = "Salam! Necə kömək edə bilərəm? Hansı bölmədə problem var?";
+      else if (low.includes("mik") || low.includes("səs")) reply = "Öz odanda oturacağa basıb kilidləyə/aça bilərsən. Başqa odada isə səs icazə ilə açılır.";
+      else if (low.includes("ad") || low.includes("şəkil")) reply = "Ben bölməsindən adını və şəklini dərhal dəyişə bilərsən.";
+      state.agentChats.push({ from: "bot", text: reply });
+      render();
+    }
+
+    function toggleOwnMic(i) {
+      const m = state.ownMics[i];
+      openModal(`
+        <div class="row">
+          <strong>Mikrofon #${i + 1} (Öz Odan)</strong>
+          <button class="btn-ghost" onclick="closeModal()">✕</button>
+        </div>
+        <p class="muted" style="margin-top:10px">Status: ${m.locked ? "🔒 Kilidli" : (m.live ? "🎙️ Açıq" : "Boş")}</p>
+        <div class="row" style="margin-top:14px;flex-wrap:wrap">
+          <button class="btn-gold" onclick="state.ownMics[${i}].locked=!state.ownMics[${i}].locked;if(state.ownMics[${i}].locked)state.ownMics[${i}].live=false;closeModal();render();">
+            ${m.locked ? "Kilidi Aç" : "Kilidlə"}
+          </button>
+          <button class="btn-ghost" onclick="if(!state.ownMics[${i}].locked){state.ownMics[${i}].live=!state.ownMics[${i}].live;state.ownMics[${i}].label=state.ownMics[${i}].live?'Sən':'Boş';}closeModal();render();">
+            ${m.live ? "Səsi Bağla" : "Səsi Aç"}
+          </button>
+        </div>
+      `);
+    }
+
+    function openOtherRoom() {
+      state.openedRoom = "other";
+      render();
+    }
+
+    function openGame(title, desc) {
+      openModal(`
+        <div class="row">
+          <strong style="font-size:18px">${title}</strong>
+          <button class="btn-gold" onclick="closeModal()">Bağla</button>
+        </div>
+        <p class="muted" style="margin-top:12px">${desc}</p>
+      `);
+    }
+
+    function handleAvatarUpload(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        state.profile.avatar = e.target.result;
+        saveProfile();
+        render();
+      };
+      reader.readAsDataURL(file);
+    }
+
     function render() {
       const app = document.getElementById("app");
       let view = "";
-      if (state.tab === "huso") {
-        view =
-          "<div class='hero'><div class='top-row'><div class='profile-mini'><div class='crown-ava'>👑</div><div><div class='brand-tag'>HUSO VIP</div><div class='user-name'>King ELİK</div></div></div><button class='btn-gold' onclick=\"state.tab='oda';render()\">Otağa keç</button></div><div class='banner'><div><strong>Qızıl Səhnə Hazırdır</strong><div class='muted'>15 mikrofon · Oyunlar</div></div><strong style='color:var(--gold)'>LIVE</strong></div></div>" +
-          "<div class='sec-title'><span>Arkadaşlar</span></div><div class='friends'>" +
-          ["Queen","Crazy","Susqun","Nova","Zafa"].map(n => "<div class='friend' onclick=\"state.tab='oda';render()\"><div class='f-ring'><div class='f-inner'>" + n[0] + "</div></div><span class='muted'>" + n + "</span></div>").join("") +
-          "</div><div class='sec-title'><span>Oyunlar</span></div><div class='games'>" +
-          "<div class='game-card g1' onclick=\"openGame('🁣 Domino','Domino masası açıldı.')\"><div class='g-ico'>🁣</div><div class='g-name'>Domino</div><div class='g-desc'>Masa oyunu</div></div>" +
-          "<div class='game-card g2' onclick=\"openGame('🎱 Bilyard','Bilyard masası hazırdır.')\"><div class='g-ico'>🎱</div><div class='g-name'>Bilyard</div><div class='g-desc'>8-ball masa</div></div>" +
-          "<div class='game-card g3' onclick=\"openGame('🎯 Karambol','Karambol taxtası açıldı.')\"><div class='g-ico'>🎯</div><div class='g-name'>Karambol</div><div class='g-desc'>Taxta oyunu</div></div>" +
-          "<div class='game-card g4' onclick=\"openGame('♟️ Jakkaro','Jakkaro lövhəsi hazırdır.')\"><div class='g-ico'>♟️</div><div class='g-name'>Jakkaro</div><div class='g-desc'>4 nəfərlik</div></div></div>";
+
+      if (state.tab === "esas") {
+        view = `
+          <div class="hero">
+            <div class="top-row">
+              <div class="profile-mini">
+                ${avatarHtml("crown-ava")}
+                <div>
+                  <div class="brand-tag">HUSO VIP</div>
+                  <div class="user-name">${state.profile.name}</div>
+                </div>
+              </div>
+              <button class="btn-gold" onclick="state.tab='oda';state.openedRoom='own';render()">Öz Odam</button>
+            </div>
+            <div class="banner">
+              <div>
+                <strong>Qızıl Səhnə Hazırdır</strong>
+                <div class="muted">16 mikrofon · Bölmə otaqları · Oyunlar</div>
+              </div>
+              <span style="color:var(--gold);font-weight:900">LIVE</span>
+            </div>
+          </div>
+
+          <div class="sec-title"><span>Arkadaşlar</span><span class="muted">Sürətli keçid</span></div>
+          <div class="friends">
+            <div class="friend" onclick="openAgentChat()">
+              <div class="f-ring agent"><div class="f-inner">🤖</div></div>
+            </div>
+            ${["Q","C","S","N","Z"].map(ch => `
+              <div class="friend" onclick="state.tab='oda';render()">
+                <div class="f-ring"><div class="f-inner">${ch}</div></div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="sec-title"><span>Oyunlar</span><span class="muted">Daxil ol</span></div>
+          <div class="games">
+            <div class="game-card g1" onclick="openGame('🁣 Domino','Domino masası açıldı.')">
+              <div class="g-ico">🁣</div><div class="g-name">Domino</div><div class="g-desc">Masa oyunu</div>
+            </div>
+            <div class="game-card g2" onclick="openGame('🎱 Bilyard','Bilyard masası hazırdır.')">
+              <div class="g-ico">🎱</div><div class="g-name">Bilyard</div><div class="g-desc">8-ball masa</div>
+            </div>
+            <div class="game-card g3" onclick="openGame('🎯 Karambol','Karambol taxtası açıldı.')">
+              <div class="g-ico">🎯</div><div class="g-name">Karambol</div><div class="g-desc">Taxta oyunu</div>
+            </div>
+            <div class="game-card g4" onclick="openGame('♟️ Jakkaro','Jakkaro lövhəsi hazırdır.')">
+              <div class="g-ico">♟️</div><div class="g-name">Jakkaro</div><div class="g-desc">4 nəfərlik</div>
+            </div>
+          </div>
+        `;
       } else if (state.tab === "oda") {
-        const regions = ["Hamısı", "Azərbaycan", "Türkiyə", "Avropa"];
-        const list = state.region === "Hamısı" ? state.rooms : state.rooms.filter(r => r.region === state.region);
-        const cur = state.rooms[state.activeRoom] || state.rooms[0];
-        view =
-          "<div class='hero'><div class='top-row'><div><div class='brand-tag'>SƏSLİ OTAQLAR</div><div class='user-name'>" + cur.name + "</div></div><span class='muted'>ID: " + cur.id + "</span></div></div>" +
-          "<div class='chips'>" + regions.map(reg => "<button class='chip " + (state.region===reg?"active":"") + "' onclick=\"state.region='" + reg + "';render()\">" + reg + "</button>").join("") + "</div>" +
-          list.map((r, idx) => "<div class='card' onclick='state.activeRoom=" + idx + ";render()'><div><strong>" + r.name + "</strong><div class='muted'>" + r.region + " · ID: " + r.id + "</div></div><button class='btn-gold'>Seç</button></div>").join("") +
-          "<div class='sec-title'><span>15 Mikrofon Yeri</span></div><div class='seats'>" +
-          cur.seats.map((on, i) => "<div class='seat' onclick='curSeat(" + i + ")'><div class='seat-ring " + (on?"on":"") + "'>" + (on?"🎙️":"+") + "</div><span class='muted'>#" + (i+1) + "</span></div>").join("") + "</div>";
+        if (state.openedRoom === "own") {
+          view = `
+            <div class="hero">
+              <div class="top-row">
+                <div>
+                  <div class="brand-tag">ÖZ ODAN</div>
+                  <div class="user-name">KING & QUEEN</div>
+                </div>
+                <button class="btn-ghost" onclick="state.openedRoom=null;render()">← Geri</button>
+              </div>
+              <div class="muted" style="margin-top:6px">Oturacağa bas: kilidlə, aç və ya səsini idarə et.</div>
+            </div>
+            <div class="mics16">
+              ${state.ownMics.map((m, i) => `
+                <div class="mic" onclick="toggleOwnMic(${i})">
+                  <div class="mic-c ${m.locked ? 'locked' : (m.live ? 'live' : '')}">
+                    ${m.locked ? '🔒' : (m.live ? '🎙️' : '+')}
+                  </div>
+                  <span>${m.locked ? 'Kilid' : m.label}</span>
+                </div>
+              `).join("")}
+            </div>
+          `;
+        } else if (state.openedRoom === "other") {
+          view = `
+            <div class="hero">
+              <div class="top-row">
+                <div>
+                  <div class="brand-tag">BAŞQA OTAQ</div>
+                  <div class="user-name">${state.otherRoom.name}</div>
+                </div>
+                <button class="btn-ghost" onclick="state.openedRoom=null;render()">← Geri</button>
+              </div>
+            </div>
+            <div class="card">
+              <div><strong>Yönəldici: ${state.otherRoom.host}</strong><div class="muted">Öz odan deyil — səs icazə ilə açılır.</div></div>
+            </div>
+            <div class="card">
+              <div class="row">
+                <div>
+                  <strong>Sənin mikrofonun</strong>
+                  <div class="muted">${state.otherRoom.myMicOpen ? "🎙️ Yönəldici açdı" : "🔇 Bağlıdır (özün aça bilmirsən)"}</div>
+                </div>
+                <button class="btn-gold" onclick="state.otherRoom.requested=true;render()">
+                  ${state.otherRoom.requested ? "İstək göndərildi" : "Səs istə"}
+                </button>
+              </div>
+            </div>
+          `;
+        } else {
+          view = `
+            <div class="hero">
+              <div class="brand-tag">OTAQLAR</div>
+              <div class="user-name">Səsli Mərkəz</div>
+            </div>
+
+            <div class="room-card own" onclick="state.openedRoom='own';render()">
+              <div>
+                <div class="brand-tag">ÖZ ODAN</div>
+                <strong style="font-size:17px">KING & QUEEN</strong>
+                <div class="muted">16 mikrofon · Kilid və səs nəzarəti</div>
+              </div>
+              <button class="btn-gold">Aç</button>
+            </div>
+
+            <div class="room-grid3">
+              <div class="mini-col" onclick="openOtherRoom()">
+                <strong>Üyə</strong>
+                <span>KING & QUEEN</span>
+                <small>Üzv otaq</small>
+              </div>
+              <div class="mini-col" onclick="openOtherRoom()">
+                <strong>Takib Edilən</strong>
+                <span>İstanbul Səs</span>
+                <small>İzlənilən</small>
+              </div>
+              <div class="mini-col" onclick="openOtherRoom()">
+                <strong>Son Giriş</strong>
+                <span>Avropa Zal</span>
+                <small>Son otaq</small>
+              </div>
+            </div>
+          `;
+        }
       } else if (state.tab === "anlar") {
-        view = "<div class='hero'><div class='user-name'>Anlar</div></div><div class='card' style='margin-top:14px'><div><strong>King ELİK</strong><div class='muted'>HuSo işləyir.</div></div></div>";
+        view = `
+          <div class="hero">
+            <div class="brand-tag">CANLI AXIN</div>
+            <div class="user-name">Anlar ✨</div>
+          </div>
+          <div class="card">
+            <input id="newPost" placeholder="Yeni an paylaş..." onkeydown="if(event.key==='Enter'&&this.value.trim()){state.posts.unshift({user:state.profile.name,text:this.value.trim(),tag:'Yeni'});render();}" />
+          </div>
+          ${state.posts.map(p => `
+            <div class="card">
+              <div class="row"><strong>${p.user}</strong><span class="btn-ghost">${p.tag}</span></div>
+              <p class="muted" style="margin:8px 0 0">${p.text}</p>
+            </div>
+          `).join("")}
+        `;
       } else if (state.tab === "mesajlar") {
-        view = "<div class='hero'><div class='user-name'>Mesajlar</div></div><div class='card' style='margin-top:14px'><div><strong>KING & QUEEN Qrupu</strong><div class='muted'>Otaq hazırdır.</div></div></div>";
+        view = `
+          <div class="hero">
+            <div class="brand-tag">DƏSTƏK & SÖHBƏT</div>
+            <div class="user-name">Mesajlar</div>
+          </div>
+          <div class="card">
+            <div class="row">
+              <div><strong>🤖 HuSo Agent</strong><div class="muted">Avtomatik problem və sual köməkçisi</div></div>
+              <span class="btn-gold">Aktiv</span>
+            </div>
+            <div class="chat-box">
+              ${state.agentChats.map(m => `<div class="msg ${m.from}">${m.text}</div>`).join("")}
+            </div>
+            <div class="row" style="margin-top:10px">
+              <input id="agentInput" style="margin-top:0" placeholder="Salam yaz və ya problemi bildir..." onkeydown="if(event.key==='Enter')sendAgentMsg()" />
+              <button class="btn-gold" onclick="sendAgentMsg()">Göndər</button>
+            </div>
+          </div>
+        `;
       } else {
-        view = "<div class='hero'><div class='user-name'>King ELİK</div><div class='muted'>ID: 114001831</div></div><div class='card' style='margin-top:14px'><strong>Tema</strong><span class='muted'>Qızılı-Qara</span></div>";
+        view = `
+          <div class="hero">
+            <div class="profile-mini">
+              ${avatarHtml("crown-ava")}
+              <div>
+                <div class="brand-tag">PROFİL & AYARLAR</div>
+                <div class="user-name">${state.profile.name}</div>
+                <div class="muted">ID: ${state.profile.id}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <strong>Ayarlar — Ad və Şəkil</strong>
+            <input id="editName" value="${state.profile.name}" placeholder="Adın" />
+            <input id="editBio" value="${state.profile.bio}" placeholder="Qısa status" />
+            <div style="margin-top:10px">
+              <label class="btn-ghost" style="display:inline-block;cursor:pointer">
+                📷 Şəkil seç
+                <input type="file" accept="image/*" style="display:none" onchange="handleAvatarUpload(this)" />
+              </label>
+              <button class="btn-gold" style="margin-left:8px" onclick="state.profile.name=document.getElementById('editName').value.trim()||'King ELİK';state.profile.bio=document.getElementById('editBio').value.trim();saveProfile();render();">
+                Yadda saxla
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="row"><span>Dil</span><strong>Azərbaycan</strong></div>
+            <div class="row" style="margin-top:10px"><span>Tema</span><strong>Qızılı-Qara</strong></div>
+            <div class="row" style="margin-top:10px"><span>Dəstək</span><button class="btn-ghost" onclick="openAgentChat()">HuSo Agent</button></div>
+          </div>
+        `;
       }
 
-      app.innerHTML = view +
-        "<nav class='nav'>" +
-        "<button class='" + (state.tab==="huso"?"active":"") + "' onclick=\"state.tab='huso';render()\"><span class='ico'>🎮</span><span>HuSo</span></button>" +
-        "<button class='" + (state.tab==="oda"?"active":"") + "' onclick=\"state.tab='oda';render()\"><span class='ico'>🏠</span><span>Oda</span></button>" +
-        "<button class='" + (state.tab==="anlar"?"active":"") + "' onclick=\"state.tab='anlar';render()\"><span class='ico'>🧭</span><span>Anlar</span></button>" +
-        "<button class='" + (state.tab==="mesajlar"?"active":"") + "' onclick=\"state.tab='mesajlar';render()\"><span class='ico'>💬</span><span>Mesajlar</span></button>" +
-        "<button class='" + (state.tab==="ben"?"active":"") + "' onclick=\"state.tab='ben';render()\"><span class='ico'>👤</span><span>Ben</span></button></nav>";
-    }
-
-    function curSeat(i) {
-      const cur = state.rooms[state.activeRoom] || state.rooms[0];
-      cur.seats[i] = !cur.seats[i];
-      render();
+      app.innerHTML = view + `
+        <nav class="nav">
+          <button class="${state.tab==='esas'?'active':''}" onclick="state.tab='esas';render()">
+            <span class="ico">🏡</span><span>Əsas</span>
+          </button>
+          <button class="${state.tab==='oda'?'active':''}" onclick="state.tab='oda';state.openedRoom=null;render()">
+            <span class="ico">🎙️</span><span>Oda</span>
+          </button>
+          <button class="${state.tab==='anlar'?'active':''}" onclick="state.tab='anlar';render()">
+            <span class="ico">✨</span><span>Anlar</span>
+          </button>
+          <button class="${state.tab==='mesajlar'?'active':''}" onclick="state.tab='mesajlar';render()">
+            <span class="ico">💌</span><span>Mesajlar</span>
+          </button>
+          <button class="${state.tab==='ben'?'active':''}" onclick="state.tab='ben';render()">
+            <span class="ico">⚙️</span><span>Ben</span>
+          </button>
+        </nav>
+      `;
     }
 
     render();
