@@ -33,6 +33,7 @@ jobs:
           npx cap init HuSo com.huso.app --web-dir www
           npx cap add android
           npx cap copy android
+          npx cap sync android
       - name: Apply HuSo app icon
         run: |
           ICON_FILE=""
