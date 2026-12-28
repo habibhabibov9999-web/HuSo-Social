@@ -1,71 +1,435 @@
-name: Build APK
-on:
-  workflow_dispatch:
-jobs:
-  apk:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 21
-      - uses: android-actions/setup-android@v3
-        with:
-          cmdline-version: 12.0
-          packages: platform-tools platforms;android-34 build-tools;34.0.0
-      - name: Accept all SDK licenses
-        run: |
-          yes | sdkmanager --licenses > /dev/null 2>&1 || true
-      - run: |
-          mkdir -p app_src/www
-          if [ -f index.html ]; then
-            cp index.html app_src/www/index.html
-          else
-            echo "<h1>HuSo</h1>" > app_src/www/index.html
-          fi
-          cd app_src
-          npm init -y
-          npm install --no-audit --no-fund @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init HuSo com.huso.app --web-dir www
-          npx cap add android
-          npx cap copy android
-      - name: Apply HuSo app icon
-        run: |
-          if [ -f icon.png ]; then
-            python3 -m pip install --quiet pillow
-            python3 - <<'EOF'
-          from PIL import Image
-          import os, shutil
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HuSo</title>
+  <style>
+    :root {
+      --bg: #050608;
+      --panel: #11141d;
+      --panel2: #191d2a;
+      --gold: #f0c24b;
+      --gold-dim: rgba(240, 194, 75, 0.28);
+      --text: #f5f7fb;
+      --muted: #9aa3b2;
+      --red: #ff3b5c;
+      --green: #22c55e;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; background: var(--bg); color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif; min-height: 100vh; overflow-x: hidden;
+    }
+    .shell { max-width: 480px; margin: 0 auto; min-height: 100vh; position: relative; }
 
-          src = Image.open("icon.png").convert("RGBA")
-          sizes = {
-              "mipmap-mdpi": 48,
-              "mipmap-hdpi": 72,
-              "mipmap-xhdpi": 96,
-              "mipmap-xxhdpi": 144,
-              "mipmap-xxxhdpi": 192,
-          }
-          res_root = "app_src/android/app/src/main/res"
-          anydpi = os.path.join(res_root, "mipmap-anydpi-v26")
-          if os.path.isdir(anydpi):
-              shutil.rmtree(anydpi)
-          for folder, px in sizes.items():
-              out_dir = os.path.join(res_root, folder)
-              os.makedirs(out_dir, exist_ok=True)
-              resized = src.resize((px, px), Image.Resampling.LANCZOS)
-              resized.save(os.path.join(out_dir, "ic_launcher.png"))
-              resized.save(os.path.join(out_dir, "ic_launcher_round.png"))
-          EOF
-          fi
-      - run: |
-          cd app_src/android
-          chmod +x gradlew
-          ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
-        with:
-          name: HuSo-APK
-          path: app_src/android/app/build/outputs/apk/debug/app-debug.apk
+    /* TOP & LOBBY */
+    .page { padding-bottom: 96px; min-height: 100vh; background: radial-gradient(circle at top, #1f332c 0%, #091311 40%, var(--bg) 82%); }
+    .top { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; }
+    .user-box { display: flex; align-items: center; gap: 10px; }
+    .ava {
+      width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--gold);
+      background: #1b170b; display: grid; place-items: center; font-weight: 900; color: var(--gold); font-size: 18px;
+    }
+    .pill {
+      background: rgba(0,0,0,0.6); border: 1px solid var(--gold-dim); color: var(--gold);
+      border-radius: 999px; padding: 8px 13px; font-size: 13px; font-weight: 800; cursor: pointer;
+    }
+    .sec-h { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px 8px; font-size: 16px; font-weight: 900; }
+    .friends-box {
+      margin: 0 16px 12px; padding: 12px 14px; border-radius: 16px;
+      background: rgba(17,20,29,0.78); border: 1px solid rgba(255,255,255,0.08);
+      font-size: 13px; color: var(--muted); display: flex; gap: 10px; overflow-x: auto; align-items: center;
+    }
+    .fr-chip {
+      flex: 0 0 auto; display: flex; align-items: center; gap: 8px;
+      background: var(--panel2); border: 1px solid var(--green); border-radius: 999px; padding: 6px 12px; color: var(--text); font-size: 13px; font-weight: 700;
+    }
+
+    /* GAMES GRID */
+    .games-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 0 16px; }
+    .g-card {
+      border-radius: 20px; padding: 20px 14px; cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.14); display: flex; flex-direction: column; gap: 8px;
+    }
+    .g-domino { background: linear-gradient(145deg, #3b290c, #12151f); border-color: var(--gold-dim); }
+    .g-pool { background: linear-gradient(145deg, #0d422d, #0a1411); }
+    .g-carrom { background: linear-gradient(145deg, #573215, #17120e); }
+    .g-jack { background: linear-gradient(145deg, #351d54, #110f1a); }
+    .g-ico { font-size: 36px; line-height: 1; }
+    .g-title { font-size: 18px; font-weight: 900; }
+    .g-sub { font-size: 12px; color: var(--muted); }
+
+    /* REGION CHIPS (Kəşfiyyat) */
+    .regions { display: flex; gap: 8px; padding: 0 16px 12px; overflow-x: auto; }
+    .reg-btn {
+      background: var(--panel); border: 1px solid rgba(255,255,255,0.14); color: var(--muted);
+      border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    }
+    .reg-btn.active { background: var(--gold); color: #111; border-color: var(--gold); }
+
+    /* ROOM CARDS */
+    .room-card {
+      margin: 0 16px 12px; padding: 15px; border-radius: 18px;
+      background: var(--panel); border: 1px solid var(--gold-dim);
+      display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+    }
+
+    /* ROOM STAGE */
+    .room {
+      min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between;
+      background-size: cover; background-position: center; position: relative; padding-bottom: 12px;
+    }
+    .room::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(5,6,8,0.88) 0%, rgba(5,6,8,0.52) 48%, rgba(5,6,8,0.96) 100%);
+      pointer-events: none;
+    }
+    .room > * { position: relative; z-index: 1; }
+    .r-top { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; gap: 8px; }
+    .r-ico { width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--gold); background: rgba(20,16,8,0.85); display: grid; place-items: center; font-size: 20px; }
+    .ico-btn { background: rgba(20,23,31,0.9); border: 1px solid rgba(255,255,255,0.16); color: #fff; border-radius: 12px; padding: 8px 12px; font-size: 16px; font-weight: 800; cursor: pointer; }
+
+    .seats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 8px; padding: 8px 12px; }
+    .seat { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
+    .seat-circle {
+      width: 58px; height: 58px; border-radius: 50%; background: rgba(16,19,27,0.9);
+      border: 1.5px solid rgba(255,255,255,0.22); display: grid; place-items: center; font-size: 22px; position: relative;
+    }
+    .seat-circle.speaking { border-color: var(--green); box-shadow: 0 0 14px rgba(34,197,94,0.65); }
+    .seat-circle.locked { border-color: rgba(255,255,255,0.12); background: rgba(10,11,15,0.96); }
+    .badge {
+      position: absolute; top: -3px; right: -2px; width: 20px; height: 20px; border-radius: 50%;
+      background: var(--red); color: #fff; font-size: 11px; display: grid; place-items: center;
+    }
+    .badge.on { background: var(--green); }
+    .seat-num { font-size: 11px; color: var(--muted); }
+    .seat-user { font-size: 11px; max-width: 76px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .room-body { display: flex; gap: 8px; padding: 0 12px; align-items: flex-end; }
+    .chat-feed { flex: 1; max-height: 155px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+    .msg { background: rgba(12,14,20,0.85); border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; padding: 8px 11px; font-size: 13px; }
+    .side-stack { display: flex; flex-direction: column; gap: 8px; }
+    .side-ico { width: 46px; height: 46px; border-radius: 14px; background: rgba(20,23,31,0.92); border: 1px solid var(--gold-dim); display: grid; place-items: center; font-size: 20px; cursor: pointer; }
+
+    .r-bottom { display: flex; align-items: center; gap: 8px; padding: 10px 12px 4px; background: rgba(5,6,8,0.94); border-top: 1px solid rgba(255,255,255,0.08); }
+    .r-inp { flex: 1; min-width: 0; background: rgba(255,255,255,0.12); border: none; border-radius: 999px; padding: 11px 14px; color: #fff; font-size: 14px; }
+    .gift-btn { background: linear-gradient(135deg, #f0c24b, #b45309); color: #111; font-weight: 900; border: none; border-radius: 999px; padding: 10px 14px; font-size: 16px; cursor: pointer; }
+
+    /* BIGGER BOTTOM NAV */
+    .bnav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      background: #0b0d13; border-top: 1px solid rgba(255,255,255,0.1);
+      padding: 8px 4px 12px;
+    }
+    .bnav button {
+      background: none; border: none; color: var(--muted);
+      font-size: 12px; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer;
+    }
+    .bnav button .nav-ico { font-size: 23px; line-height: 1; }
+    .bnav button.active { color: var(--gold); font-weight: 800; }
+
+    /* MODALS & SHEETS */
+    .overlay, .sheet { position: fixed; inset: 0; background: rgba(0,0,0,0.78); z-index: 80; display: none; align-items: center; justify-content: center; padding: 12px; }
+    .sheet { align-items: flex-end; padding: 0; z-index: 70; }
+    .overlay.open, .sheet.open { display: flex; }
+    .modal, .sheet-box {
+      width: 100%; max-width: 480px; background: var(--panel); border: 1px solid var(--gold-dim);
+      border-radius: 22px; padding: 16px; max-height: 90vh; overflow: auto;
+    }
+    .sheet-box { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+    .sheet-box input { width: 100%; background: var(--panel2); color: #fff; border: 1px solid rgba(255,255,255,0.16); border-radius: 12px; padding: 11px 12px; margin-top: 8px; font-size: 14px; }
+    .sheet-box button { width: 100%; margin-top: 9px; padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.14); background: var(--panel2); color: #fff; font-weight: 800; font-size: 14px; cursor: pointer; }
+    .sheet-box button.gold { background: var(--gold); color: #111; border: none; }
+    .sheet-box button.danger { background: rgba(255,59,92,0.2); color: #fecdd3; border-color: var(--red); }
+    canvas.board { width: 100%; height: auto; border-radius: 14px; background: #0c3b28; border: 2px solid var(--gold-dim); touch-action: none; display: block; }
+  </style>
+</head>
+<body>
+  <div class="shell" id="app"></div>
+
+  <div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()">
+    <div class="sheet-box" id="sheetBox"></div>
+  </div>
+
+  <div class="overlay" id="gameOverlay" onclick="if(event.target===this)closeGame()">
+    <div class="modal" id="gameModal"></div>
+  </div>
+
+  <script>
+    const TABS = ["lobby", "rooms", "explore", "msgs", "me"];
+    const REGIONS = ["Hamısı", "Azərbaycan", "Türkiyə", "Avropa"];
+    const BACKGROUNDS = [
+      { name: "Qartal Qara", css: "radial-gradient(circle at 50% 45%, rgba(240,194,75,0.18), #050608 70%)" },
+      { name: "Qızıl Zal", css: "radial-gradient(circle at 50% 25%, rgba(180,120,20,0.42), #070605 75%)" },
+      { name: "Zümrüd Gecə", css: "radial-gradient(circle at 50% 30%, rgba(16,185,129,0.28), #050908 75%)" }
+    ];
+
+    const DB = {
+      tab: "lobby",
+      inRoom: false,
+      region: "Hamısı",
+      user: localStorage.getItem("huso_user") || "King ELİK",
+      onlineFriends: [], // Real onlayn dostlar qoşulana qədər boşdur
+      myRoomId: "6618861",
+      rooms: [
+        {
+          id: "6618861",
+          title: "Mənim Otağım",
+          owner: localStorage.getItem("huso_user") || "King ELİK",
+          region: "Azərbaycan",
+          moderators: [],
+          bgIndex: 0,
+          customBg: "",
+          speakerOn: true,
+          myMicOn: false,
+          seats: Array.from({ length: 15 }, (_, i) => ({ n: i + 1, user: null, locked: false, muted: true })),
+          chat: [{ u: "Sistem", t: "Otağın hazırdır. Mikrofonlar boşdur." }]
+        },
+        {
+          id: "7741209",
+          title: "İstanbul Səs Klubu",
+          owner: "Anadolu",
+          region: "Türkiyə",
+          moderators: [],
+          bgIndex: 1,
+          customBg: "",
+          speakerOn: true,
+          myMicOn: false,
+          seats: Array.from({ length: 15 }, (_, i) => ({ n: i + 1, user: null, locked: false, muted: true })),
+          chat: [{ u: "Sistem", t: "Türkiyə bölgə otağı." }]
+        },
+        {
+          id: "8810452",
+          title: "Berlin Gecə Zal",
+          owner: "EuroHost",
+          region: "Avropa",
+          moderators: [],
+          bgIndex: 2,
+          customBg: "",
+          speakerOn: true,
+          myMicOn: false,
+          seats: Array.from({ length: 15 }, (_, i) => ({ n: i + 1, user: null, locked: false, muted: true })),
+          chat: [{ u: "Sistem", t: "Avropa bölgə otağı." }]
+        }
+      ],
+      dms: []
+    };
+
+    const esc = s => String(s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    const myRoom = () => DB.rooms.find(r => r.id === DB.myRoomId) || DB.rooms[0];
+    const curRoom = () => DB.rooms.find(r => r.id === DB.activeRoomId) || myRoom();
+    const isStaff = r => r.owner === DB.user || r.moderators.includes(DB.user);
+
+    function getBgStyle(r) {
+      if (r.customBg) return `background-image:url('${esc(r.customBg)}');`; return `background:${BACKGROUNDS[r.bgIndex % BACKGROUNDS.length].css};`;
+    }
+
+    function render() {
+      const app = document.getElementById("app");
+      if (DB.tab === "rooms" && DB.inRoom) {
+        renderRoom(app);
+      } else {
+        renderTabs(app);
+      }
+      bindSwipe();
+    }
+
+    function renderTabs(app) {
+      const mine = myRoom();
+      let body = "";
+
+      if (DB.tab === "lobby") {
+        body = `
+          <div class="page">
+            <div class="top">
+              <div class="user-box">
+                <div class="ava">${esc((DB.user[0] || "H").toUpperCase())}</div>
+                <div>
+                  <div style="font-weight:900;font-size:15px">${esc(DB.user)}</div>
+                  <div style="font-size:12px;color:var(--gold)">HuSo Platforma</div>
+                </div>
+              </div>
+              <button class="pill" onclick="enterMyRoom()">🎙️ Otağa keç</button>
+            </div>
+
+            <div class="sec-h"><span>Arkadaşlar</span><span style="font-size:12px;color:var(--muted)">${DB.onlineFriends.length} onlayn</span></div>
+            <div class="friends-box">
+              ${DB.onlineFriends.length
+                ? DB.onlineFriends.map(f => `<div class="fr-chip" onclick="enterRoom('${esc(f.roomId)}')">🟢 ${esc(f.name)}</div>`).join("")
+                : `<span>Hazırda onlayn dost yoxdur. Dostların daxil olanda burada görünəcək.</span>`}
+            </div>
+
+            <div class="sec-h"><span>Oyunlar</span><button class="pill" onclick="enterMyRoom()">Mənim Otağım</button></div>
+            <div class="games-grid">
+              <div class="g-card g-domino" onclick="openGame('domino')"><div class="g-ico">🁣</div><div class="g-title">Domino</div><div class="g-sub">Oyuna daxil ol</div></div>
+              <div class="g-card g-pool" onclick="openGame('pool')"><div class="g-ico">🎱</div><div class="g-title">Bilyard</div><div class="g-sub">Oyuna daxil ol</div></div>
+              <div class="g-card g-carrom" onclick="openGame('carrom')"><div class="g-ico">🎯</div><div class="g-title">Karambol</div><div class="g-sub">Oyuna daxil ol</div></div>
+              <div class="g-card g-jack" onclick="openGame('jackaroo')"><div class="g-ico">♟️</div><div class="g-title">Jakkaro</div><div class="g-sub">Oyuna daxil ol</div></div>
+            </div>
+          </div>
+        `;
+      } else if (DB.tab === "rooms") {
+        body = `
+          <div class="page">
+            <div class="top">
+              <div style="font-weight:900;font-size:19px">Mənim Otağım</div>
+              <button class="pill" onclick="openCreateRoom()">+ Yeni otaq</button>
+            </div>
+            <div class="room-card" onclick="enterRoom('${mine.id}')">
+              <div>
+                <div style="font-weight:900;font-size:17px">👑 ${esc(mine.title)}</div>
+                <div style="font-size:12px;color:var(--muted);margin-top:4px">ID:${mine.id} ·${mine.region} · 15 mikrofon</div>
+              </div>
+              <button class="pill">Daxil ol</button>
+            </div>
+          </div>
+        `;
+      } else if (DB.tab === "explore") {
+        const filtered = DB.region === "Hamısı" ? DB.rooms : DB.rooms.filter(r => r.region === DB.region);
+        body = `
+          <div class="page">
+            <div class="top"><div style="font-weight:900;font-size:19px">Kəşfiyyat</div></div>
+            <div class="regions">
+              ${REGIONS.map(reg => `<button class="reg-btn ${DB.region===reg?"active":""}" onclick="DB.region='${reg}';render()">${reg}</button>`).join("")}
+            </div>
+            ${filtered.map(r => `
+              <div class="room-card" onclick="enterRoom('${r.id}')">
+                <div>
+                  <div style="font-weight:900;font-size:16px">🎙️ ${esc(r.title)}</div>
+                  <div style="font-size:12px;color:var(--muted);margin-top:4px">${r.region} · ID:${r.id} · Şef: ${esc(r.owner)}</div>
+                </div>
+                <button class="pill">Gir</button>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else if (DB.tab === "msgs") {
+        body = `
+          <div class="page">
+            <div class="top"><div style="font-weight:900;font-size:19px">Mesajlar</div></div>
+            ${DB.dms.length
+              ? DB.dms.map(m => `<div class="room-card"><div><strong>${esc(m.u)}</strong><div style="font-size:13px;color:var(--muted)">${esc(m.t)}</div></div></div>`).join("")
+              : `<div class="friends-box"><span>Mesaj qutusu boşdur.</span></div>`}
+          </div>
+        `;
+      } else {
+        body = `
+          <div class="page">
+            <div class="top"><div style="font-weight:900;font-size:19px">Profil</div></div>
+            <div class="sheet-box" style="margin:0 16px;border-radius:18px;border:1px solid var(--gold-dim)">
+              <div style="font-size:13px;color:var(--muted)">İstifadəçi adı</div>
+              <input id="profInput" value="${esc(DB.user)}" />
+              <button class="gold" onclick="saveProfile()">Yadda saxla</button>
+            </div>
+          </div>
+        `;
+      }
+
+      app.innerHTML = body + `
+        <nav class="bnav">
+          <button class="${DB.tab==="lobby"?"active":""}" onclick="setTab('lobby')"><span class="nav-ico">🎮</span><span>HuSo</span></button>
+          <button class="${DB.tab==="rooms"?"active":""}" onclick="setTab('rooms')"><span class="nav-ico">🏠</span><span>Oda</span></button>
+          <button class="${DB.tab==="explore"?"active":""}" onclick="setTab('explore')"><span class="nav-ico">🧭</span><span>Kəşfiyyat</span></button>
+          <button class="${DB.tab==="msgs"?"active":""}" onclick="setTab('msgs')"><span class="nav-ico">💬</span><span>Mesajlar</span></button>
+          <button class="${DB.tab==="me"?"active":""}" onclick="setTab('me')"><span class="nav-ico">👤</span><span>Ben</span></button>
+        </nav>
+      `;
+    }
+
+    function renderRoom(app) {
+      const r = curRoom();
+      app.innerHTML = `
+        <div class="room" style="${getBgStyle(r)}">
+          <div>
+            <div class="r-top">
+              <div style="display:flex;align-items:center;gap:10px;min-width:0">
+                <button class="ico-btn" onclick="DB.inRoom=false;render()">‹</button>
+                <div class="r-ico">👑</div>
+                <div style="min-width:0">
+                  <div style="font-weight:900;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.title)}</div>
+                  <div style="font-size:12px;color:var(--muted)">ID:${r.id} · ${r.region} · Şef: ${esc(r.owner)}</div>
+                </div>
+              </div>
+              <button class="ico-btn" onclick="openRoomSettings()" title="Ayarlar">•••</button>
+            </div>
+
+            <div class="seats">
+              ${r.seats.map(s => {
+                const cls = ["seat-circle", s.locked ? "locked" : "", s.user && !s.muted ? "speaking" : ""].join(" ");
+                const icon = s.locked ? "🔒" : (s.user ? "🧑" : "+");
+                const badge = s.user ? `<div class="badge ${s.muted ? "" : "on"}">${s.muted ? "🔇" : "🎙️"}</div>` : "";
+                return `
+                  <div class="seat" onclick="onSeat(${s.n})">
+                    <div class="${cls}">${icon}${badge}</div>
+                    <div class="seat-num">${s.n}</div>
+                    <div class="seat-user">${s.locked ? "Kilidli" : (s.user ? esc(s.user) : "Boş")}</div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <div>
+            <div class="room-body">
+              <div class="chat-feed">${r.chat.map(m => `<div class="msg"><strong>${esc(m.u)}:</strong> ${esc(m.t)}</div>`).join("")}</div>
+              <div class="side-stack">
+                <div class="side-ico" onclick="setTab('msgs')">✉️</div>
+                <div class="side-ico" onclick="openGame('domino')">🎮</div>
+              </div>
+            </div>
+
+            <div class="r-bottom">
+              <button class="ico-btn" onclick="r.speakerOn=!r.speakerOn;render()">${r.speakerOn ? "🔊" : "🔇"}</button>
+              <button class="ico-btn" onclick="toggleMyMic()">${r.myMicOn ? "🎙️" : "🎤"}</button>
+              <input class="r-inp" id="chatInput" placeholder="Bir şey söylə..." onkeydown="if(event.key==='Enter')sendChat()" />
+              <button class="ico-btn" onclick="sendChat()">➤</button>
+              <button class="gift-btn" onclick="openRoomSettings()">⚙️</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setTab(t) { DB.tab = t; DB.inRoom = false; render(); }
+    function enterMyRoom() { enterRoom(myRoom().id); }
+    function enterRoom(id) { DB.activeRoomId = id; DB.tab = "rooms"; DB.inRoom = true; render(); }
+
+    function bindSwipe() {
+      let sx = 0, sy = 0;
+      const app = document.getElementById("app");
+      app.ontouchstart = e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; };
+      app.ontouchend = e => {
+        if (DB.inRoom) return;
+        const t = e.changedTouches[0];
+        const dx = t.clientX - sx, dy = t.clientY - sy;
+        if (Math.abs(dx) > 75 && Math.abs(dy) < 55) {
+          const i = TABS.indexOf(DB.tab);
+          if (dx < 0 && i < TABS.length - 1) setTab(TABS[i + 1]);
+          if (dx > 0 && i > 0) setTab(TABS[i - 1]);
+        }
+      };
+    }
+
+    function saveProfile() {
+      const inp = document.getElementById("profInput");
+      const name = (inp && inp.value.trim()) || "King ELİK";
+      const old = DB.user;
+      DB.user = name;
+      localStorage.setItem("huso_user", name);
+      DB.rooms.forEach(r => {
+        if (r.owner === old) r.owner = name;
+        r.seats.forEach(s => { if (s.user === old) s.user = name; });
+      });
+      render();
+    }
+
+    function onSeat(n) {
+      const r = curRoom();
+      const s = r.seats[n - 1];
+      const mySeat = r.seats.find(x => x.user === DB.user);
+      const box = document.getElementById("sheetBox");
+      box.innerHTML = `
+        <div style="font-weight:900;font-size:17px">Mikrofon #${n}</div>
+        <div style="font-size:13px;color:var(--muted)">${s.
