@@ -7,288 +7,541 @@
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
-      margin: 0; min-height: 100%; background: #06070b; color: #f7f9fc;
-      font-family: system-ui, -apple-system, sans-serif; padding-bottom: 88px;
+      margin: 0; min-height: 100%;
+      background: radial-gradient(circle at 50% 0%, #162344 0%, #090d1a 48%, #05060c 100%);
+      color: #f7f9fc;
+      font-family: system-ui, -apple-system, sans-serif;
+      padding-bottom: 92px;
+      overflow-x: hidden;
     }
-    .app { max-width: 480px; margin: 0 auto; min-height: 100vh; }
+    .app { max-width: 480px; margin: 0 auto; min-height: 100vh; position: relative; }
+
+    .dust-layer { pointer-events: none; position: fixed; inset: 0; z-index: 90; overflow: hidden; }
+    .dust {
+      position: absolute; top: -12px; width: 7px; height: 7px; border-radius: 50%;
+      background: radial-gradient(circle, #fff3b0, #f5c542 65%, transparent);
+      box-shadow: 0 0 10px rgba(245, 197, 66, 0.9);
+      animation: dustFall var(--dur, 1.3s) ease-in forwards;
+    }
+    @keyframes dustFall {
+      0% { transform: translateY(0) scale(0.6); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(88vh) translateX(var(--dx, 18px)) scale(1.2); opacity: 0; }
+    }
+    .ptr-bar {
+      text-align: center; font-size: 12px; color: #ffd86b; font-weight: 800;
+      height: 0; overflow: hidden; transition: height 0.2s ease;
+    }
+    .ptr-bar.show { height: 34px; line-height: 34px; }
+
     .hero {
       padding: 16px;
-      background: linear-gradient(180deg, #352509 0%, #121622 72%, #06070b 100%);
-      border-bottom: 1px solid rgba(247, 201, 72, 0.28);
+      background: linear-gradient(180deg, rgba(245,197,66,0.22) 0%, rgba(17,28,58,0.92) 58%, rgba(9,13,26,0) 100%);
+      border-bottom: 1px solid rgba(245, 197, 66, 0.26);
     }
     .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .brand { font-size: 11px; color: #f7c948; font-weight: 900; }
+    .profile-box { display: flex; align-items: center; gap: 11px; cursor: pointer; }
+    .ava {
+      width: 54px; height: 54px; border-radius: 50%;
+      border: 2px solid #f5c542; background: linear-gradient(145deg, #ffd86b, #8b5a0b);
+      color: #111; font-weight: 900; font-size: 22px;
+      display: grid; place-items: center; overflow: hidden;
+      box-shadow: 0 0 16px rgba(245,197,66,0.35);
+    }
+    .ava img { width: 100%; height: 100%; object-fit: cover; }
+    .brand { font-size: 11px; color: #ffd86b; font-weight: 900; letter-spacing: 0.7px; }
     .title { font-size: 18px; font-weight: 900; }
-    .muted { color: #9da8bd; font-size: 12px; }
+    .muted { color: #a3b1cc; font-size: 12px; }
     .btn-gold {
       background: linear-gradient(135deg, #ffe07d, #c88211);
       color: #111; border: none; border-radius: 999px;
       padding: 8px 13px; font-weight: 900; font-size: 12px; cursor: pointer;
     }
     .btn-ghost {
-      background: #1b2133; color: #f7f9fc;
-      border: 1px solid rgba(255,255,255,0.14); border-radius: 999px;
+      background: rgba(25,36,66,0.9); color: #f7f9fc;
+      border: 1px solid rgba(245,197,66,0.28); border-radius: 999px;
       padding: 7px 11px; font-weight: 800; font-size: 12px; cursor: pointer;
     }
+
+    .sec { padding: 14px 16px 8px; font-size: 15px; font-weight: 900; display: flex; justify-content: space-between; align-items: center; }
+    .games6 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 11px; padding: 0 16px; }
+    .gcard {
+      border-radius: 20px; padding: 15px 13px; cursor: pointer;
+      border: 1px solid rgba(245,197,66,0.28);
+      box-shadow: 0 10px 22px rgba(0,0,0,0.35);
+    }
+    .g-ico { font-size: 30px; line-height: 1; }
+    .g-name { font-size: 16px; font-weight: 900; margin-top: 6px; }
+
     .stage {
       min-height: calc(100vh - 76px);
-      background: radial-gradient(circle at 50% 45%, rgba(255,255,255,0.09), rgba(0,0,0,0.95) 75%);
+      background: radial-gradient(circle at 50% 45%, rgba(245,197,66,0.12), rgba(5,7,14,0.96) 75%);
       padding: 12px; display: flex; flex-direction: column; justify-content: space-between;
     }
-    .mics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 6px; margin: 14px 0; }
+    .mics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px 6px; margin: 12px 0; }
     .mic { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
     .mic-c {
-      width: 56px; height: 56px; border-radius: 50%;
-      background: #121622; border: 2px solid rgba(255,255,255,0.22);
-      display: grid; place-items: center; font-size: 20px;
+      width: 54px; height: 54px; border-radius: 50%;
+      background: rgba(16,24,46,0.92); border: 2px solid rgba(245,197,66,0.35);
+      display: grid; place-items: center; font-size: 19px;
     }
     .mic-c.live { border-color: #22c55e; }
     .mic-c.locked { border-color: #ef4444; background: rgba(239,68,68,0.22); }
-    .chat { background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 10px; max-height: 120px; overflow-y: auto; font-size: 12px; }
-    .bar { display: flex; gap: 6px; margin-top: 8px; }
+    .chat { background: rgba(0,0,0,0.58); border: 1px solid rgba(245,197,66,0.2); border-radius: 14px; padding: 9px; max-height: 115px; overflow-y: auto; font-size: 12px; }
     input, select {
-      width: 100%; background: #1b2133; color: #f7f9fc;
-      border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 10px; font-size: 14px;
+      width: 100%; background: #131d36; color: #f7f9fc;
+      border: 1px solid rgba(245,197,66,0.28); border-radius: 12px; padding: 10px; font-size: 14px; margin-top: 6px;
     }
-    .card { margin: 12px 16px 0; padding: 14px; border-radius: 16px; background: #121622; border: 1px solid rgba(255,255,255,0.08); }
-    .friends { display: flex; gap: 12px; padding: 12px 16px; overflow-x: auto; }
-    .f-ring { width: 56px; height: 56px; border-radius: 50%; padding: 2px; background: linear-gradient(135deg, #f7c948, #38bdf8); display: grid; place-items: center; }
-    .f-in { width: 100%; height: 100%; border-radius: 50%; background: #121622; display: grid; place-items: center; font-weight: 900; }
-    .games { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 0 16px; }
-    .gcard { border-radius: 18px; padding: 16px; background: #181e30; border: 1px solid rgba(247,201,72,0.3); cursor: pointer; }
+    .card { margin: 12px 16px 0; padding: 14px; border-radius: 16px; background: rgba(18,26,48,0.92); border: 1px solid rgba(245,197,66,0.22); }
+
     .nav {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
       display: grid; grid-template-columns: repeat(5, 1fr);
-      background: #090b12; border-top: 1px solid rgba(247,201,72,0.22); padding: 7px 4px 11px;
+      background: rgba(7,10,20,0.96); border-top: 1px solid rgba(245,197,66,0.28); padding: 7px 4px 11px;
     }
-    .nav button { background: none; border: none; color: #9da8bd; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; }
+    .nav button { background: none; border: none; color: #96a4bf; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; }
     .nav button .ico { font-size: 23px; }
-    .nav button.active { color: #f7c948; font-weight: 900; }
+    .nav button.active { color: #ffd86b; font-weight: 900; }
+
     .modal-bg {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.86); z-index: 60;
+      position: fixed; inset: 0; background: rgba(0,0,0,0.84); z-index: 60;
       display: none; align-items: center; justify-content: center; padding: 12px;
     }
     .modal-bg.open { display: flex; }
-    .modal-box { width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; }
-    .slot { background: linear-gradient(180deg, #4c1d95, #140c2e); border: 2px solid #f7c948; border-radius: 20px; padding: 14px; }
-    .grid5x3 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 10px 0; }
-    .cell { background: rgba(0,0,0,0.45); border-radius: 10px; height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 20px; }
-    .cell small { font-size: 9px; color: #fde047; }
+    .modal-box {
+      width: 100%; max-width: 440px; background: #0f172c;
+      border: 1px solid rgba(245,197,66,0.48); border-radius: 20px; padding: 15px;
+      max-height: 90vh; overflow-y: auto;
+    }
+    .reels3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+    .reel3 { background: #182342; border: 1px solid #f5c542; border-radius: 14px; height: 68px; display: grid; place-items: center; font-size: 30px; }
+
+    /* Domino masası */
+    .dom-board {
+      margin-top: 10px; padding: 10px; border-radius: 14px;
+      background: #0a2a1e; border: 1px solid rgba(245,197,66,0.35);
+      display: flex; gap: 6px; overflow-x: auto; min-height: 60px; align-items: center;
+    }
+    .dom-hand {
+      margin-top: 10px; display: flex; gap: 6px; flex-wrap: wrap;
+    }
+    .tile {
+      background: #fff7e0; color: #111; border-radius: 10px;
+      padding: 6px 9px; font-weight: 900; font-size: 13px;
+      border: 2px solid #d4a017; cursor: pointer; min-width: 44px; text-align: center;
+    }
+    .tile.ok { border-color: #22c55e; box-shadow: 0 0 8px rgba(34,197,94,0.45); }
+    .tile.dim { opacity: 0.45; }
   </style>
 </head>
 <body>
+  <div class="dust-layer" id="dustLayer"></div>
   <div class="app" id="app"></div>
-  <div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeSlot()">
+  <div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
     <div class="modal-box" id="modalBox"></div>
   </div>
 
   <script>
     window.onerror = function(msg) {
       var el = document.getElementById("app");
-      if (el) el.innerHTML = "<div style='padding:24px;color:#f7c948'><h3>Xəta</h3><p>" + String(msg) + "</p></div>";
+      if (el) el.innerHTML = "<div style='padding:24px;color:#ffd86b'><h3>Xəta</h3><p>" + String(msg) + "</p></div>";
     };
 
     function sGet(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
     function sSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 
-    var SYMS = [
-      { i: "🦁", t: "WILD" }, { i: "🐯", t: "WILD" }, { i: "🦅", t: "VIP" },
-      { i: "🎰", t: "JACKPOT" }, { i: "🪙", t: "FREE" }, { i: "💎", t: "GEM" },
-      { i: "👑", t: "K" }, { i: "🔥", t: "Q" }
+    var HOME_GAMES = [
+      { id: "domino", ico: "🁣", name: "Domino", desc: "Robotla oyna", bg: "linear-gradient(150deg,#2b2109,#111b36)" },
+      { id: "bilyard", ico: "🎱", name: "Bilyard", desc: "8-ball masa", bg: "linear-gradient(150deg,#0c3b36,#101933)" },
+      { id: "karambol", ico: "🎯", name: "Karambol", desc: "Dəqiq atış", bg: "linear-gradient(150deg,#2a194d,#101830)" },
+      { id: "candy", ico: "🍬", name: "Candy Boom", desc: "Şəkər partlatma", bg: "linear-gradient(150deg,#4c1836,#121933)" },
+      { id: "ludo", ico: "🎲", name: "Ludo", desc: "4 nəfərlik zar", bg: "linear-gradient(150deg,#12355c,#0f172b)" },
+      { id: "jackaroo", ico: "♟️", name: "Jackaroo", desc: "Strategiya", bg: "linear-gradient(150deg,#3d260a,#121931)" }
     ];
 
+    var ROOM_GAMES = HOME_GAMES.concat([
+      { id: "slot", ico: "🍒", name: "Otaq Slot", desc: "Yalnız otaq daxilində", isRoomOnly: true }
+    ]);
+
     var state = {
-      tab: "oda",
-      roomView: "own",
-      bet: 10,
-      win: 0,
-      jackpot: 7700,
-      auto: null,
-      reels: [],
-      name: sGet("huso_name", "King ELİK"),
-      coins: Number(sGet("huso_coins", "5000")) || 5000,
-      mine: sGet("huso_mine", ""),
-      msgAccess: sGet("huso_msg", "Dostlar"),
+      tab: "esas",
+      ptrShow: false,
+      roomHost: true,
+      roomName: "KING & QUEEN",
+      slot3: ["🍒", "🍋", "👑"],
+      slotMsg: "Otaq daxili fırlatma (demo).",
+      domino: null,
+      profile: {
+        name: sGet("huso_name", "King ELİK"),
+        age: sGet("huso_age", "26"),
+        gender: sGet("huso_gender", "Kişi"),
+        bio: sGet("huso_bio", "Tünd göy & qızılı səhnə"),
+        avatar: sGet("huso_avatar", ""),
+        coins: Number(sGet("huso_coins", "5000")) || 5000,
+        mine: sGet("huso_mine", ""),
+        msgAccess: sGet("huso_msg", "Dostlar")
+      },
       mics: [],
-      msgs: ["Queen Susqun odaya girdi", "King ELİK: Xoş gəldiniz KING & QUEEN otağına"],
-      agent: [{ from: "bot", text: "Salam! Mən HuSo Agentəm. Problemini bura yaz." }]
+      roomMsgs: ["KING & QUEEN otağı hazırdır"],
+      agent: [{ from: "bot", text: "Salam! HuSo Agent hazırdır." }]
     };
+    for (var i = 0; i < 16; i++) state.mics.push({ locked: false, sat: i === 0, micOpen: i === 0, lbl: i === 0 ? "Şef" : String(i + 1) });
 
-    for (var k = 0; k < 15; k++) state.reels.push(SYMS[k % SYMS.length]);
-    for (var m = 0; m < 16; m++) state.mics.push({ locked: false, live: m === 0, lbl: m === 0 ? "Şef" : String(m + 1) });
-
-    function fmt(n) {
-      if (n >= 1000000) return (n / 1000000).toFixed(1) + "M";
-      if (n >= 1000) return Math.round(n / 1000) + "K";
-      return String(n);
+    function saveProfile() {
+      sSet("huso_name", state.profile.name);
+      sSet("huso_age", state.profile.age);
+      sSet("huso_gender", state.profile.gender);
+      sSet("huso_bio", state.profile.bio);
+      sSet("huso_avatar", state.profile.avatar);
+      sSet("huso_coins", String(state.profile.coins));
+      sSet("huso_mine", state.profile.mine);
+      sSet("huso_msg", state.profile.msgAccess);
     }
 
-    function save() {
-      sSet("huso_name", state.name);
-      sSet("huso_coins", String(state.coins));
-      sSet("huso_mine", state.mine);
-      sSet("huso_msg", state.msgAccess);
-    }
-
-    function closeSlot() {
-      if (state.auto) { clearInterval(state.auto); state.auto = null; }
-      document.getElementById("modalBg").className = "modal-bg";
-    }
-
-    function openSlot() {
-      var cells = "";
-      for (var i = 0; i < state.reels.length; i++) {
-        cells += "<div class='cell'><div>" + state.reels[i].i + "</div><small>" + state.reels[i].t + "</small></div>";
+    function spawnGoldDust() {
+      var layer = document.getElementById("dustLayer");
+      for (var i = 0; i < 28; i++) {
+        var d = document.createElement("div");
+        d.className = "dust";
+        d.style.left = (Math.random() * 100) + "%";
+        d.style.setProperty("--dx", ((Math.random() - 0.5) * 80) + "px");
+        d.style.setProperty("--dur", (0.9 + Math.random() * 0.9) + "s");
+        d.style.animationDelay = (Math.random() * 0.25) + "s";
+        layer.appendChild(d);
+        setTimeout((function(el){ return function(){ if (el.parentNode) el.parentNode.removeChild(el); }; })(d), 2200);
       }
-      var html =
-        "<div class='slot'>" +
-          "<div class='row'><span class='brand'>ODA OYUNU</span><button class='btn-ghost' onclick='closeSlot()'>✕</button></div>" +
-          "<div style='text-align:center;font-weight:900;font-size:19px;color:#fde047;margin-top:6px'>FRENZY JACKPOT</div>" +
-          "<div class='muted' style='text-align:center'>Jackpot: " + state.jackpot + " · Jeton: " + fmt(state.coins) + "</div>" +
-          "<div class='grid5x3'>" + cells + "</div>" +
-          "<div class='row' style='font-size:12px'><span>Mərc: <b>" + state.bet + "</b></span><span>Kazanç: <b style='color:#fde047'>" + state.win + "</b></span></div>" +
-          "<div class='row' style='margin-top:10px'>" +
-            "<button class='btn-ghost' onclick='state.bet=Math.max(10,state.bet-10);openSlot()'>-</button>" +
-            "<button class='btn-ghost' onclick='state.bet=Math.min(500,state.bet+10);openSlot()'>+</button>" +
-            "<button class='btn-ghost' onclick='toggleAuto()'>" + (state.auto ? "Dayandır" : "Otomatik") + "</button>" +
-            "<button class='btn-gold' onclick='spinSlot()'>Bas</button>" +
-          "</div>" +
-        "</div>";
+      state.ptrShow = true;
+      render();
+      setTimeout(function(){ state.ptrShow = false; render(); }, 1200);
+    }
+
+    var touchStartY = 0;
+    document.addEventListener("touchstart", function(e){
+      if (e.touches && e.touches.length) touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    document.addEventListener("touchend", function(e){
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      var dy = e.changedTouches[0].clientY - touchStartY;
+      if (window.scrollY <= 2 && dy > 95) spawnGoldDust();
+    }, { passive: true });
+
+    function openModal(html) {
       document.getElementById("modalBox").innerHTML = html;
       document.getElementById("modalBg").className = "modal-bg open";
     }
+    function closeModal() { document.getElementById("modalBg").className = "modal-bg"; }
 
-    function spinSlot() {
-      var cost = state.bet * 5;
-      if (state.coins < cost) state.coins += 2000;
-      state.coins -= cost;
-      state.reels = [];
-      for (var i = 0; i < 15; i++) state.reels.push(SYMS[Math.floor(Math.random() * SYMS.length)]);
-      var wilds = 0;
-      for (var j = 5; j < 10; j++) if (state.reels[j].t === "WILD" || state.reels[j].t === "JACKPOT") wilds++;
-      var w = wilds >= 2 ? cost * wilds * 3 : (Math.random() > 0.55 ? cost * 2 : 0);
-      state.win = w;
-      state.coins += w;
-      state.jackpot += 30;
-      if (w > 0) state.msgs.unshift("🎰 " + state.name + " Frenzy-də " + w + " qazandı!");
-      save();
-      openSlot();
+    /* Robotla Domino */
+    function initDomino() {
+      var tiles = [];
+      for (var a = 0; a <= 6; a++) {
+        for (var b = a; b <= 6; b++) tiles.push([a, b]);
+      }
+      for (var i = tiles.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = tiles[i]; tiles[i] = tiles[j]; tiles[j] = tmp;
+      }
+      var first = tiles.pop();
+      state.domino = {
+        player: tiles.splice(0, 7),
+        bot: tiles.splice(0, 7),
+        stock: tiles,
+        board: [first],
+        left: first[0],
+        right: first[1],
+        turn: "player",
+        status: "Sənin növbəndir. Uyğun daşa bas.",
+        over: false
+      };
+      renderDominoModal();
+    }
+
+    function canPlay(t, d) {
+      return t[0] === d.left || t[1] === d.left || t[0] === d.right || t[1] === d.right;
+    }
+
+    function placeTile(owner, idx, tile) {
+      var d = state.domino;
+      if (tile[0] === d.left) {
+        d.board.unshift([tile[1], tile[0]]);
+        d.left = tile[1];
+      } else if (tile[1] === d.left) {
+        d.board.unshift([tile[0], tile[1]]);
+        d.left = tile[0];
+      } else if (tile[0] === d.right) {
+        d.board.push([tile[0], tile[1]]);
+        d.right = tile[1];
+      } else if (tile[1] === d.right) {
+        d.board.push([tile[1], tile[0]]);
+        d.right = tile[0];
+      }
+      if (owner === "player") d.player.splice(idx, 1);
+      else d.bot.splice(idx, 1);
+    }
+
+    function checkDominoEnd() {
+      var d = state.domino;
+      if (d.player.length === 0) {
+        d.over = true;
+        d.status = "Sən qazandın! +250 jeton.";
+        state.profile.coins += 250;
+        saveProfile();
+        render();
+        return true;
+      }
+      if (d.bot.length === 0) {
+        d.over = true;
+        d.status = "Robot qazandı. Yenidən cəhd et.";
+        return true;
+      }
+      return false;
+    }
+
+    function botTurn() {
+      var d = state.domino;
+      if (d.over) return;
+      var found = -1;
+      for (var i = 0; i < d.bot.length; i++) {
+        if (canPlay(d.bot[i], d)) { found = i; break; }
+      }
+      while (found === -1 && d.stock.length > 0) {
+        var drawn = d.stock.pop();
+        d.bot.push(drawn);
+        if (canPlay(drawn, d)) found = d.bot.length - 1;
+      }
+      if (found !== -1) {
+        var t = d.bot[found];
+        placeTile("bot", found, t);
+        d.status = "Robot [" + t[0] + "|" + t[1] + "] qoydu. Sənin növbəndir.";
+        if (checkDominoEnd()) return;
+      } else {
+        d.status = "Robot pas keçdi. Sənin növbəndir.";
+      }
+      d.turn = "player";
+    }
+
+    function playerPlayTile(idx) {
+      var d = state.domino;
+      if (!d || d.over || d.turn !== "player") return;
+      var t = d.player[idx];
+      if (!canPlay(t, d)) {
+        d.status = "Bu daş uclara uyğun deyil.";
+        renderDominoModal();
+        return;
+      }
+      placeTile("player", idx, t);
+      if (!checkDominoEnd()) {
+        d.turn = "bot";
+        botTurn();
+      }
+      renderDominoModal();
+    }
+
+    function playerDrawTile() {
+      var d = state.domino;
+      if (!d || d.over || d.turn !== "player") return;
+      if (d.stock.length > 0) {
+        d.player.push(d.stock.pop());
+        d.status = "Ehtiyatdan 1 daş çəkdin.";
+      } else {
+        d.status = "Ehtiyat bitdi — robotun növbəsidir.";
+        d.turn = "bot";
+        botTurn();
+      }
+      renderDominoModal();
+    }
+
+    function renderDominoModal() {
+      var d = state.domino;
+      var boardHtml = d.board.map(function(t){ return "<div class='tile'>" + t[0] + "|" + t[1] + "</div>"; }).join("");
+      var handHtml = d.player.map(function(t, i){
+        var ok = canPlay(t, d) && !d.over && d.turn === "player";
+        return "<div class='tile " + (ok ? "ok" : "dim") + "' onclick='playerPlayTile(" + i + ")'>" + t[0] + "|" + t[1] + "</div>";
+      }).join("");
+
+      openModal(
+        "<div class='row'><b>🁣 Domino (Robot)</b><button class='btn-ghost' onclick='closeModal()'>✕</button></div>" +
+        "<div class='muted' style='margin-top:6px'>Robot: " + d.bot.length + " daş · Ehtiyat: " + d.stock.length + " · Uclar: [" + d.left + " ... " + d.right + "]</div>" +
+        "<div class='dom-board'>" + boardHtml + "</div>" +
+        "<div class='muted' style='margin-top:8px;color:#ffd86b'>" + d.status + "</div>" +
+        "<div class='dom-hand'>" + handHtml + "</div>" +
+        "<div class='row' style='margin-top:12px'>" +
+          "<button class='btn-ghost' onclick='playerDrawTile()'>Daş çək</button>" +
+          "<button class='btn-gold' onclick='initDomino()'>Yeni oyun</button>" +
+        "</div>"
+      );
+    }
+
+    function openProfileEditor() {
+      var p = state.profile;
+      openModal(
+        "<div class='row'><b>Profili Düzəlt</b><button class='btn-ghost' onclick='closeModal()'>✕</button></div>" +
+        "<label class='muted' style='display:block;margin-top:10px'>Ad</label><input id='pName' value='" + p.name + "' />" +
+        "<label class='muted' style='display:block;margin-top:8px'>Yaş</label><input id='pAge' type='number' value='" + p.age + "' />" +
+        "<label class='muted' style='display:block;margin-top:8px'>Cins</label>" +
+        "<select id='pGender'><option" + (p.gender==="Kişi"?" selected":"") + ">Kişi</option><option" + (p.gender==="Qadın"?" selected":"") + ">Qadın</option><option" + (p.gender==="Digər"?" selected":"") + ">Digər</option></select>" +
+        "<label class='muted' style='display:block;margin-top:8px'>Bio</label><input id='pBio' value='" + p.bio + "' />" +
+        "<div class='row' style='margin-top:12px'>" +
+          "<label class='btn-ghost' style='cursor:pointer'>📷 Şəkil qoy<input type='file' accept='image/*' style='display:none' onchange='uploadAva(this)' /></label>" +
+          "<button class='btn-gold' onclick='saveProfileModal()'>Yadda saxla</button>" +
+        "</div>"
+      );
+    }
+
+    function uploadAva(inp) {
+      var f = inp.files && inp.files[0];
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function(e){ state.profile.avatar = e.target.result; saveProfile(); render(); };
+      r.readAsDataURL(f);
+    }
+
+    function saveProfileModal() {
+      state.profile.name = (document.getElementById("pName").value || "").trim() || "King ELİK";
+      state.profile.age = (document.getElementById("pAge").value || "").trim() || "26";
+      state.profile.gender = document.getElementById("pGender").value;
+      state.profile.bio = (document.getElementById("pBio").value || "").trim();
+      saveProfile();
+      closeModal();
       render();
     }
 
-    function toggleAuto() {
-      if (state.auto) { clearInterval(state.auto); state.auto = null; openSlot(); return; }
-      spinSlot();
-      state.auto = setInterval(function() {
-        if (document.getElementById("modalBg").className.indexOf("open") === -1) {
-          clearInterval(state.auto); state.auto = null; return;
-        }
-        spinSlot();
-      }, 1100);
+    function openRoomSlot() {
+      openModal(
+        "<div class='row'><b>🍒 Otaq Slot</b><button class='btn-ghost' onclick='closeModal()'>✕</button></div>" +
+        "<div class='reels3'><div class='reel3'>" + state.slot3[0] + "</div><div class='reel3'>" + state.slot3[1] + "</div><div class='reel3'>" + state.slot3[2] + "</div></div>" +
+        "<div class='muted'>" + state.slotMsg + "</div>" +
+        "<button class='btn-gold' style='margin-top:10px' onclick='spinRoomSlot()'>Fırlat</button>"
+      );
     }
 
-    function micClick(i) {
+    function spinRoomSlot() {
+      var pool = ["🍒", "🍋", "🍇", "🔔", "👑"];
+      var r = [
+        pool[Math.floor(Math.random() * pool.length)],
+        pool[Math.floor(Math.random() * pool.length)],
+        pool[Math.floor(Math.random() * pool.length)]
+      ];
+      state.slot3 = r;
+      if (r[0] === r[1] && r[1] === r[2]) {
+        state.profile.coins += 500;
+        state.slotMsg = "Eyni 3 simvol! +500 jeton.";
+      } else {
+        state.slotMsg = "Yenə fırlat.";
+      }
+      saveProfile();
+      openRoomSlot();
+      render();
+    }
+
+    function openGame(g, fromRoom) {
+      if (fromRoom && !state.roomHost) {
+        openModal("<div class='row'><b>" + g.ico + " " + g.name + "</b><button class='btn-ghost' onclick='closeModal()'>✕</button></div><p class='muted' style='margin-top:10px'>Bu otaqda yönəldici deyilsən. Oyunu yalnız otaq yönəldicisi aça bilər.</p>");
+        return;
+      }
+      if (g.id === "domino") {
+        initDomino();
+        return;
+      }
+      if (fromRoom && g.isRoomOnly) {
+        openRoomSlot();
+        return;
+      }
+      openModal(
+        "<div class='row'><b>" + g.ico + " " + g.name + "</b><button class='btn-ghost' onclick='closeModal()'>✕</button></div>" +
+        "<p class='muted' style='margin-top:10px'>" + g.desc + " — hazırdır.</p>" +
+        "<button class='btn-gold' style='margin-top:10px' onclick='state.profile.coins+=100;saveProfile();closeModal();render()'>Demo +100 Jeton</button>"
+      );
+    }
+
+    function clickMic(i) {
       var m = state.mics[i];
-      if (m.locked) { m.locked = false; m.lbl = String(i + 1); }
-      else if (!m.live) { m.live = true; m.lbl = "Şef"; }
-      else { m.live = false; m.locked = true; m.lbl = "Kilid"; }
+      if (!state.roomHost) {
+        if (m.locked) return;
+        m.sat = true;
+        m.lbl = state.profile.name;
+        state.roomMsgs.unshift(state.profile.name + " #" + (i+1) + " oturacağına oturdu (mik yönəldicidədir).");
+        render();
+        return;
+      }
+      if (m.locked) { m.locked = false; m.lbl = String(i+1); }
+      else if (!m.micOpen) { m.sat = true; m.micOpen = true; m.lbl = "🎙️"; }
+      else { m.micOpen = false; m.locked = true; m.lbl = "Kilid"; }
       render();
     }
 
-    function sendRoom() {
-      var inp = document.getElementById("rIn");
-      if (!inp || !inp.value.trim()) return;
-      state.msgs.unshift(state.name + ": " + inp.value.trim());
-      inp.value = "";
-      render();
-    }
-
-    function sendAgent() {
-      var inp = document.getElementById("aIn");
-      if (!inp || !inp.value.trim()) return;
-      var t = inp.value.trim();
-      state.agent.push({ from: "me", text: t });
-      state.agent.push({ from: "bot", text: t.toLowerCase().indexOf("salam") !== -1 ? "Salam! Necə kömək edim?" : "Qeydə alındı: " + t });
-      render();
-    }
-
-    function buyMine(id, inst) {
-      state.mine = id;
-      state.coins += inst;
-      save();
-      render();
+    function avaHtml() {
+      if (state.profile.avatar) return "<div class='ava'><img src='" + state.profile.avatar + "' alt='ava' /></div>";
+      return "<div class='ava'>👑</div>";
     }
 
     function render() {
+      var p = state.profile;
       var view = "";
-      if (state.tab === "oda") {
-        if (state.roomView === "list") {
-          view =
-            "<div class='hero'><div class='row'><div><div class='brand'>OTAQLAR</div><div class='title'>Səsli Mərkəz</div></div><button class='btn-gold' onclick=\"state.roomView='own';render()\">Öz Odan</button></div></div>" +
-            "<div class='card' onclick=\"state.roomView='own';render()\"><div class='row'><div><b>KING & QUEEN</b><div class='muted'>16 mikrofon · Frenzy Jackpot</div></div><button class='btn-gold'>Aç</button></div></div>" +
-            "<div class='card' onclick=\"state.roomView='other';render()\"><div class='row'><div><b>İstanbul Səs</b><div class='muted'>Başqa oda · Səs bağlıdır</div></div><button class='btn-ghost'>Gir</button></div></div>";
-        } else if (state.roomView === "other") {
-          view =
-            "<div class='stage'><div class='row'><button class='btn-ghost' onclick=\"state.roomView='list';render()\">←</button><b>İstanbul Səs</b><button class='btn-gold' onclick='openSlot()'>🎮 Oyun</button></div>" +
-            "<div class='card' style='margin:16px 0'><b>Yönəldici icazəsi lazımdır</b><div class='muted'>Öz odan deyil, mikrofonu özün aça bilmirsən.</div></div></div>";
-        } else {
-          var micHtml = "";
-          for (var i = 0; i < state.mics.length; i++) {
-            var m = state.mics[i];
-            var cls = m.locked ? "locked" : (m.live ? "live" : "");
-            var ico = m.locked ? "🔒" : (m.live ? "🎙️" : "+");
-            micHtml += "<div class='mic' onclick='micClick(" + i + ")'><div class='mic-c " + cls + "'>" + ico + "</div><span>" + m.lbl + "</span></div>";
-          }
-          var msgHtml = "";
-          for (var j = 0; j < Math.min(5, state.msgs.length); j++) msgHtml += "<div>" + state.msgs[j] + "</div>";
-          view =
-            "<div class='stage'><div>" +
-              "<div class='row'><div class='row'><button class='btn-ghost' onclick=\"state.roomView='list';render()\">☰</button><div><b style='font-size:14px'>👑 KING & QUEEN</b><div class='muted'>ID: 6618861 · " + fmt(state.coins) + "</div></div></div><button class='btn-gold' onclick='openSlot()'>🎰 Frenzy</button></div>" +
-              "<div class='mics'>" + micHtml + "</div>" +
-            "</div><div>" +
-              "<div class='chat'>" + msgHtml + "</div>" +
-              "<div class='bar'><input id='rIn' placeholder='Bir şey yaz...' onkeydown=\"if(event.key==='Enter')sendRoom()\" /><button class='btn-gold' onclick='sendRoom()'>Göndər</button><button class='btn-ghost' onclick='openSlot()'>🎮</button></div>" +
-            "</div></div>";
+
+      if (state.tab === "esas") {
+        var cards = "";
+        for (var i = 0; i < HOME_GAMES.length; i++) {
+          var g = HOME_GAMES[i];
+          cards += "<div class='gcard' style='background:" + g.bg + "' onclick='openGame(HOME_GAMES[" + i + "],false)'>" +
+            "<div class='g-ico'>" + g.ico + "</div><div class='g-name'>" + g.name + "</div><div class='muted'>" + g.desc + "</div></div>";
         }
-      } else if (state.tab === "esas") {
         view =
-          "<div class='hero'><div class='row'><div><div class='brand'>HUSO VIP · " + fmt(state.coins) + "</div><div class='title'>" + state.name + "</div></div><button class='btn-gold' onclick=\"state.tab='oda';state.roomView='own';render()\">Öz Odam</button></div></div>" +
-          "<div class='friends'><div class='f-ring' onclick=\"state.tab='mesajlar';render()\"><div class='f-in'>🤖</div></div><div class='f-ring'><div class='f-in'>Q</div></div><div class='f-ring'><div class='f-in'>C</div></div><div class='f-ring'><div class='f-in'>S</div></div></div>" +
-          "<div class='games'>" +
-            "<div class='gcard' onclick=\"state.tab='oda';state.roomView='own';render();openSlot()\"><div>🎰</div><b>Frenzy Slot</b><div class='muted'>Oda oyunu</div></div>" +
-            "<div class='gcard' onclick=\"state.tab='oda';state.roomView='own';render()\"><div>🎙️</div><b>KING & QUEEN</b><div class='muted'>16 mikrofon</div></div>" +
-            "<div class='gcard' onclick='openSlot()'><div>💎</div><b>Jackpot</b><div class='muted'>Sürətli oyun</div></div>" +
-            "<div class='gcard' onclick=\"state.tab='ben';render()\"><div>⛏️</div><b>Mədən</b><div class='muted'>10₼ / 50₼</div></div>" +
-          "</div>";
+          "<div class='ptr-bar" + (state.ptrShow ? " show" : "") + "'>✨ Qızılı toz səpələndi · Yeniləndi</div>" +
+          "<div class='hero'><div class='row'>" +
+            "<div class='profile-box' onclick='openProfileEditor()'>" + avaHtml() +
+              "<div><div class='brand'>HUSO VIP · " + p.coins + " JETON</div><div class='title'>" + p.name + "</div><div class='muted'>" + p.age + " yaş · " + p.gender + "</div></div>" +
+            "</div>" +
+            "<button class='btn-ghost' onclick='spawnGoldDust()'>✨ Yenilə</button>" +
+          "</div></div>" +
+          "<div class='sec'><span>Oyunlar (6)</span><span class='muted'>Qumar yoxdur</span></div>" +
+          "<div class='games6'>" + cards + "</div>";
+      } else if (state.tab === "oda") {
+        var micHtml = "";
+        for (var m = 0; m < state.mics.length; m++) {
+          var seat = state.mics[m];
+          var cls = seat.locked ? "locked" : (seat.micOpen ? "live" : "");
+          var ico = seat.locked ? "🔒" : (seat.micOpen ? "🎙️" : (seat.sat ? "👤" : "+"));
+          micHtml += "<div class='mic' onclick='clickMic(" + m + ")'><div class='mic-c " + cls + "'>" + ico + "</div><span class='muted'>" + seat.lbl + "</span></div>";
+        }
+        var gBtns = "";
+        for (var k = 0; k < ROOM_GAMES.length; k++) {
+          gBtns += "<button class='btn-ghost' onclick='openGame(ROOM_GAMES[" + k + "],true)'>" + ROOM_GAMES[k].ico + " " + ROOM_GAMES[k].name + "</button>";
+        }
+        view =
+          "<div class='stage'><div>" +
+            "<div class='row'>" +
+              "<div><div class='brand'>" + (state.roomHost ? "ÖZ ODAN (YÖNƏLDİCİ)" : "BAŞQA OTAQ (MİK İCAZƏLİ)") + "</div><div class='title'>" + state.roomName + "</div></div>" +
+              "<button class='btn-gold' onclick='state.roomHost=!state.roomHost;render()'>" + (state.roomHost ? "Başqa Otaq Test" : "Öz Odam") + "</button>" +
+            "</div>" +
+            "<div class='mics'>" + micHtml + "</div>" +
+            "<div class='row' style='flex-wrap:wrap;gap:6px'>" + gBtns + "</div>" +
+          "</div><div style='margin-top:10px'>" +
+            "<div class='chat'>" + state.roomMsgs.slice(0, 4).map(function(x){ return "<div>" + x + "</div>"; }).join("") + "</div>" +
+          "</div></div>";
       } else if (state.tab === "anlar") {
-        view = "<div class='hero'><div class='title'>Anlar ✨</div></div><div class='card'><b>Queen</b><div class='muted'>Bu gecə otaqda Frenzy gecəsi var.</div></div>";
+        view = "<div class='hero'><div class='title'>Anlar ✨</div></div><div class='card'><b>" + p.name + "</b><div class='muted'>" + p.bio + "</div></div>";
       } else if (state.tab === "mesajlar") {
-        var aHtml = "";
-        for (var a = 0; a < state.agent.length; a++) aHtml += "<div style='margin:6px 0'><b>" + (state.agent[a].from === "bot" ? "Agent: " : "Sən: ") + "</b>" + state.agent[a].text + "</div>";
-        view =
-          "<div class='hero'><div class='brand'>KİM YAZA BİLƏR: " + state.msgAccess + "</div><div class='title'>Mesajlar</div></div>" +
-          "<div class='card'><b>🤖 HuSo Agent</b><div style='margin-top:8px'>" + aHtml + "</div><div class='bar'><input id='aIn' placeholder='Salam yaz...' onkeydown=\"if(event.key==='Enter')sendAgent()\" /><button class='btn-gold' onclick='sendAgent()'>Göndər</button></div></div>";
+        view = "<div class='hero'><div class='brand'>KİM YAZA BİLƏR: " + p.msgAccess + "</div><div class='title'>Mesajlar</div></div><div class='card'><b>🤖 HuSo Agent</b><div class='muted' style='margin-top:6px'>" + state.agent[state.agent.length-1].text + "</div></div>";
       } else {
         view =
-          "<div class='hero'><div class='brand'>" + fmt(state.coins) + " JETON</div><div class='title'>" + state.name + "</div></div>" +
+          "<div class='hero'><div class='profile-box' onclick='openProfileEditor()'>" + avaHtml() +
+            "<div><div class='title'>" + p.name + "</div><div class='muted'>" + p.age + " yaş · " + p.gender + " · " + p.coins + " jeton</div></div>" +
+          "</div></div>" +
+          "<div class='card'><div class='row'><b>Profil (Şəkil, Ad, Yaş, Cins)</b><button class='btn-gold' onclick='openProfileEditor()'>Düzəlt</button></div></div>" +
           "<div class='card'><b>⛏️ Mədən (Demo)</b>" +
-            "<div class='row' style='margin-top:10px'><div><b>Kiçik (10₼/ay)</b><div class='muted'>+500K · gündəlik +30K</div></div><button class='btn-gold' onclick=\"buyMine('m10',500000)\">" + (state.mine === "m10" ? "Aktiv" : "Al") + "</button></div>" +
-            "<div class='row' style='margin-top:10px'><div><b>Böyük (50₼/ay)</b><div class='muted'>+2M · gündəlik +150K</div></div><button class='btn-gold' onclick=\"buyMine('m50',2000000)\">" + (state.mine === "m50" ? "Aktiv" : "Al") + "</button></div>" +
+            "<div class='row' style='margin-top:8px'><span>10₼/ay (+500K, gündəlik +30K)</span><button class='btn-gold' onclick=\"p=state.profile;p.mine='m10';p.coins+=500000;saveProfile();render()\">Al</button></div>" +
+            "<div class='row' style='margin-top:8px'><span>50₼/ay (+2M, gündəlik +150K)</span><button class='btn-gold' onclick=\"p=state.profile;p.mine='m50';p.coins+=2000000;saveProfile();render()\">Al</button></div>" +
           "</div>" +
-          "<div class='card'><b>⚙️ Kim mənə yaza bilər?</b><select style='margin-top:8px' onchange='state.msgAccess=this.value;save();render()'>" +
-            "<option" + (state.msgAccess==="Hamı"?" selected":"") + ">Hamı</option>" +
-            "<option" + (state.msgAccess==="Dostlar"?" selected":"") + ">Dostlar</option>" +
-            "<option" + (state.msgAccess==="Takibləşdiklərim"?" selected":"") + ">Takibləşdiklərim</option>" +
-            "<option" + (state.msgAccess==="Takib edənlər"?" selected":"") + ">Takib edənlər</option>" +
-            "<option" + (state.msgAccess==="Heç kim"?" selected":"") + ">Heç kim</option>" +
-          "</select></div>" +
-          "<div class='card'><b>Adı dəyiş</b><div class='bar'><input id='nIn' value='" + state.name + "' /><button class='btn-gold' onclick=\"state.name=document.getElementById('nIn').value.trim()||'King ELİK';save();render()\">Saxla</button></div></div>";
+          "<div class='card'><b>Kim mənə yaza bilər?</b><select onchange='state.profile.msgAccess=this.value;saveProfile();render()'>" +
+            ["Hamı","Dostlar","Takibləşdiklərim","Takib edənlər","Heç kim"].map(function(o){ return "<option" + (p.msgAccess===o?" selected":"") + ">" + o + "</option>"; }).join("") +
+          "</select></div>";
       }
 
       document.getElementById("app").innerHTML = view +
         "<nav class='nav'>" +
           "<button class='" + (state.tab==="esas"?"active":"") + "' onclick=\"state.tab='esas';render()\"><span class='ico'>🏡</span><span>Əsas</span></button>" +
-          "<button class='" + (state.tab==="oda"?"active":"") + "' onclick=\"state.tab='oda';state.roomView='own';render()\"><span class='ico'>🎙️</span><span>Oda</span></button>" +
+          "<button class='" + (state.tab==="oda"?"active":"") + "' onclick=\"state.tab='oda';render()\"><span class='ico'>🎙️</span><span>Oda</span></button>" +
           "<button class='" + (state.tab==="anlar"?"active":"") + "' onclick=\"state.tab='anlar';render()\"><span class='ico'>✨</span><span>Anlar</span></button>" +
           "<button class='" + (state.tab==="mesajlar"?"active":"") + "' onclick=\"state.tab='mesajlar';render()\"><span class='ico'>💌</span><span>Mesajlar</span></button>" +
           "<button class='" + (state.tab==="ben"?"active":"") + "' onclick=\"state.tab='ben';render()\"><span class='ico'>⚙️</span><span>Ben</span></button>" +
