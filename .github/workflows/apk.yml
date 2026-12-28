@@ -8,18 +8,28 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
       - uses: android-actions/setup-android@v3
+        with:
+          cmdline-version: 12.0
+          packages: platform-tools platforms;android-34 build-tools;34.0.0
+      - name: Accept all SDK licenses
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
       - run: |
           mkdir -p app_src/www
-          cp index.html app_src/www/index.html
+          if [ -f index.html ]; then
+            cp index.html app_src/www/index.html
+          else
+            echo "<h1>HuSo</h1>" > app_src/www/index.html
+          fi
           cd app_src
           npm init -y
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install --no-audit --no-fund @capacitor/core @capacitor/cli @capacitor/android
           npx cap init HuSo com.huso.app --web-dir www
           npx cap add android
           npx cap copy android
