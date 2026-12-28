@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HuSo</title>
+  <style>
+    :root { --bg:#0b0c0f; --card:#15171e; --line:#272b38; --gold:#d4af37; --text:#f3f4f6; --muted:#9ca3af; --ok:#22c55e; --red:#ef4444; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,sans-serif; background:var(--bg); color:var(--text); }
+    .wrap { max-width:980px; margin:0 auto; padding:16px; }
+    .top { display:flex; justify-content:space-between; align-items:center; gap:8px; border-bottom:1px solid var(--line); padding-bottom:12px; margin-bottom:16px; }
+    .logo { font-size:24px; font-weight:900; color:var(--gold); letter-spacing:2px; }
+    .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    input { background:var(--card); color:var(--text); border:1px solid var(--line); border-radius:10px; padding:8px 12px; }
+    button { background:#222633; color:var(--text); border:1px solid #353b4f; border-radius:10px; padding:8px 12px; cursor:pointer; font-weight:600; }
+    button.gold { background:var(--gold); color:#111; border-color:var(--gold); }
+    button.red { background:#371518; color:#fecaca; border-color:var(--red); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:12px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; cursor:pointer; }
+    .muted { color:var(--muted); font-size:13px; }
+    .box { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:16px; }
+    .box.big { position:fixed; inset:10px; z-index:99; overflow:auto; }
+    .mics { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:16px 0; }
+    @media (max-width:640px) { .mics { grid-template-columns:repeat(2,1fr); } }
+    .mic { background:#0f1117; border:1px solid var(--line); border-radius:14px; padding:12px; text-align:center; display:flex; flex-direction:column; gap:8px; }
+    .mic.live { border-color:var(--ok); }
+    .log { margin-top:10px; max-height:140px; overflow:auto; background:#0b0c10; border:1px solid var(--line); border-radius:10px; padding:10px; font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="logo">HuSo</div>
+      <div class="row">
+        <input id="me" value="Elik" />
+        <button id="backBtn" onclick="exitRoom()" style="display:none">Otaqlar</button>
+      </div>
+    </div>
+
+    <div id="lobby">
+      <div class="row" style="justify-content:space-between;margin-bottom:12px">
+        <h2 style="margin:0">Otaqlar</h2>
+        <div class="row">
+          <input id="newTitle" placeholder="Yeni otaq adı" />
+          <button class="gold" onclick="addRoom()">Yarat</button>
+        </div>
+      </div>
+      <div id="rooms" class="grid"></div>
+    </div>
+
+    <div id="roomView" style="display:none">
+      <div id="roomBox" class="box">
+        <div class="row" style="justify-content:space-between">
+          <div>
+            <h2 id="rTitle" style="margin:0"></h2>
+            <div id="rSub" class="muted"></div>
+          </div>
+          <div class="row">
+            <button onclick="toggleBig()" id="bigBtn">Böyüt</button>
+            <button class="red" onclick="exitRoom()">Çıx</button>
+          </div>
+        </div>
+        <div id="mics" class="mics"></div>
+        <div class="row">
+          <button onclick="spin()">Ruletka</button>
+          <input id="msg" placeholder="Yaz..." style="flex:1" onkeydown="if(event.key==='Enter')sendMsg()" />
+          <button class="gold" onclick="sendMsg()">Göndər</button>
+        </div>
+        <div id="log" class="log"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const rooms = [
+      makeRoom(1, "HuSo VIP", "HuSo"),
+      makeRoom(2, "Gecə Otağı", "Elik")
+    ];
+    let curId = null, isBig = false;
+
+    function makeRoom(id, title, owner) {
+      return { id, title, owner, chat:[`${title} hazırdır.`], seats:Array.from({length:8},(_,i)=>({n:i+1,u:i===0?owner:null,muted:true})) };
+    }
+    const me = () => document.getElementById("me").value.trim() || "İstifadəçi";
+    const cur = () => rooms.find(r=>r.id===curId);
+    const esc = s => String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+
+    function addRoom() {
+      const inp = document.getElementById("newTitle");
+      rooms.unshift(makeRoom(Date.now(), inp.value.trim() || `HuSo ${rooms.length+1}`, me()));
+      inp.value = "";
+      renderLobby();
+    }
+    function renderLobby() {
+      document.getElementById("lobby").style.display = "block";
+      document.getElementById("roomView").style.display = "none";
+      document.getElementById("backBtn").style.display = "none";
+      document.getElementById("rooms").innerHTML = rooms.map(r =>
+        `<div class="card" onclick="openRoom(${r.id})"><strong>${esc(r.title)}</strong><div class="muted">Sahib: ${esc(r.owner)} · ${r.seats.filter(s=>s.u).length}/8</div></div>`
+      ).join("");
+    }
+    function openRoom(id) {
+      curId = id; isBig = false;
+      document.getElementById("roomBox").classList.remove("big");
+      document.getElementById("bigBtn").textContent = "Böyüt";
+      document.getElementById("lobby").style.display = "none";
+      document.getElementById("roomView").style.display = "block";
+      document.getElementById("backBtn").style.display = "inline-block";
+      renderRoom();
+    }
+    function exitRoom() { curId = null; renderLobby(); }
+    function toggleBig() {
+      isBig = !isBig;
+      document.getElementById("roomBox").classList.toggle("big", isBig);
+      document.getElementById("bigBtn").textContent = isBig ? "Kiçilt" : "Böyüt";
+    }
+    function take(n) { const s = cur().seats.find(x=>x.n===n); if(!s.u){ s.u=me(); s.muted=false; renderRoom(); } }
+    function mute(n) { const s = cur().seats.find(x=>x.n===n); if(s.u){ s.muted=!s.muted; renderRoom(); } }
+    function spin() {
+      const r = cur(), busy = r.seats.filter(s=>s.u);
+      if(!busy.length) return;
+      const pick = busy[Math.floor(Math.random()*busy.length)];
+      r.chat.push(`Ruletka: #${pick.n} ${pick.u}`);
+      renderRoom();
+    }
+    function sendMsg() {
+      const inp = document.getElementById("msg");
+      if(!inp.value.trim()) return;
+      cur().chat.push(`${me()}: ${inp.value.trim()}`);
+      inp.value = "";
+      renderRoom();
+    }
+    function renderRoom() {
+      const r = cur();
+      document.getElementById("rTitle").textContent = r.title;
+      document.getElementById("rSub").textContent = `Sahib: ${r.owner}`;
+      document.getElementById("mics").innerHTML = r.seats.map(s =>
+        `<div class="mic ${s.u && !s.muted ? "live":""}">
+          <div><strong>#${s.n}</strong> ${s.n===1?"👑":""}</div>
+          <div>${s.u ? esc(s.u) : '<span class="muted">Boş</span>'}</div>
+          ${s.u ? `<button onclick="mute(${s.n})">${s.muted?"🔇 Aç":"🎙️ Bağla"}</button>` : `<button class="gold" onclick="take(${s.n})">Al</button>`}
+        </div>`
+      ).join("");
+      const log = document.getElementById("log");
+      log.innerHTML = r.chat.map(x=>`<div>${esc(x)}</div>`).join("");
+      log.scrollTop = log.scrollHeight;
+    }
+    renderLobby();
+  </script>
+</body>
+</html>
