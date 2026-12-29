@@ -3,706 +3,582 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KING ELİK // Voice Room</title>
+  <title>KING &amp; QUEEN // ID:6618861 · Fullscreen Arcade</title>
   <style>
     :root {
-      --bg: #07090e;
-      --panel: #101520;
-      --panel-2: #171d2c;
+      --bg: #050807;
+      --panel: #101714;
+      --panel-2: #18231e;
       --gold: #d4af37;
       --gold-soft: rgba(212, 175, 55, 0.16);
-      --border: rgba(212, 175, 55, 0.28);
+      --border: rgba(212, 175, 55, 0.36);
       --text: #f5f6f8;
-      --muted: #9aa4b5;
+      --muted: #9aa3b2;
       --ok: #22c55e;
-      --warn: #f59e0b;
       --danger: #ef4444;
       --radius: 16px;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: radial-gradient(circle at 50% -10%, #231d0c 0%, #0b0f18 42%, var(--bg) 100%);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-    }
-
-    .app {
-      width: 100%;
-      max-width: 520px;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      padding: 14px 14px 92px;
-      gap: 12px;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    /* Header */
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: var(--radius);
-      background: rgba(16, 21, 32, 0.92);
-      border: 1px solid var(--border);
-    }
-    .room-meta .title { font-size: 1rem; font-weight: 700; color: var(--gold); }
-    .room-meta .sub { font-size: 0.76rem; color: var(--muted); }
-    .top-actions { display: flex; gap: 6px; }
-    .chip-btn {
-      background: var(--panel-2);
-      border: 1px solid rgba(255,255,255,0.12);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 7px 10px;
-      font-size: 0.78rem;
-      cursor: pointer;
-    }
-    .chip-btn.gold { border-color: var(--border); color: var(--gold); background: var(--gold-soft); }
-
-    /* Gift Banner Queue */
-    .gift-stage {
-      min-height: 54px;
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-    .gift-banner {
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 14px;
-      border-radius: 14px;
-      background: linear-gradient(90deg, rgba(212,175,55,0.28), rgba(16,21,32,0.96) 65%);
-      border: 1px solid var(--gold);
-      box-shadow: 0 10px 30px rgba(212,175,55,0.18);
-      animation: giftSlide 0.35s ease;
-    }
-    .gift-banner .left { display: flex; align-items: center; gap: 10px; }
-    .gift-icon { font-size: 1.5rem; }
-    .gift-from { font-size: 0.85rem; font-weight: 700; color: #fff; }
-    .gift-to { font-size: 0.74rem; color: var(--gold); }
-    .gift-count { font-size: 1.15rem; font-weight: 800; color: var(--gold); }
-    @keyframes giftSlide {
-      from { transform: translateX(-24px); opacity: 0; }
-      to { transform: translateX(0); opacity: 1; }
-    }
-
-    /* Seats Grid (8 seats) */
-    .seats {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      padding: 14px;
-      border-radius: var(--radius);
-      background: rgba(16, 21, 32, 0.85);
-      border: 1px solid rgba(255,255,255,0.07);
-    }
-    .seat {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-      padding: 8px 4px;
-      border-radius: 14px;
-      cursor: pointer;
-      position: relative;
-      transition: background 0.15s ease;
-    }
-    .seat:hover { background: rgba(255,255,255,0.04); }
-    .avatar-wrap {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      padding: 2px;
-      background: rgba(255,255,255,0.12);
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .seat.host .avatar-wrap { background: linear-gradient(135deg, #f5d76e, #9c7412); }
-    .seat.speaking .avatar-wrap {
-      background: var(--ok);
-      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.28);
-      animation: pulseRing 1.1s infinite;
-    }
-    @keyframes pulseRing {
-      0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.45); }
-      70% { box-shadow: 0 0 0 9px rgba(34,197,94,0); }
-      100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
-    }
-    .avatar {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: var(--panel-2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1rem;
-      color: var(--gold);
-    }
-    .seat-num {
-      position: absolute;
-      bottom: -3px;
-      right: -3px;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
       background: var(--bg);
-      border: 1px solid var(--border);
-      font-size: 0.68rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--gold);
-      font-weight: 700;
-    }
-    .seat-name {
-      font-size: 0.74rem;
-      font-weight: 600;
-      max-width: 100%;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .seat-role {
-      font-size: 0.64rem;
-      color: var(--muted);
-    }
-    .seat.muted .seat-role { color: var(--warn); }
-
-    /* Chat */
-    .chat-box {
-      flex: 1;
-      min-height: 220px;
-      max-height: 330px;
-      overflow-y: auto;
-      padding: 12px;
-      border-radius: var(--radius);
-      background: rgba(16, 21, 32, 0.85);
-      border: 1px solid rgba(255,255,255,0.07);
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .msg { font-size: 0.84rem; line-height: 1.38; }
-    .msg .who { color: var(--gold); font-weight: 700; margin-right: 5px; }
-    .msg.sys { color: var(--muted); font-size: 0.78rem; font-style: italic; }
-
-    .chat-form {
-      display: flex;
-      gap: 8px;
-    }
-    .chat-form input {
-      flex: 1;
-      background: var(--panel);
-      border: 1px solid rgba(255,255,255,0.12);
       color: var(--text);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.88rem;
-      outline: none;
+      min-height: 100vh;
     }
-    .chat-form button {
-      background: var(--gold);
-      color: #090b10;
-      border: none;
-      border-radius: 12px;
-      padding: 0 16px;
-      font-weight: 700;
-      cursor: pointer;
+    .app { max-width: 1120px; margin: 0 auto; padding: 12px 12px 78px; display: flex; flex-direction: column; gap: 12px; }
+
+    .hub-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
+      padding: 12px 14px; border-radius: var(--radius); background: var(--panel); border: 1px solid var(--border);
+    }
+    .hub-bar h1 { font-size: 1.04rem; color: var(--gold); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      background: var(--panel-2); color: var(--text); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 999px; padding: 6px 12px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .chip.active { background: var(--gold); color: #090b10; border-color: var(--gold); }
+    .hidden { display: none !important; }
+
+    .panel { background: var(--panel); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius); padding: 14px; }
+    .muted { color: var(--muted); font-size: 0.84rem; }
+    .gold-btn {
+      background: linear-gradient(90deg, #b88b22, #f2d16b); color: #090b10; border: none;
+      border-radius: 12px; padding: 10px 16px; font-weight: 800; cursor: pointer;
+    }
+    .dark-btn {
+      background: var(--panel-2); color: var(--text); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 12px; padding: 10px 14px; font-weight: 700; cursor: pointer;
     }
 
-    /* Bottom Dock */
-    .dock {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 520px;
-      padding: 10px 14px 14px;
-      background: linear-gradient(180deg, rgba(7,9,14,0.2), rgba(7,9,14,0.98) 35%);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+    /* Arcade Launcher Grid */
+    .arcade-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .arcade-card {
+      background: linear-gradient(155deg, #17231e, #0d1210); border: 1px solid var(--border);
+      border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 8px;
     }
-    .dock button {
-      padding: 10px 6px;
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.12);
-      background: var(--panel);
-      color: var(--text);
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
+    .arcade-card .ico { font-size: 2.1rem; }
+
+    /* Room 16 seats */
+    .room-shell { max-width: 560px; margin: 0 auto; background: #07090d; border: 1px solid var(--border); border-radius: 22px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .seats-16 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 6px; }
+    .seat { display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
+    .seat-circle { width: 52px; height: 52px; border-radius: 50%; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); display: grid; place-items: center; font-weight: 800; }
+    .seat.speaking .seat-circle { border-color: var(--ok); box-shadow: 0 0 0 3px rgba(34,197,94,0.3); }
+    .chat-box { max-height: 160px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; background: rgba(0,0,0,0.45); padding: 8px; border-radius: 12px; }
+    .bubble { padding: 6px 10px; border-radius: 10px; font-size: 0.8rem; width: fit-content; }
+    .bubble.gold { background: linear-gradient(90deg, #8a6212, #d4af37); color: #111; font-weight: 700; }
+    .bubble.sys { background: rgba(255,255,255,0.08); color: var(--muted); }
+
+    /* Fullscreen Game Stage */
+    .game-stage {
+      position: fixed; inset: 0; z-index: 999; background: #05070a;
+      display: none; flex-direction: column; gap: 10px; padding: 12px; overflow-y: auto;
     }
-    .dock button.active-mic {
-      border-color: var(--ok);
-      color: #bbf7d0;
-      background: rgba(34,197,94,0.16);
+    .game-stage.open { display: flex; }
+    .stage-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+      background: #101714; border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px;
     }
-    .dock button.gift-btn {
-      border-color: var(--border);
-      color: var(--gold);
-      background: var(--gold-soft);
+    .stage-body { flex: 1; display: flex; flex-direction: column; gap: 12px; max-width: 1100px; width: 100%; margin: 0 auto; }
+
+    /* Slot Machine */
+    .slot-wrap {
+      background: radial-gradient(circle at top, #2a1f07, #0b0d12 72%);
+      border: 2px solid var(--gold); border-radius: 22px; padding: 24px 16px;
+      display: flex; flex-direction: column; align-items: center; gap: 18px;
+    }
+    .reels { display: grid; grid-template-columns: repeat(3, minmax(84px, 140px)); gap: 12px; }
+    .reel {
+      height: 132px; border-radius: 16px; background: #131722; border: 2px solid rgba(212,175,55,0.5);
+      display: grid; place-items: center; font-size: 3.6rem; box-shadow: inset 0 0 24px rgba(0,0,0,0.75);
+    }
+    .reel.spin { animation: reelPulse 0.14s infinite alternate; }
+    @keyframes reelPulse { from { transform: translateY(-4px); } to { transform: translateY(4px); } }
+
+    /* Domino Board */
+    .domino-table {
+      background: radial-gradient(circle, #14532d 0%, #052e16 100%);
+      border: 2px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 16px;
+      display: flex; flex-direction: column; gap: 14px; min-height: 440px;
+    }
+    .chain-zone {
+      min-height: 120px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px;
+      background: rgba(0,0,0,0.28); border-radius: 14px; padding: 12px; border: 1px dashed rgba(255,255,255,0.2);
+    }
+    .hand-zone { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .tile {
+      background: #f8fafc; color: #0f172a; border-radius: 10px; padding: 8px 10px;
+      font-weight: 900; font-size: 1.05rem; border: 2px solid #cbd5e1; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; user-select: none;
+    }
+    .tile.playable { border-color: #facc15; box-shadow: 0 0 0 2px rgba(250,204,21,0.45); }
+    .tile .sep { width: 2px; height: 22px; background: #334155; }
+
+    /* Billiards Canvas */
+    .pool-wrap {
+      background: #0b1210; border: 1px solid var(--border); border-radius: 20px; padding: 14px;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    canvas#poolCanvas {
+      width: 100%; max-width: 920px; aspect-ratio: 2 / 1; border-radius: 18px;
+      background: radial-gradient(circle, #15803d 0%, #14532d 85%, #0f3f22 100%);
+      border: 10px solid #451a03; box-shadow: inset 0 0 36px rgba(0,0,0,0.65); cursor: crosshair;
     }
 
-    /* Modals */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.68);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 40;
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      background: rgba(11,16,14,0.96); border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex; justify-content: space-around; padding: 8px 6px;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      width: 100%;
-      max-width: 520px;
-      background: var(--panel);
-      border-top-left-radius: 20px;
-      border-top-right-radius: 20px;
-      border: 1px solid var(--border);
-      padding: 18px;
-    }
-    .modal h3 { color: var(--gold); font-size: 1rem; margin-bottom: 12px; }
-    .gift-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .gift-card {
-      background: var(--panel-2);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 12px;
-      padding: 12px 8px;
-      text-align: center;
-      cursor: pointer;
-    }
-    .gift-card:hover { border-color: var(--gold); }
-    .gift-card .ico { font-size: 1.6rem; }
-    .gift-card .nm { font-size: 0.82rem; font-weight: 700; margin-top: 4px; }
-    .gift-card .pt { font-size: 0.72rem; color: var(--gold); }
-    .modal-row { display: flex; gap: 8px; margin-bottom: 10px; }
-    .modal select, .modal input {
-      flex: 1;
-      background: var(--panel-2);
-      border: 1px solid rgba(255,255,255,0.14);
-      color: var(--text);
-      border-radius: 10px;
-      padding: 9px 10px;
-      font-size: 0.85rem;
-    }
+    .bottom-nav button { background: none; border: none; color: var(--muted); font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .bottom-nav button.active { color: var(--gold); }
+    .input { background: var(--panel-2); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 9px 12px; color: #fff; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .card { background: var(--panel-2); border-radius: 12px; padding: 10px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; }
+    pre { background: #050608; border-radius: 12px; padding: 12px; font-size: 0.76rem; max-height: 220px; overflow: auto; }
   </style>
 </head>
 <body>
   <div class="app">
-    <header class="topbar">
-      <div class="room-meta">
-        <div class="title" id="roomTitle">KING ELİK</div>
-        <div class="sub" id="roomSub">ID: 6618861 · 0 aktiv səs</div>
+    <header class="hub-bar">
+      <div>
+        <h1>👑 KING &amp; QUEEN · ID:6618861</h1>
+        <div class="muted" id="topBarStats">🪙 1,250 · 🎁 Odası hediye 3858 · Lv.32</div>
       </div>
-      <div class="top-actions">
-        <button class="chip-btn gold" id="newTabBtn" type="button">2-ci Tab</button>
-        <button class="chip-btn" id="openSettingsBtn" type="button">Rol/Ad</button>
+      <div class="chips">
+        <button class="chip active" onclick="openGame('slot')" type="button">🎰 Slot (Full)</button>
+        <button class="chip" onclick="openGame('domino')" type="button">🁣 Domino vs Bot</button>
+        <button class="chip" onclick="openGame('pool')" type="button">🎱 Bilyard 8-Ball</button>
       </div>
     </header>
 
-    <section class="gift-stage" id="giftStage" aria-live="polite"></section>
+    <!-- 1. Arcade & Huso Hub -->
+    <section id="tab-arcade" class="panel">
+      <h2 style="color:var(--gold); margin-bottom:10px;">Otaq Daxilində Tam Ekran Oyunlar</h2>
+      <div class="arcade-grid">
+        <div class="arcade-card">
+          <div class="ico">🎰</div>
+          <strong>Royal Gold Slot</strong>
+          <div class="muted">3 çarx, mərc seçimi, Auto Spin, VIP çarpan və tam ekran rejimi.</div>
+          <button class="gold-btn" onclick="openGame('slot')" type="button">Tam Ekranda Aç</button>
+        </div>
+        <div class="arcade-card">
+          <div class="ico">🁣</div>
+          <strong>Domino (Robot + Bazar)</strong>
+          <div class="muted">28 daş, robot rəqib, uyğun daş olmadıqda avtomatik Bazara getmə və xal.</div>
+          <button class="gold-btn" onclick="openGame('domino')" type="button">Tam Ekranda Aç</button>
+        </div>
+        <div class="arcade-card">
+          <div class="ico">🎱</div>
+          <strong>Pro Bilyard (8-Ball)</strong>
+          <div class="muted">Nişan xətti, güc çubuğu, cibə salma, toqquşma fizikası və tam ekran.</div>
+          <button class="gold-btn" onclick="openGame('pool')" type="button">Tam Ekranda Aç</button>
+        </div>
+        <div class="arcade-card">
+          <div class="ico">🎲</div>
+          <strong>Zar &amp; Rulet</strong>
+          <div class="muted">Sürətli otaq atışı, nəticə tarixçəsi və otaq çatına bildiriş.</div>
+          <button class="dark-btn" onclick="rollDiceRoom()" type="button">Otaqda Zar At</button>
+        </div>
+      </div>
+    </section>
 
-    <section class="seats" id="seatsGrid"></section>
+    <!-- 2. Voice Room 16 seats -->
+    <section id="tab-room" class="hidden">
+      <div class="room-shell">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div><strong>👑 KING &amp; QUEEN</strong> <span class="muted">ID:6618861</span></div>
+          <button class="chip" onclick="openGame('domino')" type="button">🁣 Domino</button>
+        </div>
+        <div class="seats-16" id="seats16"></div>
+        <div class="chat-box" id="roomChat"></div>
+        <div style="display:flex; gap:8px;">
+          <input class="input" id="roomInput" style="flex:1" type="text" placeholder="Bir şey sö..." />
+          <button class="gold-btn" id="sendRoomMsg" type="button">Göndər</button>
+        </div>
+      </div>
+    </section>
 
-    <section class="chat-box" id="chatBox"></section>
-
-    <form class="chat-form" id="chatForm">
-      <input id="chatInput" type="text" placeholder="Mesaj yaz..." autocomplete="off" />
-      <button type="submit">Göndər</button>
-    </form>
+    <!-- 3. Dump & İz -->
+    <section id="tab-dump" class="panel hidden">
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+        <label class="gold-btn" style="cursor:pointer">dump.cs / json seç<input id="dumpInput" type="file" multiple accept=".cs,.json,.h,.txt" style="display:none" /></label>
+        <input class="input" id="dumpSearch" style="max-width:300px" type="text" placeholder="Grpc, WebSocket, Spine, Room..." />
+      </div>
+      <div class="grid-2" id="dumpGrid" style="margin-bottom:10px;"></div>
+      <pre id="dumpPre"></pre>
+    </section>
   </div>
 
-  <nav class="dock">
-    <button id="micBtn" type="button">Mikrofon: Bağlı</button>
-    <button id="seatActionBtn" type="button">Yerə otur</button>
-    <button id="openGiftBtn" class="gift-btn" type="button">Hədiyyə</button>
-    <button id="pulseBtn" type="button">Səs testi</button>
+  <!-- FULLSCREEN GAME STAGE -->
+  <div class="game-stage" id="gameStage">
+    <div class="stage-top">
+      <div>
+        <strong id="stageTitle" style="color:var(--gold); font-size:1.05rem;">Oyun</strong>
+        <span class="muted" id="stageStats" style="margin-left:10px;"></span>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="dark-btn" id="toggleFsBtn" type="button">⛶ Brauzer Fullscreen</button>
+        <button class="gold-btn" id="closeStageBtn" type="button">✕ Otağa Qayıt</button>
+      </div>
+    </div>
+
+    <div class="stage-body">
+      <!-- SLOT -->
+      <div id="view-slot" class="slot-wrap hidden">
+        <div class="reels">
+          <div class="reel" id="r0">👑</div>
+          <div class="reel" id="r1">💎</div>
+          <div class="reel" id="r2">🔥</div>
+        </div>
+        <div id="slotMsg" style="font-weight:800; color:var(--gold); min-height:24px;">Mərc seç və SPIN bas</div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center;">
+          <button class="chip active" data-bet="10" type="button">10</button>
+          <button class="chip" data-bet="50" type="button">50</button>
+          <button class="chip" data-bet="100" type="button">100</button>
+          <button class="chip" data-bet="250" type="button">250</button>
+          <button class="gold-btn" id="spinBtn" type="button">SPIN</button>
+          <button class="dark-btn" id="autoSpinBtn" type="button">AUTO: OFF</button>
+        </div>
+      </div>
+
+      <!-- DOMINO -->
+      <div id="view-domino" class="domino-table hidden">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
+          <div>
+            <strong>🤖 Robot Rəqib</strong> · <span id="botCount">7 daş</span> ·
+            <strong>🧺 Bazar:</strong> <span id="boneyardCount">14 daş</span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="gold-btn" id="marketBtn" type="button">🧺 Bazara Get</button>
+            <button class="dark-btn" id="newDominoBtn" type="button">Yeni Raund</button>
+          </div>
+        </div>
+        <div id="dominoStatus" style="font-weight:700; color:#fde047;">Sənin növbəndir. Uyğun daş yoxdursa Bazara get.</div>
+        <div class="chain-zone" id="dominoChain"></div>
+        <div>
+          <div class="muted" style="margin-bottom:6px;">Sənin daşların (sarı haşiyəlilər oynana bilər):</div>
+          <div class="hand-zone" id="dominoHand"></div>
+        </div>
+      </div>
+
+      <!-- BILLIARDS -->
+      <div id="view-pool" class="pool-wrap hidden">
+        <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; width:100%; max-width:920px;">
+          <div id="poolInfo" style="font-weight:700; color:#4ade80;">Ağ topa yaxın sürüşdür və burax · Cibdə: 0/7</div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <label class="muted">Güc: <input id="poolPower" type="range" min="4" max="22" value="13" /></label>
+            <button class="gold-btn" id="resetPoolBtn" type="button">Reset Rack</button>
+          </div>
+        </div>
+        <canvas id="poolCanvas" width="920" height="460"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="active" data-tab="arcade" type="button">🎮 Oyunlar</button>
+    <button data-tab="room" type="button">👑 Otaq 6618861</button>
+    <button data-tab="dump" type="button">🛠️ Dump &amp; İz</button>
   </nav>
 
-  <!-- Gift Modal -->
-  <div class="modal-backdrop" id="giftModal">
-    <div class="modal">
-      <h3>Hədiyyə göndər</h3>
-      <div class="modal-row">
-        <select id="giftTargetSelect"></select>
-        <select id="giftCountSelect">
-          <option value="1">x1</option>
-          <option value="5">x5</option>
-          <option value="10">x10</option>
-          <option value="99">x99</option>
-        </select>
-      </div>
-      <div class="gift-grid" id="giftGrid"></div>
-      <button class="chip-btn" style="width:100%;" id="closeGiftBtn" type="button">Bağla</button>
-    </div>
-  </div>
-
-  <!-- Profile / Tab Identity Modal -->
-  <div class="modal-backdrop" id="settingsModal">
-    <div class="modal">
-      <h3>Bu tabın adı və rolu (2 tab arası test)</h3>
-      <div class="modal-row">
-        <input id="myNameInput" type="text" placeholder="Adın (məs: Qonaq #2)" />
-        <select id="myRoleSelect">
-          <option value="HOST">HOST</option>
-          <option value="MOD">MOD</option>
-          <option value="LISTENER">LISTENER</option>
-        </select>
-      </div>
-      <div class="modal-row">
-        <button class="chip-btn gold" style="flex:1;" id="saveIdentityBtn" type="button">Yadda saxla və sinxronla</button>
-        <button class="chip-btn" id="closeSettingsBtn" type="button">Bağla</button>
-      </div>
-    </div>
-  </div>
-
   <script>
-    const CONFIG = {
-      roomName: "KING ELİK",
-      roomId: "6618861",
-      channelName: "huso_voice_room_v1",
-      seatCount: 8,
-      gifts: [
-        { id: "rose", name: "Qızıl Gül", icon: "🌹", pts: 10 },
-        { id: "crown", name: "Qızıl Tac", icon: "👑", pts: 100 },
-        { id: "rocket", name: "Raketa", icon: "🚀", pts: 500 }
-      ]
-    };
-
-    const channel = ("BroadcastChannel" in window) ? new BroadcastChannel(CONFIG.channelName) : null;
-    const tabId = "tab_" + Math.random().toString(36).slice(2, 7);
-
-    let me = {
-      name: sessionStorage.getItem("huso_name") || (window.name === "tab2" ? "Qonaq_Tab2" : "King Elik"),
-      role: sessionStorage.getItem("huso_role") || (window.name === "tab2" ? "LISTENER" : "HOST"),
-      micOn: false,
-      speaking: false
-    };
-
-    let seats = Array.from({ length: CONFIG.seatCount }, (_, i) => ({
-      index: i + 1,
-      user: i === 0 ? "King Elik" : null,
-      role: i === 0 ? "HOST" : "LISTENER",
-      muted: true,
-      speaking: false
-    }));
-
-    let giftQueue = [];
-    let activeGiftTimer = null;
-    let audioCtx = null;
-    let micStream = null;
-    let micInterval = null;
-
     const $ = id => document.getElementById(id);
+    let coins = 1250;
+    let roomGifts = 3858;
+    let activeGame = null;
 
-    function broadcast(type, payload) {
-      if (channel) channel.postMessage({ type, payload, sender: tabId });
+    function syncStats(extra = "") {
+      $("topBarStats").textContent = `🪙 ${coins.toLocaleString()} · 🎁 Odası hediye ${roomGifts} · Lv.32`;
+      $("stageStats").textContent = `🪙 ${coins.toLocaleString()} · 🎁 ${roomGifts} ${extra ? "· " + extra : ""}`;
     }
 
-    function addSystemMessage(text) {
-      const div = document.createElement("div");
-      div.className = "msg sys";
-      div.textContent = text;
-      $("chatBox").appendChild(div);
-      $("chatBox").scrollTop = $("chatBox").scrollHeight;
+    function addRoomChat(cls, txt) {
+      const d = document.createElement("div");
+      d.className = "bubble " + cls;
+      d.textContent = txt;
+      $("roomChat").appendChild(d);
+      $("roomChat").scrollTop = $("roomChat").scrollHeight;
     }
 
-    function addChatMessage(who, text) {
-      const div = document.createElement("div");
-      div.className = "msg";
-      div.innerHTML = `<span class="who">${escapeHtml(who)}:</span>${escapeHtml(text)}`;
-      $("chatBox").appendChild(div);
-      $("chatBox").scrollTop = $("chatBox").scrollHeight;
-    }
-
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-    }
-
-    function renderSeats() {
-      const grid = $("seatsGrid");
-      grid.innerHTML = seats.map(s => {
-        const initial = s.user ? s.user.trim().slice(0, 2).toUpperCase() : "+";
-        const isHost = s.index === 1 || s.role === "HOST";
-        const statusText = !s.user ? "Boş yer" : (s.speaking ? "Danışır" : (s.muted ? "Mute" : "Hazır"));
-        return `
-          <div class="seat ${isHost ? "host" : ""} ${s.speaking ? "speaking" : ""} ${s.muted ? "muted" : ""}" data-idx="${s.index}">
-            <div class="avatar-wrap">
-              <div class="avatar">${escapeHtml(initial)}</div>
-              <span class="seat-num">${s.index}</span>
-            </div>
-            <div class="seat-name">${escapeHtml(s.user || "Boş yer")}</div>
-            <div class="seat-role">${statusText}</div>
-          </div>
-        `;
-      }).join("");
-
-      grid.querySelectorAll(".seat").forEach(el => {
-        el.addEventListener("click", () => {
-          const idx = Number(el.dataset.idx);
-          const seat = seats.find(x => x.index === idx);
-          if (!seat) return;
-          if (!seat.user) {
-            // Leave previous seat if any
-            seats.forEach(x => { if (x.user === me.name) { x.user = null; x.muted = true; x.speaking = false; } });
-            seat.user = me.name;
-            seat.role = me.role;
-            seat.muted = !me.micOn;
-            addSystemMessage(`${me.name} #${idx} yerə oturdu.`);
-          } else if (seat.user === me.name) {
-            seat.user = null;
-            seat.muted = true;
-            seat.speaking = false;
-            addSystemMessage(`${me.name} #${idx} yerdən qalxdı.`);
-          } else if (me.role === "HOST" || me.role === "MOD") {
-            seat.muted = !seat.muted;
-            if (seat.muted) seat.speaking = false;
-            addSystemMessage(`${me.name} #${idx} yerin mikrofonunu dəyişdi.`);
-          }
-          syncState();
-        });
-      });
-
-      const speakingCount = seats.filter(s => s.speaking).length;
-      $("roomSub").textContent = `ID: ${CONFIG.roomId} · ${speakingCount} aktiv səs · Sən: ${me.name}`;
-
-      const mySeat = seats.find(s => s.user === me.name);
-      $("seatActionBtn").textContent = mySeat ? `Yeri boşalt (#${mySeat.index})` : "Yerə otur";
-      $("micBtn").textContent = me.micOn ? "Mikrofon: AÇIQ" : "Mikrofon: Bağlı";
-      $("micBtn").classList.toggle("active-mic", me.micOn);
-
-      // Update gift target dropdown
-      const sel = $("giftTargetSelect");
-      const prev = sel.value;
-      sel.innerHTML = seats
-        .filter(s => s.user)
-        .map(s => `<option value="${escapeHtml(s.user)}">#${s.index} ${escapeHtml(s.user)}</option>`)
-        .join("") || `<option value="${escapeHtml(CONFIG.roomName)}">Otaq</option>`;
-      if (prev) sel.value = prev;
-    }
-
-    function enqueueGift(giftPayload) {
-      giftQueue.push(giftPayload);
-      playGiftChime();
-      runGiftQueue();
-    }
-
-    function runGiftQueue() {
-      if (activeGiftTimer || giftQueue.length === 0) return;
-      const g = giftQueue.shift();
-      $("giftStage").innerHTML = `
-        <div class="gift-banner">
-          <div class="left">
-            <div class="gift-icon">${g.icon}</div>
-            <div>
-              <div class="gift-from">${escapeHtml(g.from)} → ${escapeHtml(g.to)}</div>
-              <div class="gift-to">${escapeHtml(g.name)} · ${g.pts * g.count} xal</div>
-            </div>
-          </div>
-          <div class="gift-count">x${g.count}</div>
-        </div>
-      `;
-      activeGiftTimer = setTimeout(() => {
-        $("giftStage").innerHTML = "";
-        activeGiftTimer = null;
-        runGiftQueue();
-      }, 2400);
-    }
-
-    function playGiftChime() {
-      try {
-        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(660, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(990, audioCtx.currentTime + 0.16);
-        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.26);
-      } catch {}
-    }
-
-    function syncState() {
-      renderSeats();
-      broadcast("ROOM_SYNC", { seats });
-    }
-
-    async function toggleMic() {
-      const mySeat = seats.find(s => s.user === me.name);
-      if (!me.micOn) {
-        try {
-          if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-            micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-            const ctx = new (window.AudioContext || window.webkitAudioContext)();
-            const src = ctx.createMediaStreamSource(micStream);
-            const analyser = ctx.createAnalyser();
-            analyser.fftSize = 256;
-            src.connect(analyser);
-            const data = new Uint8Array(analyser.frequencyBinCount);
-            micInterval = setInterval(() => {
-              analyser.getByteFrequencyData(data);
-              const avg = data.reduce((a, b) => a + b, 0) / data.length;
-              const isTalking = avg > 18;
-              setMySpeaking(isTalking);
-            }, 140);
-          }
-        } catch {
-          addSystemMessage("Mikrofon icazəsi verilmədi; yalnız lokal indikator aktivdir.");
-        }
-        me.micOn = true;
-        if (mySeat) mySeat.muted = false;
-      } else {
-        me.micOn = false;
-        me.speaking = false;
-        if (micInterval) { clearInterval(micInterval); micInterval = null; }
-        if (micStream) { micStream.getTracks().forEach(t => t.stop()); micStream = null; }
-        if (mySeat) { mySeat.muted = true; mySeat.speaking = false; }
-      }
-      syncState();
-    }
-
-    function setMySpeaking(val) {
-      if (me.speaking === val) return;
-      me.speaking = val;
-      const mySeat = seats.find(s => s.user === me.name);
-      if (mySeat) mySeat.speaking = val;
-      syncState();
-    }
-
-    // UI Events
-    $("micBtn").addEventListener("click", toggleMic);
-
-    $("seatActionBtn").addEventListener("click", () => {
-      const existing = seats.find(s => s.user === me.name);
-      if (existing) {
-        existing.user = null;
-        existing.muted = true;
-        existing.speaking = false;
-        addSystemMessage(`${me.name} yerdən qalxdı.`);
-      } else {
-        const free = seats.find(s => !s.user);
-        if (!free) return addSystemMessage("Bütün yerlər doludur.");
-        free.user = me.name;
-        free.role = me.role;
-        free.muted = !me.micOn;
-        addSystemMessage(`${me.name} #${free.index} yerə oturdu.`);
-      }
-      syncState();
-    });
-
-    $("pulseBtn").addEventListener("click", () => {
-      const mySeat = seats.find(s => s.user === me.name);
-      if (!mySeat) return addSystemMessage("Əvvəl bir yerə otur.");
-      setMySpeaking(true);
-      playGiftChime();
-      setTimeout(() => setMySpeaking(false), 1500);
-    });
-
-    $("chatForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const text = $("chatInput").value.trim();
-      if (!text) return;
-      addChatMessage(me.name, text);
-      broadcast("CHAT", { who: me.name, text });
-      $("chatInput").value = "";
-    });
-
-    // Gift modal
-    $("openGiftBtn").addEventListener("click", () => $("giftModal").classList.add("open"));
-    $("closeGiftBtn").addEventListener("click", () => $("giftModal").classList.remove("open"));
-    $("giftGrid").innerHTML = CONFIG.gifts.map(g => `
-      <div class="gift-card" data-id="${g.id}">
-        <div class="ico">${g.icon}</div>
-        <div class="nm">${g.name}</div>
-        <div class="pt">${g.pts} xal</div>
-      </div>
-    `).join("");
-
-    $("giftGrid").querySelectorAll(".gift-card").forEach(card => {
-      card.addEventListener("click", () => {
-        const gift = CONFIG.gifts.find(x => x.id === card.dataset.id);
-        const count = Number($("giftCountSelect").value) || 1;
-        const to = $("giftTargetSelect").value || CONFIG.roomName;
-        const payload = { from: me.name, to, name: gift.name, icon: gift.icon, pts: gift.pts, count };
-        enqueueGift(payload);
-        broadcast("GIFT", payload);
-        addSystemMessage(`${me.name} -> ${to}: ${gift.name} x${count}`);
-        $("giftModal").classList.remove("open");
-      });
-    });
-
-    // Settings / 2-tab test
-    $("openSettingsBtn").addEventListener("click", () => {
-      $("myNameInput").value = me.name;
-      $("myRoleSelect").value = me.role;
-      $("settingsModal").classList.add("open");
-    });
-    $("closeSettingsBtn").addEventListener("click", () => $("settingsModal").classList.remove("open"));
-    $("saveIdentityBtn").addEventListener("click", () => {
-      const oldName = me.name;
-      me.name = $("myNameInput").value.trim() || me.name;
-      me.role = $("myRoleSelect").value;
-      sessionStorage.setItem("huso_name", me.name);
-      sessionStorage.setItem("huso_role", me.role);
-      seats.forEach(s => { if (s.user === oldName) { s.user = me.name; s.role = me.role; } });
-      $("settingsModal").classList.remove("open");
-      syncState();
-    });
-
-    $("newTabBtn").addEventListener("click", () => {
-      const w = window.open(location.href, "_blank");
-      if (w) { try { w.name = "tab2"; } catch {} }
-    });
-
-    // Cross-tab sync
-    if (channel) {
-      channel.onmessage = ev => {
-        const { type, payload, sender } = ev.data || {};
-        if (sender === tabId) return;
-        if (type === "ROOM_SYNC" && Array.isArray(payload?.seats)) {
-          seats = payload.seats;
-          renderSeats();
-        } else if (type === "CHAT") {
-          addChatMessage(payload.who, payload.text);
-        } else if (type === "GIFT") {
-          enqueueGift(payload);
-          addSystemMessage(`${payload.from} -> ${payload.to}: ${payload.name} x${payload.count}`);
-        }
+    // Tabs
+    document.querySelectorAll(".bottom-nav button").forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll(".bottom-nav button").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        const t = b.dataset.tab;
+        ["arcade","room","dump"].forEach(id => $("tab-" + id).classList.toggle("hidden", id !== t));
       };
-    }
+    });
 
-    // Init
-    $("roomTitle").textContent = CONFIG.roomName;
-    addSystemMessage("Otaq hazırdır. 2-ci Tab düyməsi ilə eyni otaqda hədiyyə və çat test edə bilərsən.");
-    renderSeats();
+    // Seats
+    const seats = Array.from({ length: 16 }, (_, i) => ({ n: i + 1, name: i === 12 ? "Susqun" : (i === 15 ? "King ELİK" : ""), speaking: i === 15 }));
+    function renderSeats() {
+      $("seats16").innerHTML = seats.map(s => `<div class="seat ${s.speaking?"speaking":""}" onclick="toggleSeat(${s.n})"><div class="seat-circle">${s.name?s.name.slice(0,2).toUpperCase():"+"}</div><small class="muted">${s.n}</small></div>`).join("");
+    }
+    window.toggleSeat = n => { const s = seats.find(x => x.n === n); s.speaking = !s.speaking; renderSeats(); };
+    $("sendRoomMsg").onclick = () => { const v = $("roomInput").value.trim(); if (!v) return; addRoomChat("gold", "King ELİK: " + v); $("roomInput").value = ""; };
+    window.rollDiceRoom = () => { const d = Math.floor(Math.random()*6)+1; roomGifts += d; syncStats(); addRoomChat("gold", `🎲 Zar atıldı: ${d}`); };
+
+    // Fullscreen Game Stage
+    function openGame(name) {
+      activeGame = name;
+      $("gameStage").classList.add("open");
+      $("stageTitle").textContent = name === "slot" ? "🎰 Royal Gold Slot" : (name === "domino" ? "🁣 Domino vs Robot" : "🎱 Pro Bilyard 8-Ball");
+      ["slot","domino","pool"].forEach(v => $("view-" + v).classList.toggle("hidden", v !== name));
+      syncStats();
+      if (name === "domino" && !domino.hand.length) initDomino();
+      if (name === "pool") initPool();
+    }
+    $("closeStageBtn").onclick = () => {
+      stopAutoSpin();
+      if (document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+      $("gameStage").classList.remove("open");
+    };
+    $("toggleFsBtn").onclick = () => {
+      if (!document.fullscreenElement) $("gameStage").requestFullscreen?.().catch(()=>{});
+      else document.exitFullscreen?.().catch(()=>{});
+    };
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && $("gameStage").classList.contains("open")) $("closeStageBtn").click(); });
+
+    // ================= SLOT =================
+    const SYMS = ["👑","💎","🔥","🍀","🔔","7️⃣"];
+    let bet = 50, autoTimer = null, spinning = false;
+    document.querySelectorAll("[data-bet]").forEach(b => b.onclick = () => {
+      document.querySelectorAll("[data-bet]").forEach(x => x.classList.remove("active"));
+      b.classList.add("active"); bet = Number(b.dataset.bet);
+    });
+    function spinOnce() {
+      if (spinning) return;
+      if (coins < bet) { $("slotMsg").textContent = "Balans kifayət etmir!"; stopAutoSpin(); return; }
+      spinning = true; coins -= bet; roomGifts += Math.max(1, Math.floor(bet / 25)); syncStats();
+      const reels = [$("r0"), $("r1"), $("r2")];
+      reels.forEach(r => r.classList.add("spin"));
+      let ticks = 0;
+      const iv = setInterval(() => {
+        ticks++;
+        reels.forEach(r => r.textContent = SYMS[Math.floor(Math.random()*SYMS.length)]);
+        if (ticks >= 14) {
+          clearInterval(iv);
+          const res = [0,1,2].map(() => SYMS[Math.floor(Math.random()*SYMS.length)]);
+          reels.forEach((r,i) => { r.classList.remove("spin"); r.textContent = res[i]; });
+          let win = 0;
+          if (res[0] === res[1] && res[1] === res[2]) win = bet * 8;
+          else if (res[0] === res[1] || res[1] === res[2] || res[0] === res[2]) win = Math.round(bet * 1.5);
+          coins += win; syncStats(win ? `WIN +${win}` : "");
+          $("slotMsg").textContent = win ? `🎉 QAZANC: +${win} 🪙` : "Uğursuz cəhd — yenidən fırlat";
+          if (win >= bet * 4) addRoomChat("gold", `🎰 King ELİK Slotda +${win} qazandı!`);
+          spinning = false;
+        }
+      }, 65);
+    }
+    function stopAutoSpin() { clearInterval(autoTimer); autoTimer = null; $("autoSpinBtn").textContent = "AUTO: OFF"; }
+    $("spinBtn").onclick = spinOnce;
+    $("autoSpinBtn").onclick = () => {
+      if (autoTimer) { stopAutoSpin(); return; }
+      $("autoSpinBtn").textContent = "AUTO: ON";
+      autoTimer = setInterval(spinOnce, 1300);
+    };
+
+    // ================= DOMINO (ROBOT + BAZAR) =================
+    const domino = { hand: [], bot: [], market: [], chain: [], left: null, right: null, turn: "player", over: false };
+    function initDomino() {
+      const set = [];
+      for (let a = 0; a <= 6; a++) for (let b = a; b <= 6; b++) set.push([a, b]);
+      for (let i = set.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [set[i], set[j]] = [set[j], set[i]]; }
+      domino.hand = set.splice(0, 7);
+      domino.bot = set.splice(0, 7);
+      domino.market = set;
+      const first = domino.hand.pop();
+      domino.chain = [{ a: first[0], b: first[1] }];
+      domino.left = first[0]; domino.right = first[1];
+      domino.turn = "bot"; domino.over = false;
+      $("dominoStatus").textContent = "Robot düşünür...";
+      renderDomino();
+      setTimeout(botTurn, 650);
+    }
+    function canPlay(t) { return domino.left === null || t[0] === domino.left || t[1] === domino.left || t[0] === domino.right || t[1] === domino.right; }
+    function placeTile(who, idx, side) {
+      const arr = who === "player" ? domino.hand : domino.bot;
+      const [a, b] = arr.splice(idx, 1)[0];
+      if (side === "left") {
+        if (b === domino.left) domino.chain.unshift({ a, b });
+        else domino.chain.unshift({ a: b, b: a });
+        domino.left = domino.chain[0].a;
+      } else {
+        if (a === domino.right) domino.chain.push({ a, b });
+        else domino.chain.push({ a: b, b: a });
+        domino.right = domino.chain[domino.chain.length - 1].b;
+      }
+      if (!arr.length) {
+        domino.over = true;
+        const reward = who === "player" ? 150 : 0;
+        coins += reward; roomGifts += 25; syncStats();
+        $("dominoStatus").textContent = who === "player" ? "🏆 Sən qazandın! +150 🪙" : "🤖 Robot raundu qazandı!";
+        addRoomChat("gold", who === "player" ? "🁣 King ELİK Dominoda robotu məğlub etdi!" : "🁣 Robot Dominoda qalib gəldi.");
+        renderDomino(); return true;
+      }
+      return false;
+    }
+    function playerPlay(idx) {
+      if (domino.over || domino.turn !== "player") return;
+      const t = domino.hand[idx];
+      if (!canPlay(t)) { $("dominoStatus").textContent = "Bu daş uyğun gəlmir — Bazara get!"; return; }
+      const side = (t[0] === domino.right || t[1] === domino.right) ? "right" : "left";
+      if (placeTile("player", idx, side)) return;
+      domino.turn = "bot";
+      $("dominoStatus").textContent = "Robot gediş edir...";
+      renderDomino();
+      setTimeout(botTurn, 650);
+    }
+    function botTurn() {
+      if (domino.over) return;
+      while (domino.bot.findIndex(canPlay) === -1 && domino.market.length) {
+        domino.bot.push(domino.market.pop());
+      }
+      const idx = domino.bot.findIndex(canPlay);
+      if (idx !== -1) {
+        const t = domino.bot[idx];
+        const side = (t[0] === domino.left || t[1] === domino.left) ? "left" : "right";
+        if (placeTile("bot", idx, side)) return;
+        $("dominoStatus").textContent = `Robot [${t[0]}|${t[1]}] qoydu. Sənin növbəndir.`;
+      } else {
+        $("dominoStatus").textContent = "Robot bazarda daş tapmadı (Pas). Sənin növbəndir.";
+      }
+      domino.turn = "player";
+      renderDomino();
+    }
+    $("marketBtn").onclick = () => {
+      if (domino.over || domino.turn !== "player") return;
+      if (domino.hand.some(canPlay)) { $("dominoStatus").textContent = "Əlində uyğun daş var, əvvəl onu oyna!"; return; }
+      if (!domino.market.length) {
+        $("dominoStatus").textContent = "Bazar boşdur! Növbə robota keçdi.";
+        domino.turn = "bot"; renderDomino(); setTimeout(botTurn, 600); return;
+      }
+      const drawn = domino.market.pop();
+      domino.hand.push(drawn);
+      $("dominoStatus").textContent = `Bazardan [${drawn[0]}|${drawn[1]}] götürüldü.`;
+      renderDomino();
+    };
+    $("newDominoBtn").onclick = initDomino;
+    function renderDomino() {
+      $("botCount").textContent = `${domino.bot.length} daş`;
+      $("boneyardCount").textContent = `${domino.market.length} daş`;
+      $("dominoChain").innerHTML = domino.chain.map(x => `<div class="tile">${x.a}<span class="sep"></span>${x.b}</div>`).join("");
+      $("dominoHand").innerHTML = domino.hand.map((t, i) => `<div class="tile ${domino.turn==="player" && canPlay(t) ? "playable":""}" onclick="playerPlay(${i})">${t[0]}<span class="sep"></span>${t[1]}</div>`).join("");
+    }
+    window.playerPlay = playerPlay;
+
+    // ================= BILLIARDS (8-BALL) =================
+    const poolCanvas = $("poolCanvas"), pctx = poolCanvas.getContext("2d");
+    const POCKETS = [[30,30],[460,24],[890,30],[30,430],[460,436],[890,430]];
+    let balls = [], aim = null, poolRaf = null, potted = 0;
+
+    function initPool() {
+      potted = 0;
+      balls = [{ x: 220, y: 230, vx: 0, vy: 0, r: 12, color: "#f8fafc", cue: true }];
+      const colors = ["#eab308","#2563eb","#dc2626","#7c3aed","#ea580c","#16a34a","#991b1b","#111827"];
+      let idx = 0;
+      for (let col = 0; col < 4; col++) {
+        for (let row = 0; row <= col; row++) {
+          balls.push({ x: 600 + col * 22, y: 230 - col * 12 + row * 24, vx: 0, vy: 0, r: 12, color: colors[idx++ % colors.length], cue: false });
+        }
+      }
+      if (!poolRaf) loopPool();
+    }
+    function loopPool() {
+      updatePool(); drawPool();
+      poolRaf = requestAnimationFrame(loopPool);
+    }
+    function updatePool() {
+      for (const b of balls) {
+        if (b.potted) continue;
+        b.x += b.vx; b.y += b.vy;
+        b.vx *= 0.988; b.vy *= 0.988;
+        if (Math.hypot(b.vx, b.vy) < 0.08) { b.vx = 0; b.vy = 0; }
+        if (b.x - b.r < 28) { b.x = 28 + b.r; b.vx *= -0.88; }
+        if (b.x + b.r > 892) { b.x = 892 - b.r; b.vx *= -0.88; }
+        if (b.y - b.r < 28) { b.y = 28 + b.r; b.vy *= -0.88; }
+        if (b.y + b.r > 432) { b.y = 432 - b.r; b.vy *= -0.88; }
+        for (const [px, py] of POCKETS) {
+          if (Math.hypot(b.x - px, b.y - py) < 23) {
+            if (b.cue) { b.x = 220; b.y = 230; b.vx = 0; b.vy = 0; }
+            else { b.potted = true; potted++; coins += 40; roomGifts += 10; syncStats(); }
+          }
+        }
+      }
+      for (let i = 0; i < balls.length; i++) {
+        for (let j = i + 1; j < balls.length; j++) {
+          const a = balls[i], b = balls[j];
+          if (a.potted || b.potted) continue;
+          const dx = b.x - a.x, dy = b.y - a.y, dist = Math.hypot(dx, dy);
+          if (dist > 0 && dist < a.r + b.r) {
+            const nx = dx / dist, ny = dy / dist, ov = (a.r + b.r - dist) / 2;
+            a.x -= nx * ov; a.y -= ny * ov; b.x += nx * ov; b.y += ny * ov;
+            const dvx = b.vx - a.vx, dvy = b.vy - a.vy, imp = dvx * nx + dvy * ny;
+            if (imp < 0) {
+              a.vx += imp * nx; a.vy += imp * ny; b.vx -= imp * nx; b.vy -= imp * ny;
+            }
+          }
+        }
+      }
+      $("poolInfo").textContent = `Ağ topa yaxın sürüşdür və burax · Cibdə: ${potted}/10`;
+    }
+    function drawPool() {
+      pctx.clearRect(0, 0, 920, 460);
+      pctx.fillStyle = "#090d0b";
+      for (const [px, py] of POCKETS) { pctx.beginPath(); pctx.arc(px, py, 22, 0, Math.PI * 2); pctx.fill(); }
+      const cue = balls[0];
+      if (aim && cue && !cue.potted) {
+        pctx.strokeStyle = "#facc15"; pctx.lineWidth = 3;
+        pctx.beginPath(); pctx.moveTo(cue.x, cue.y); pctx.lineTo(aim.x, aim.y); pctx.stroke();
+      }
+      for (const b of balls) {
+        if (b.potted) continue;
+        pctx.fillStyle = b.color; pctx.beginPath(); pctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); pctx.fill();
+        pctx.strokeStyle = "rgba(255,255,255,0.4)"; pctx.lineWidth = 1.5; pctx.stroke();
+      }
+    }
+    function canvasPos(e) {
+      const rect = poolCanvas.getBoundingClientRect();
+      return { x: (e.clientX - rect.left) * (920 / rect.width), y: (e.clientY - rect.top) * (460 / rect.height) };
+    }
+    poolCanvas.onpointerdown = e => { aim = canvasPos(e); };
+    poolCanvas.onpointermove = e => { if (aim) aim = canvasPos(e); };
+    poolCanvas.onpointerup = e => {
+      if (!aim) return;
+      const p = canvasPos(e), cue = balls[0], dx = p.x - cue.x, dy = p.y - cue.y, len = Math.hypot(dx, dy) || 1;
+      const pwr = Number($("poolPower").value);
+      cue.vx = (dx / len) * pwr; cue.vy = (dy / len) * pwr; aim = null;
+    };
+    $("resetPoolBtn").onclick = initPool;
+
+    // Dump
+    let dumpItems = [
+      { name:"GrpcClient / GrpcClientJava", cat:"Şəbəkə" },
+      { name:"WebSocketClient / WebSocketClient2", cat:"Şəbəkə" },
+      { name:"HybridCLR.Runtime.dll / ILRuntime", cat:"Hotfix" },
+      { name:"spine-csharp / SpineComp", cat:"Animasiya" }
+    ];
+    function renderDump() {
+      const q = $("dumpSearch").value.trim().toLowerCase();
+      const list = dumpItems.filter(x => !q || `${x.name} ${x.cat}`.toLowerCase().includes(q));
+      $("dumpGrid").innerHTML = list.map(x => `<div class="card"><span class="muted">${x.cat}</span><div class="mono">${x.name}</div></div>`).join("");
+      $("dumpPre").textContent = JSON.stringify(list, null, 2);
+    }
+    $("dumpSearch").oninput = renderDump;
+    $("dumpInput").onchange = async e => {
+      for (const f of [...e.target.files]) {
+        const lines = (await f.text()).split(/\r?\n/).filter(l => /(class |struct |room|seat|grpc|websocket)/i.test(l)).slice(0, 60);
+        lines.forEach(l => dumpItems.unshift({ name: l.slice(0, 100), cat: f.name }));
+      }
+      renderDump();
+    };
+
+    renderSeats(); renderDump(); syncStats();
+    addRoomChat("sys", "KING & QUEEN · ID:6618861 oyun mərkəzi hazırdır.");
   </script>
 </body>
 </html>
