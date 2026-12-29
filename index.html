@@ -1,894 +1,437 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="az">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#080b09">
-<title>HuSo — Səsli Otaq & VIP</title>
-<style>
-:root{
-  --bg:#080a08;--line:rgba(218,176,84,.26);--gold:#e8be5a;--gold-hi:#ffe89e;--gold-dk:#9c6b17;
-  --text:#f4f4ef;--muted:#a3aaa4;--chat-bg:transparent;--chat-opacity:1;--chat-scale:14px;
-  --room-overlay:radial-gradient(circle at 50% 35%,rgba(232,190,90,.16),rgba(5,6,6,.94) 75%);
-  --seat-border:rgba(255,255,255,.2);--seat-radius:50%;
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;min-height:100%;background:radial-gradient(circle at 50% -10%,rgba(212,164,58,.18),transparent 45%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow-x:hidden}
-body{padding-bottom:84px}
-body.in-room{padding-bottom:0;overflow:hidden}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer;border:0;background:none}
-
-.app{max-width:460px;margin:0 auto;min-height:100vh;padding:12px 14px 20px}
-.stk{display:inline-grid;place-items:center;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
-.stk svg{width:100%;height:100%;display:block}
-.stk-float{animation:stkFloat 2.8s ease-in-out infinite}
-@keyframes stkFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-body.reduce-fx .stk-float,body.reduce-fx .wave i{animation:none!important}
-
-/* Top & Nav */
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 2px 12px}
-.brand{display:flex;align-items:center;gap:8px;font-size:21px;font-weight:900}
-.top-r{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.pill{display:inline-flex;align-items:center;gap:5px;background:rgba(28,27,20,.95);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:12px;font-weight:800;color:var(--gold-hi)}
-.btn-gold{background:linear-gradient(135deg,#fff0b3,#d49e2a 55%,#966412);color:#161106;font-weight:900;border-radius:12px;padding:9px 13px;font-size:12px}
-.btn-ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:8px 12px;font-size:12px;font-weight:700}
-
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(8,11,9,.96);backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,.08);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px max(10px,env(safe-area-inset-bottom))}
-.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:#939b96;font-weight:700}
-.nav button.active{color:var(--gold-hi)}
-
-/* Cards & Lists */
-.card{background:linear-gradient(160deg,#16201b,#0c120f);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:13px;margin-bottom:10px}
-.card.gold{border-color:rgba(223,178,75,.5)}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.muted{color:var(--muted);font-size:12px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.chips{display:flex;gap:7px;overflow-x:auto;padding:6px 0 10px;scrollbar-width:none}
-.chip{flex:0 0 auto;padding:6px 12px;border-radius:999px;background:#131b17;border:1px solid rgba(255,255,255,.12);font-size:12px;font-weight:700}
-.chip.active{background:linear-gradient(135deg,#f3cf76,#be8824);color:#151107;border-color:transparent}
-.wave{display:inline-flex;align-items:center;gap:2px;height:13px}
-.wave i{width:2px;height:100%;border-radius:2px;background:var(--gold-hi);animation:wv 1s ease-in-out infinite}
-.wave i:nth-child(2){animation-delay:.2s}.wave i:nth-child(3){animation-delay:.4s}
-@keyframes wv{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1.2)}}
-
-/* Room Stage */
-.room-stage{position:fixed;inset:0;z-index:40;max-width:460px;margin:0 auto;background:#050606;display:flex;flex-direction:column;overflow:hidden;animation:roomIn .28s ease}
-.room-stage.no-anim{animation:none}
-@keyframes roomIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
-.room-bg{position:absolute;inset:0;background:var(--room-overlay);pointer-events:none}
-.room-top{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 10px 6px}
-.room-hdr{display:flex;align-items:center;gap:8px;background:rgba(20,22,24,.84);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:3px 10px 3px 4px;min-width:0}
-.room-hdr b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
-.room-hdr small{display:block;font-size:10px;color:#b8bdb9}
-.room-meta{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:2px 12px 6px;font-size:11px;gap:6px;flex-wrap:wrap}
-.bpill{padding:2px 8px;border-radius:999px;background:rgba(20,40,48,.88);border:1px solid rgba(110,190,220,.4);font-weight:800;font-size:10px}
-.net-banner{position:relative;z-index:5;margin:0 12px 6px;padding:6px 12px;border-radius:10px;background:rgba(180,50,65,.92);font-size:11px;font-weight:800;display:none}
-.net-banner.show{display:block}
-
-.seats{position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:4px 10px 6px;max-height:275px;overflow-y:auto;scrollbar-width:none}
-.seat{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
-.seat-c{width:54px;height:54px;border-radius:var(--seat-radius);background:radial-gradient(circle at 30% 25%,rgba(55,60,58,.85),rgba(14,16,15,.92));border:1.5px solid var(--seat-border);display:grid;place-items:center;position:relative}
-.seat.occ .seat-c{border-color:var(--gold-hi);box-shadow:0 0 14px rgba(232,190,90,.3)}
-.seat.spk .seat-c{box-shadow:0 0 0 4px rgba(255,228,148,.28)}
-.seat-mic{position:absolute;right:-2px;bottom:-2px;background:#181416;border:1px solid #ff5c6c;border-radius:999px;padding:1px 4px;font-size:9px}
-.seat-lbl{font-size:10px;color:#d6dcd8;font-weight:700;max-width:68px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
-.room-mid{position:relative;z-index:3;flex:1;min-height:0;display:grid;grid-template-columns:1fr 82px;gap:8px;padding:4px 10px 8px;align-items:end}
-.chat-panel{max-height:190px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:14px;background:var(--chat-bg);opacity:var(--chat-opacity);scrollbar-width:none}
-.chat-panel.hidden{display:none}
-.msg{font-size:var(--chat-scale);line-height:1.35;cursor:pointer}
-.msg-hdr{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800}
-.msg-b{display:inline-block;margin-top:2px;padding:5px 10px;border-radius:11px;font-weight:700;max-width:100%}
-.msg-b.transparent{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
-.msg-b.black{background:#0b0c0e;border:1px solid rgba(255,255,255,.2)}
-.msg-b.white{background:#f5f6fa;color:#151822}
-.msg-b.gold{background:linear-gradient(90deg,#8d6214,#d6a338,#8d6214);color:#fff;border:1px solid #ffe28c}
-.msg-b.neon{background:#0b1f29;color:#6ef7ff;border:1px solid #28e7ff;box-shadow:0 0 10px rgba(40,231,255,.35)}
-.msg-b.gradient{background:linear-gradient(90deg,#6e28d9,#db2777);color:#fff}
-.msg-b.framed{background:#1b1610;border:2px solid #ffd56b;color:#ffe9a8}
-.msg-b.animated{background:linear-gradient(90deg,#15523b,#227d5a,#15523b);animation:msgPulse 2s infinite}
-@keyframes msgPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.22)}}
-
-.side-w{display:flex;flex-direction:column;gap:6px}
-.sw{border-radius:12px;background:rgba(20,22,25,.9);border:1px solid rgba(255,255,255,.16);padding:6px 4px;text-align:center;font-size:10px;font-weight:800}
-.sw-bar{height:4px;border-radius:4px;background:rgba(255,255,255,.15);overflow:hidden;margin:3px 0}
-.sw-bar i{display:block;height:100%;background:linear-gradient(90deg,#23d18b,#ffe27a)}
-
-.room-bar{position:relative;z-index:3;display:flex;align-items:center;gap:6px;padding:8px 10px max(12px,env(safe-area-inset-bottom));background:rgba(8,9,10,.92);border-top:1px solid rgba(255,255,255,.08)}
-.rbtn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);font-size:17px;position:relative}
-.rbtn.on{background:rgba(232,190,90,.28);border:1px solid var(--gold)}
-.rbtn.badge::after{content:attr(data-cnt);position:absolute;top:-3px;right:-3px;min-width:15px;height:15px;border-radius:999px;background:#e43f5a;color:#fff;font-size:9px;font-weight:900;display:grid;place-items:center;padding:0 3px}
-.rinp{flex:1;min-width:0;height:35px;border-radius:999px;padding:0 12px;background:rgba(30,32,34,.94);border:1px solid rgba(255,255,255,.14);font-size:12px}
-
-/* Gift Sync Overlay (non-blocking UI) */
-.gift-stage{position:fixed;inset:0;z-index:55;pointer-events:none;display:grid;place-items:center}
-.gift-banner{padding:10px 16px;border-radius:999px;background:linear-gradient(90deg,rgba(35,24,78,.95),rgba(14,82,126,.95));border:1.5px solid #ffe28c;font-size:12px;font-weight:900;box-shadow:0 12px 30px rgba(0,0,0,.6);display:flex;align-items:center;gap:8px;animation:gPop .3s ease}
-.gift-hero{font-size:84px;text-align:center;filter:drop-shadow(0 12px 26px rgba(0,0,0,.75));animation:gHero var(--g-dur,2400ms) ease-out forwards}
-.gift-hero.lv4{font-size:112px}
-.gift-hero small{display:block;font-size:14px;color:#ffe89e;background:rgba(0,0,0,.65);padding:4px 12px;border-radius:999px;margin-top:6px}
-@keyframes gPop{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
-@keyframes gHero{0%{opacity:0;transform:scale(.35)}18%{opacity:1;transform:scale(1.08)}82%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.22)}}
-body.reduce-fx .gift-hero{animation:none;opacity:1}
-
-/* Sheets */
-.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.76);z-index:70;display:none;align-items:flex-end;justify-content:center}
-.sheet-bg.open{display:flex}
-.sheet{width:100%;max-width:460px;max-height:88vh;overflow-y:auto;background:#191821;border-top:1px solid rgba(255,255,255,.14);border-radius:22px 22px 0 0;padding:16px 14px 24px}
-.sheet.light{background:#fff;color:#1b1e2a}
-.sheet.seat-sheet{padding:8px 0 16px}
-.seat-menu button{width:100%;padding:14px 16px;font-size:15px;font-weight:700;color:#1b1e2a;border-top:1px solid rgba(0,0,0,.07)}
-.seat-menu button.cancel{color:#6c7185;border-top:8px solid #f2f3f7}
-.inp,.sel{width:100%;padding:10px 12px;border-radius:11px;background:#0c110f;border:1px solid rgba(255,255,255,.16);margin:6px 0}
-.sheet.light .inp,.sheet.light .sel{background:#f2f3f7;color:#1b1e2a;border-color:rgba(0,0,0,.12)}
-.tile{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border-radius:12px;background:rgba(255,255,255,.05);font-size:11px;text-align:center}
-.tile.on{outline:2px solid #17d6c8}
-.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:95;background:#141a17;border:1px solid var(--gold);color:var(--gold-hi);padding:8px 14px;border-radius:999px;font-size:12px;font-weight:800;display:none;max-width:92vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.toast.show{display:block}
-.log-row{font-size:11px;padding:6px 8px;border-radius:9px;background:rgba(255,255,255,.05);margin-bottom:5px}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HuSo Studio — Auto IL2CPP Analyzer & Room Lab</title>
+  <style>
+    :root {
+      --bg: #07090e;
+      --surface: #10141e;
+      --surface-2: #171d2b;
+      --border: rgba(212, 175, 55, 0.28);
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --text: #f3f4f6;
+      --muted: #9aa3b2;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #171e30 0%, var(--bg) 58%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 24px 16px 64px; }
+    .hero {
+      display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center;
+      padding: 20px 22px; border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(212,175,55,0.14), rgba(16,20,30,0.96));
+      border: 1px solid var(--border); margin-bottom: 18px;
+    }
+    .hero h1 { font-size: 1.35rem; color: var(--gold); letter-spacing: 0.4px; }
+    .hero p { color: var(--muted); font-size: 0.9rem; margin-top: 4px; }
+    .pill {
+      padding: 7px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--gold);
+    }
+    .notice {
+      background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a; border-radius: var(--radius); padding: 13px 16px; font-size: 0.88rem; margin-bottom: 18px;
+    }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 18px;
+    }
+    .stat { background: var(--surface); border: 1px solid rgba(255,255,255,0.07); border-radius: var(--radius); padding: 15px; }
+    .stat .n { font-size: 1.45rem; font-weight: 700; color: var(--gold); }
+    .stat .l { font-size: 0.8rem; color: var(--muted); }
+    .panel {
+      background: var(--surface); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius); padding: 18px; margin-bottom: 18px;
+    }
+    .panel h2 { font-size: 1.03rem; color: var(--gold); margin-bottom: 12px; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    input[type="search"], select, button, .file-btn {
+      background: var(--surface-2); color: var(--text); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px; padding: 10px 13px; font-size: 0.9rem; outline: none;
+    }
+    input[type="search"] { flex: 1 1 260px; }
+    button, .file-btn {
+      cursor: pointer; background: var(--gold-soft); border-color: var(--border); color: var(--gold); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    button:hover, .file-btn:hover { background: rgba(212,175,55,0.24); }
+    input[type="file"] { display: none; }
+    .file-status { margin-top: 10px; font-size: 0.84rem; color: var(--muted); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab.active { background: var(--gold); color: #090b10; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+    .card {
+      background: var(--surface-2); border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .tag { font-size: 0.72rem; padding: 2px 8px; border-radius: 6px; background: var(--gold-soft); color: var(--gold); font-weight: 600; width: fit-content; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.84rem; word-break: break-word; }
+    .muted { color: var(--muted); font-size: 0.84rem; }
+    .links-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .links-table th, .links-table td { text-align: left; padding: 9px 10px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .links-table th { color: var(--gold); }
+    .seats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 680px) { .seats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .seat {
+      background: var(--surface-2); border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 12px; padding: 12px; cursor: pointer;
+    }
+    .seat.live { border-color: var(--ok); box-shadow: 0 0 0 1px rgba(34,197,94,0.35); }
+    .live-dot { color: var(--ok); font-size: 0.76rem; font-weight: 600; }
+    .mute-dot { color: var(--warn); font-size: 0.76rem; font-weight: 600; }
+    .log {
+      max-height: 210px; overflow-y: auto; background: var(--bg);
+      border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 10px 12px; font-size: 0.8rem;
+    }
+    .log div { padding: 3px 0; border-bottom: 1px dashed rgba(255,255,255,0.05); }
+    pre {
+      background: var(--bg); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px; padding: 12px; overflow-x: auto; font-size: 0.8rem; max-height: 320px;
+    }
+    .hidden { display: none; }
+  </style>
 </head>
 <body>
-<div class="toast" id="toast"></div>
-<div class="gift-stage" id="giftStage"></div>
-<div class="app" id="app"></div>
-<div id="roomLayer"></div>
-<div class="sheet-bg" id="sheetBg" onclick="if(event.target===this)closeSheet()">
-  <div class="sheet" id="sheetBox"></div>
-</div>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <h1>HUSO STUDIO // AUTO DUMP &amp; ROOM ENGINE</h1>
+        <p>dump.cs, script.json, string_literal.json və il2cpp.h fayllarını brauzerdə avtomatik indeksləyən panel</p>
+      </div>
+      <div class="pill" id="statusPill">Hazır (baza kataloq)</div>
+    </header>
 
-<script>
-(function(){
-"use strict";
+    <div class="notice">
+      <strong>Şəffaf qeyd:</strong> Söhbət kontekstində <code>script.json</code>, <code>string_literal.json</code> və <code>il2cpp.h</code> faylları yoxdur; aşağıdakı yükləyici ilə öz fayllarını seçdiyin an kod onları lokalda analiz edib xəritə qurur. Real səsli söhbət (RTC) isə ayrıca server/SDK tələb edir.
+    </div>
 
-var STORAGE_KEY = "huso_v2_state";
-var TAB_ID = "tab_" + Math.random().toString(36).slice(2, 9);
-var chan = ("BroadcastChannel" in window) ? new BroadcastChannel("huso_sync_channel") : null;
+    <section class="stats">
+      <div class="stat"><div class="n" id="stFiles">0</div><div class="l">Yüklənən fayl</div></div>
+      <div class="stat"><div class="n" id="stModules">0</div><div class="l">Modul / Simvol</div></div>
+      <div class="stat"><div class="n" id="stDomains">0</div><div class="l">Bağlantı qrupu</div></div>
+      <div class="stat"><div class="n" id="stHits">0</div><div class="l">Otaq/Səs/Hədiyyə izi</div></div>
+    </section>
 
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return c==="&"?"&amp;":c==="<"?"&lt;":c===">"?"&gt;":c==='"'?"&quot;":"&#39;";});}
-function uid(p){return (p||"ev")+"_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,7);}
+    <section class="panel">
+      <h2>1. Faylları avtomatik oxu və birləşdir</h2>
+      <div class="row">
+        <label class="file-btn">
+          Faylları seç (dump.cs, script.json, string_literal.json, il2cpp.h)
+          <input id="fileInput" type="file" multiple accept=".cs,.json,.h,.txt" />
+        </label>
+        <button id="exportManifestBtn" type="button">manifest.json yüklə</button>
+        <button id="resetBtn" type="button">Baza vəziyyətə qaytar</button>
+      </div>
+      <div class="file-status" id="fileStatus">Hələ xarici dump faylı seçilməyib. Baza kataloq aktivdir.</div>
+    </section>
 
-/* === 24. ADMIN ANİMASİYA KONFİQURASİYASI === */
-var DEFAULT_ANIM_CFG = {
-  1: { name:"Sadə",    duration:1400, scale:1.0, sound:520, intensity:0.4 },
-  2: { name:"Orta",    duration:2100, scale:1.2, sound:680, intensity:0.7 },
-  3: { name:"Premium", duration:3000, scale:1.45, sound:880, intensity:0.95 },
-  4: { name:"VIP",     duration:4000, scale:1.75, sound:1040, intensity:1.0 }
-};
+    <section class="panel">
+      <h2>2. Axtarış və filtr</h2>
+      <div class="row" style="margin-bottom:12px;">
+        <input id="searchBox" type="search" placeholder="Axtar: Grpc, WebSocket, Spine, Room, Audio, Gift, HybridCLR, SafeArea..." />
+        <select id="groupFilter"><option value="ALL">Bütün qruplar</option></select>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-tab="modules" type="button">Modullar &amp; Tapıntılar</button>
+        <button class="tab" data-tab="links" type="button">Sistem Bağlantıları</button>
+        <button class="tab" data-tab="room" type="button">Otaq &amp; Hərəkət Simulyatoru</button>
+        <button class="tab" data-tab="json" type="button">JSON Manifest</button>
+      </div>
 
-/* === 25 & 33. SERVER / SİNXRONİZASİYA QATI (Atomik Ledger + Idempotency + Event ID) === */
-function createInitialDB(){
-  var seats = [];
-  for(var i=1;i<=15;i++){
-    if(i===13) seats.push({num:13,user:"queenSusqu",lv:13,muted:true,locked:false,speaking:true,role:"mod"});
-    else if(i===14||i===15) seats.push({num:i,user:null,muted:true,locked:true,speaking:false,role:"member"});
-    else seats.push({num:i,user:null,muted:true,locked:false,speaking:false,role:"member"});
-  }
-  seats.push({num:"Host",user:"King ELİK",lv:64,muted:false,locked:false,speaking:true,role:"owner"});
+      <div id="tab-modules" class="grid"></div>
 
-  return {
-    balances: { "King ELİK": 2500, "queenSusqu": 1200 },
-    ledger: [],          // { txId, idempotencyKey, user, amount, status, reason, ts }
-    idempotencyMap: {},  // idempotencyKey -> txId
-    events: [],          // { eventId, type, payload, serverTs }
-    modAudit: [],        // { eventId, actor, action, target, ts }
-    animConfig: JSON.parse(JSON.stringify(DEFAULT_ANIM_CFG)),
-    room: {
-      name: "KING & QUEEN", id: "6618861", levelNum: 31, likes: 783, giftScore: 1358,
-      notice: "King & Queen otağına xoş gəlmisiniz! Hörmət və əyləncə məkanı.",
-      theme: "eagle", seatStyle: "round", seatFrame: "gold", titleBadge: "3 King Q",
-      chatBg: "transparent", msgStyle: "gold", decoration: "none", fxPreset: "spark",
-      modPerms: {
-        kick: true, muteMic: true, clearSeat: true, lockSeat: true,
-        deleteMsg: true, warn: true, tempBan: true
-      },
-      bannedUsers: {}
-    },
-    seats: seats,
-    cannon: { lv:1, current:0, target:1000, who:{} },
-    messages: [
-      {id:"m1",user:"queenSusqu",lv:53,style:"gold",kind:"text",text:"adam var isi"},
-      {id:"m2",user:"King ELİK",lv:64,style:"animated",kind:"text",text:"burdasan ?"}
-    ],
-    inbox: [
-      {title:"KING & QUEEN",sub:"queenSusqun: Seni parti odasına dave...",time:"15:52",unread:true,msgs:["Xoş gəldiniz!","Bu gün turnir var."]},
-      {title:"queenSusqun",sub:"Aminnn",time:"16:34",unread:true,msgs:["Salam King ELİK","Aminnn"]}
-    ]
-  };
-}
+      <div id="tab-links" class="hidden">
+        <table class="links-table">
+          <thead>
+            <tr><th>Qat / Mənbə</th><th>Əlaqəli komponentlər</th><th>Rol / Səs-otaq təsiri</th></tr>
+          </thead>
+          <tbody id="linksBody"></tbody>
+        </table>
+      </div>
 
-var DB = (function(){
-  try{
-    var raw = localStorage.getItem(STORAGE_KEY);
-    if(raw){
-      var parsed = JSON.parse(raw);
-      var base = createInitialDB();
-      return Object.assign(base, parsed, {
-        room: Object.assign(base.room, parsed.room || {}),
-        cannon: Object.assign(base.cannon, parsed.cannon || {}),
-        animConfig: Object.assign(base.animConfig, parsed.animConfig || {})
-      });
-    }
-  }catch(e){}
-  return createInitialDB();
-})();
+      <div id="tab-room" class="hidden">
+        <div class="row" style="margin-bottom:12px;">
+          <button id="simGiftBtn" type="button">Hədiyyə göndər (Test)</button>
+          <button id="simJoinBtn" type="button">Boş yerə qoşul/çıx</button>
+          <button id="simLockBtn" type="button">Otaq kilidi (Aç/Bağla)</button>
+          <span class="pill" id="roomLockPill">Otaq: Açıq</span>
+        </div>
+        <div class="seats" id="seatsGrid"></div>
+        <h3 style="color:var(--gold); font-size:0.92rem; margin:14px 0 8px;">Otaq hadisə jurnalı (lokal simulyasiya)</h3>
+        <div class="log" id="eventLog"></div>
+      </div>
 
-function saveDB(){
-  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(DB)); }catch(e){}
-}
+      <div id="tab-json" class="hidden">
+        <pre id="jsonOut"></pre>
+      </div>
+    </section>
+  </div>
 
-var UI = {
-  nav: "oda",
-  odaTab: "menim",
-  user: "King ELİK",
-  inRoom: false,
-  voiceConnected: false,
-  micOn: false,
-  speakerOn: true,
-  onlineCount: 1,
-  chatVisible: true,
-  chatOpacity: 1,
-  chatScale: 14,
-  chatMuted: false,
-  reduceFx: false,
-  offlineSim: false,
-  seenEvents: {},
-  lastGiftEventTs: Date.now(),
-  giftQueue: [],
-  playingGift: false,
-  giftTab: "Populyar",
-  giftPick: 0,
-  giftQty: 1,
-  giftTo: "Hamı",
-  draftTheme: null,
-  draftMsgStyle: null,
-  draftChatBg: null,
-  draftSeatStyle: null,
-  draftSeatFrame: null,
-  draftDecor: null,
-  draftFx: null
-};
+  <script>
+    const BASE_ITEMS = [
+      { name: "GrpcClient / GrpcClientJava", group: "Şəbəkə", source: "base", note: "gRPC sorğu/axın müştərisi" },
+      { name: "WebSocketClient / WebSocketClient2", group: "Şəbəkə", source: "base", note: "Real-time hadisə soketləri" },
+      { name: "Util_Http", group: "Şəbəkə", source: "base", note: "REST/HTTP sorğu köməkçisi" },
+      { name: "HybridCLR.Runtime.dll", group: "Hotfix", source: "base", note: "IL2CPP dinamik kod yükləmə" },
+      { name: "ILRuntime", group: "Hotfix", source: "base", note: "Skript icra mühiti" },
+      { name: "AssetBundleDownload / AssetBundleDownloadInfo", group: "Resurs", source: "base", note: "Bundle yükləmə və metadata" },
+      { name: "UniTask / DOTween", group: "Axın & Anim", source: "base", note: "Asinxron axın və UI tween" },
+      { name: "spine-csharp / spine-unity / SpineComp", group: "Animasiya", source: "base", note: "da_spineer, da_spine_renderer" },
+      { name: "unity.webp.dll / UniGif / TextureManage", group: "Media", source: "base", note: "WebP/GIF/tekstur kəşi" },
+      { name: "da_safearea / da_leftToRight / da_lrPos / Scale / Text", group: "UI & RTL", source: "base", note: "SafeArea və istiqamət uyğunluğu" },
+      { name: "TextGradient / EmojiText / NicknameTextureBridge", group: "UI & RTL", source: "base", note: "Mətn və Android ləqəb renderi" },
+      { name: "BuglyAgent / Reporter / CrashMonitor", group: "Diaqnostika", source: "base", note: "Çökmə və log izləmə" },
+      { name: "GameDetailOverlayManager", group: "Oyun", source: "base", note: "Oyun overlay idarəçisi" }
+    ];
 
-var GIFTS = {
-  "Populyar": [
-    ["🍅","Pomidor",20,1],
-    ["💐","Buket",20,1],
-    ["🎂","Tort",899,2],
-    ["🏹","Eşq oxu",1299,3]
-  ],
-  "VIP": [
-    ["👑","Tac",4000,4],
-    ["🏰","Səltənət",9000,4],
-    ["🌟","Super ulduz",9999,4]
-  ]
-};
+    const LINKS = [
+      ["Nəqliyyat -> Otaq Hadisələri", "WebSocketClient / WebSocketClient2 + GrpcClient", "Otağa giriş, yer dəyişmə, mute/kick və hədiyyə siqnallarının çatdırılması"],
+      ["Resurs -> Səhnə & Animasiya", "AssetBundleDownload + UniTask + SpineComp", "Hədiyyə/otaq paketlərinin fon yüklənməsi və UI-ı bloklamadan göstərilməsi"],
+      ["UI -> Çoxdilli/Cihaz Uyğunluğu", "da_safearea + da_lrText + NicknameTextureBridge", "Fərqli ekranlarda kənar boşluq, RTL/LTR və ləqəb render uyğunluğu"],
+      ["Sabitlik -> Telemetriya", "CrashMonitor + Reporter + BuglyAgent", "Səs/otaq keçidlərində çökmə səbəblərinin toplanması"],
+      ["Xarici RTC Qatı (əlavə edilməli)", "WebRTC / Agora / LiveKit SDK", "Dump-da olmayan real səs axını, VAD/RMS və otaq audio kanalı"]
+    ];
 
-var THEMES = {
-  eagle:   "radial-gradient(circle at 50% 35%,rgba(235,242,250,.18),rgba(5,6,6,.95) 75%)",
-  gold:    "radial-gradient(circle at 50% 25%,rgba(232,190,90,.42),rgba(12,10,6,.96) 72%)",
-  emerald: "radial-gradient(circle at 50% 30%,rgba(45,145,112,.42),rgba(7,14,12,.96) 72%)",
-  neon:    "radial-gradient(circle at 50% 30%,rgba(34,211,238,.35),rgba(7,12,24,.97) 75%)"
-};
+    const KEYWORDS = /(room|seat|mic|audio|rtc|voice|gift|chat|kick|mute|host|game|lobby|channel)/i;
 
-function toast(msg){
-  var el=document.getElementById("toast");
-  el.textContent=msg; el.classList.add("show");
-  clearTimeout(toast._t); toast._t=setTimeout(function(){el.classList.remove("show");},2600);
-}
+    let state = {
+      files: [],
+      items: [...BASE_ITEMS],
+      hits: 0,
+      roomLocked: false,
+      seats: [
+        { id: 1, user: "King Elik (Host)", muted: false },
+        { id: 2, user: "Boş yer", muted: true },
+        { id: 3, user: "Moderator", muted: false },
+        { id: 4, user: "Boş yer", muted: true },
+        { id: 5, user: "Qonaq #1", muted: true },
+        { id: 6, user: "Boş yer", muted: true },
+        { id: 7, user: "Qonaq #2", muted: false },
+        { id: 8, user: "Boş yer", muted: true }
+      ],
+      logs: ["Sistem hazırlandı. Baza kataloq yükləndi."]
+    };
 
-var audioCtx=null;
-function playTone(freq,ms,vol){
-  if(UI.reduceFx || !UI.speakerOn) return;
-  try{
-    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
-    var o=audioCtx.createOscillator(), g=audioCtx.createGain();
-    o.frequency.setValueAtTime(freq,audioCtx.currentTime);
-    g.gain.setValueAtTime(Math.min(0.25,vol||0.12),audioCtx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+ms/1000);
-    o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime+ms/1000);
-  }catch(e){}
-}
+    const $ = id => document.getElementById(id);
 
-/* Server Hadisə Mühərriki (33) */
-var HusoServer = {
-  endpoint: null, // Real backend varsa buraya URL yazıla bilər
-  emitEvent: function(type, payload){
-    if(UI.offlineSim){
-      toast("Şəbəkə problemi: hadisə gözləmədədir");
-      return { ok:false, error:"OFFLINE" };
-    }
-    var ev = { eventId: uid("evt"), type: type, payload: payload||{}, serverTs: Date.now(), senderTab: TAB_ID };
-    DB.events.push(ev);
-    if(DB.events.length > 300) DB.events.shift();
-    saveDB();
-    if(chan) chan.postMessage({ kind:"EVENT", ev:ev });
-    applyEventToClient(ev, true);
-    return { ok:true, event:ev };
-  },
-  sendGiftAtomic: function(opts){
-    if(UI.offlineSim) return { ok:false, status:"Failed", error:"Şəbəkə əlaqəsi yoxdur" };
-    var key = opts.idempotencyKey;
-    if(DB.idempotencyMap[key]){
-      var prevTx = DB.ledger.find(function(x){return x.txId===DB.idempotencyMap[key];});
-      return { ok:true, duplicate:true, status:prevTx?prevTx.status:"Completed", balance:DB.balances[opts.sender]||0 };
-    }
-    var txId = uid("tx");
-    var tx = { txId:txId, idempotencyKey:key, user:opts.sender, amount:opts.cost, status:"Pending", reason:"GIFT:"+opts.name, ts:Date.now() };
-    DB.ledger.push(tx);
-    DB.idempotencyMap[key] = txId;
-
-    tx.status = "Processing";
-    var bal = DB.balances[opts.sender] || 0;
-    if(opts.cost <= 0 || bal < opts.cost){
-      tx.status = "Failed";
-      saveDB();
-      return { ok:false, status:"Failed", error:"Jeton balansı kifayət deyil", balance:bal };
+    function logEvent(msg) {
+      const time = new Date().toLocaleTimeString("az-AZ", { hour12: false });
+      state.logs.unshift(`[${time}] ${msg}`);
+      state.logs = state.logs.slice(0, 50);
+      renderRoom();
     }
 
-    // Atomik çıxılma + rollback qoruması
-    var prevBal = bal;
-    try{
-      DB.balances[opts.sender] = bal - opts.cost;
-      if(DB.balances[opts.sender] < 0) throw new Error("NEGATIVE_BALANCE");
-      DB.room.giftScore += opts.cost;
-      DB.cannon.current += opts.cost;
-      DB.cannon.who[opts.sender] = (DB.cannon.who[opts.sender]||0) + opts.cost;
+    function classify(text) {
+      if (/grpc|websocket|http|socket|rpc/i.test(text)) return "Şəbəkə";
+      if (/spine|gif|webp|texture|bundle|anim/i.test(text)) return "Media & Anim";
+      if (/room|seat|mic|voice|audio|rtc|gift/i.test(text)) return "Otaq / Səs / Hədiyyə";
+      if (/safearea|text|emoji|ui|canvas|nick/i.test(text)) return "UI";
+      if (/crash|bugly|log|monitor|report/i.test(text)) return "Diaqnostika";
+      return "Digər";
+    }
 
-      var explodedLevels = [];
-      while(DB.cannon.current >= DB.cannon.target){
-        DB.cannon.current -= DB.cannon.target;
-        explodedLevels.push(DB.cannon.lv);
-        DB.room.levelNum += 1;
-        DB.cannon.lv = (DB.cannon.lv % 4) + 1;
-        DB.cannon.target = [1000,9000,45000,140000][DB.cannon.lv-1];
-      }
+    function parseUploadedContent(fileName, content) {
+      const extracted = [];
+      const lower = fileName.toLowerCase();
 
-      tx.status = "Completed";
-      saveDB();
-
-      var ev = {
-        eventId: uid("evt"),
-        type: "GIFT_SENT",
-        serverTs: Date.now(),
-        senderTab: TAB_ID,
-        payload: {
-          txId: txId,
-          sender: opts.sender,
-          recipient: opts.recipient,
-          giftName: opts.name,
-          icon: opts.icon,
-          cost: opts.cost,
-          level: opts.level || 1,
-          explodedLevels: explodedLevels,
-          balanceAfter: DB.balances[opts.sender]
+      if (lower.endsWith(".json")) {
+        try {
+          const parsed = JSON.parse(content);
+          const scan = (node, depth = 0) => {
+            if (depth > 4 || extracted.length >= 250) return;
+            if (typeof node === "string" && KEYWORDS.test(node) && node.length < 140) {
+              extracted.push({ name: node, group: classify(node), source: fileName, note: "JSON string/simvol" });
+            } else if (Array.isArray(node)) {
+              node.slice(0, 200).forEach(v => scan(v, depth + 1));
+            } else if (node && typeof node === "object") {
+              Object.entries(node).slice(0, 120).forEach(([k, v]) => {
+                if (KEYWORDS.test(k)) extracted.push({ name: k, group: classify(k), source: fileName, note: "JSON açar" });
+                scan(v, depth + 1);
+              });
+            }
+          };
+          scan(parsed);
+        } catch {
+          extracted.push({ name: fileName, group: "Digər", source: fileName, note: "JSON parse xətası (mətn kimi oxunmadı)" });
         }
-      };
-      DB.events.push(ev);
-      saveDB();
-      if(chan) chan.postMessage({ kind:"EVENT", ev:ev });
-      applyEventToClient(ev, true);
-      return { ok:true, status:"Completed", txId:txId, balance:DB.balances[opts.sender] };
-    }catch(err){
-      DB.balances[opts.sender] = prevBal;
-      tx.status = "Refunded";
-      saveDB();
-      return { ok:false, status:"Refunded", error:"Əməliyyat geri qaytarıldı", balance:prevBal };
+        return extracted;
+      }
+
+      const lines = content.split(/\r?\n/);
+      for (let i = 0; i < lines.length && extracted.length < 400; i++) {
+        const line = lines[i].trim();
+        if (!line) continue;
+        const isDecl = /(class |struct |enum |interface |void |bool |int |string |Address:|RVA:)/.test(line);
+        if (isDecl && KEYWORDS.test(line)) {
+          extracted.push({
+            name: line.slice(0, 130),
+            group: classify(line),
+            source: fileName,
+            note: `Sətir ${i + 1}`
+          });
+        }
+      }
+      return extracted;
     }
-  }
-};
 
-function applyEventToClient(ev, isLocal){
-  if(!ev || !ev.eventId || UI.seenEvents[ev.eventId]) return;
-  UI.seenEvents[ev.eventId] = true;
+    function rebuildFilters() {
+      const groups = [...new Set(state.items.map(x => x.group))];
+      const current = $("groupFilter").value;
+      $("groupFilter").innerHTML = '<option value="ALL">Bütün qruplar</option>' +
+        groups.map(g => `<option value="${g}">${g}</option>`).join("");
+      if (groups.includes(current)) $("groupFilter").value = current;
+    }
 
-  var p = ev.payload || {};
-  switch(ev.type){
-    case "ROOM_JOINED":
-      if(isLocal) UI.voiceConnected = true;
-      pushSysMsg("🟢 " + (p.user||UI.user) + " otağa daxil oldu");
-      break;
-    case "ROOM_LEFT":
-      pushSysMsg("⚪ " + (p.user||UI.user) + " otaqdan çıxdı");
-      break;
-    case "SEAT_TAKEN":
-      pushSysMsg("🪑 " + p.user + " oturacaq #" + p.num + " yerinə əyləşdi");
-      break;
-    case "SEAT_RELEASED":
-      pushSysMsg("🪑 Oturacaq #" + p.num + " boşaldıldı");
-      break;
-    case "SEAT_LOCKED":
-      pushSysMsg("🔒 Oturacaq #" + p.num + " kilidləndi");
-      break;
-    case "SEAT_UNLOCKED":
-      pushSysMsg("🔓 Oturacaq #" + p.num + " açıldı");
-      break;
-    case "MIC_ON":
-      pushSysMsg("🎙️ " + p.user + " mikrofonu açdı");
-      break;
-    case "MIC_OFF":
-      pushSysMsg("🔇 " + p.user + " mikrofonu bağladı");
-      break;
-    case "SPEAKER_MUTED":
-      pushSysMsg("🔈 Səs çıxışı statusu yeniləndi");
-      break;
-    case "MESSAGE_SENT":
-      if(p.msg) DB.messages.push(p.msg);
-      break;
-    case "MESSAGE_DELETED":
-      DB.messages = DB.messages.filter(function(m){return m.id !== p.msgId;});
-      break;
-    case "GIFT_SENT":
-      DB.messages.push({
-        id: uid("m"), user: p.sender, lv:64, style: DB.room.msgStyle || "gold",
-        kind:"gift", text: "🎁 " + p.giftName + " → " + p.recipient + " (" + p.cost + " 🪙)"
+    function getFiltered() {
+      const q = $("searchBox").value.trim().toLowerCase();
+      const g = $("groupFilter").value;
+      return state.items.filter(it => {
+        const okG = g === "ALL" || it.group === g;
+        const okQ = !q || `${it.name} ${it.group} ${it.source} ${it.note}`.toLowerCase().includes(q);
+        return okG && okQ;
       });
-      // Gecikmiş qoşulanlarda bitmiş animasiyanı oynatmamaq
-      if(isLocal || ev.serverTs >= UI.lastGiftEventTs - 1500){
-        UI.lastGiftEventTs = ev.serverTs;
-        enqueueGiftAnimation(p, isLocal);
+    }
+
+    function renderAll() {
+      const groups = new Set(state.items.map(x => x.group));
+      const hits = state.items.filter(x => KEYWORDS.test(`${x.name} ${x.note}`)).length;
+      $("stFiles").textContent = state.files.length;
+      $("stModules").textContent = state.items.length;
+      $("stDomains").textContent = groups.size;
+      $("stHits").textContent = hits;
+
+      const list = getFiltered();
+      $("tab-modules").innerHTML = list.map(it => `
+        <article class="card">
+          <span class="tag">${it.group} · ${it.source}</span>
+          <div class="mono">${escapeHtml(it.name)}</div>
+          <div class="muted">${escapeHtml(it.note)}</div>
+        </article>
+      `).join("") || `<p class="muted">Uyğun nəticə tapılmadı.</p>`;
+
+      $("linksBody").innerHTML = LINKS.map(r => `
+        <tr><td><strong>${r[0]}</strong></td><td class="mono">${r[1]}</td><td>${r[2]}</td></tr>
+      `).join("");
+
+      const manifest = {
+        generatedAt: new Date().toISOString(),
+        files: state.files,
+        totalItems: state.items.length,
+        roomSoxVoiceRtcIncluded: false,
+        items: list.slice(0, 300)
+      };
+      $("jsonOut").textContent = JSON.stringify(manifest, null, 2);
+      renderRoom();
+    }
+
+    function renderRoom() {
+      $("roomLockPill").textContent = state.roomLocked ? "Otaq: Bağlı" : "Otaq: Açıq";
+      $("seatsGrid").innerHTML = state.seats.map(s => `
+        <div class="seat ${!s.muted ? "live" : ""}" data-id="${s.id}">
+          <div class="muted">YER #${s.id}</div>
+          <div style="font-weight:600; margin:4px 0;">${escapeHtml(s.user)}</div>
+          <div class="${s.muted ? "mute-dot" : "live-dot"}">${s.muted ? "Mikrofon bağlı" : "Səs aktiv"}</div>
+        </div>
+      `).join("");
+
+      $("seatsGrid").querySelectorAll(".seat").forEach(el => {
+        el.onclick = () => {
+          const seat = state.seats.find(x => x.id === Number(el.dataset.id));
+          if (!seat) return;
+          seat.muted = !seat.muted;
+          logEvent(`Yer #${seat.id} (${seat.user}) -> ${seat.muted ? "mute" : "unmute"}`);
+        };
+      });
+
+      $("eventLog").innerHTML = state.logs.map(l => `<div>${escapeHtml(l)}</div>`).join("");
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    $("fileInput").addEventListener("change", async e => {
+      const files = [...e.target.files];
+      if (!files.length) return;
+      const added = [];
+      for (const f of files) {
+        const text = await f.text();
+        state.files.push({ name: f.name, size: f.size });
+        added.push(...parseUploadedContent(f.name, text));
       }
-      if(p.explodedLevels && p.explodedLevels.length){
-        DB.cannon.who = {};
-        saveDB();
-        toast("💥 Oda Topu LV" + p.explodedLevels.join(",") + " partladı!");
+      state.items = [...added, ...state.items];
+      $("fileStatus").textContent = `Oxundu: ${files.map(f => f.name).join(", ")} (+${added.length} simvol/sətir indeksləndi).`;
+      $("statusPill").textContent = `${state.files.length} fayl indeksləndi`;
+      rebuildFilters();
+      renderAll();
+    });
+
+    $("exportManifestBtn").addEventListener("click", () => {
+      const blob = new Blob([$("jsonOut").textContent], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "manifest.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    $("resetBtn").addEventListener("click", () => {
+      state.files = [];
+      state.items = [...BASE_ITEMS];
+      $("fileStatus").textContent = "Baza vəziyyətə qaytarıldı.";
+      $("statusPill").textContent = "Hazır (baza kataloq)";
+      rebuildFilters();
+      renderAll();
+    });
+
+    $("simGiftBtn").addEventListener("click", () => logEvent("Hədiyyə növbəyə düşdü: Qızıl Tac x1 (King Elik)"));
+    $("simJoinBtn").addEventListener("click", () => {
+      const empty = state.seats.find(s => s.user === "Boş yer");
+      if (empty) {
+        empty.user = "Qonaq_Yeni";
+        empty.muted = false;
+        logEvent(`Yer #${empty.id} doldu: Qonaq_Yeni`);
+      } else {
+        const guest = state.seats.find(s => s.user.startsWith("Qonaq_"));
+        if (guest) {
+          logEvent(`Yer #${guest.id} boşaldı: ${guest.user}`);
+          guest.user = "Boş yer";
+          guest.muted = true;
+        }
       }
-      break;
-    case "MODERATOR_ASSIGNED":
-      DB.modAudit.unshift({eventId:ev.eventId,actor:p.actor||UI.user,action:"Yönətici təyin edildi",target:p.target,ts:ev.serverTs});
-      pushSysMsg("⭐ " + p.target + " yönətici təyin edildi");
-      break;
-    case "MODERATOR_REMOVED":
-      DB.modAudit.unshift({eventId:ev.eventId,actor:p.actor||UI.user,action:"Yönətici çıxarıldı",target:p.target,ts:ev.serverTs});
-      pushSysMsg("🛡️ " + p.target + " yönətici vəzifəsindən çıxarıldı");
-      break;
-    case "USER_KICKED":
-      DB.modAudit.unshift({eventId:ev.eventId,actor:p.actor||UI.user,action:p.tempBan?"Müvəqqəti bloklandı":"Otaqdan çıxarıldı",target:p.target,ts:ev.serverTs});
-      if(p.tempBan) DB.room.bannedUsers[p.target] = Date.now() + 60000;
-      pushSysMsg("⛔ " + p.target + (p.tempBan?" müvəqqəti bloklandı":" otaqdan uzaqlaşdırıldı"));
-      break;
-    case "ROOM_SETTINGS_UPDATED":
-      Object.assign(DB.room, p.settings||{});
-      toast("🎨 Otaq görünüşü yeniləndi");
-      break;
-  }
-  saveDB();
-  if(UI.inRoom) renderRoom(true);
-  else renderApp();
-}
+    });
+    $("simLockBtn").addEventListener("click", () => {
+      state.roomLocked = !state.roomLocked;
+      logEvent(state.roomLocked ? "Otaq kilidləndi." : "Otaq kilidi açıldı.");
+    });
 
-function pushSysMsg(text){
-  DB.messages.push({id:uid("m"),user:"Sistem",lv:1,style:"framed",kind:"sys",text:text});
-  if(DB.messages.length > 120) DB.messages.shift();
-}
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.tab;
+        ["modules", "links", "room", "json"].forEach(t => {
+          $("tab-" + t).classList.toggle("hidden", t !== target);
+        });
+      });
+    });
 
-/* === 23, 24, 26, 32. HƏDİYYƏ ANİMASİYA NÖVBƏSİ === */
-function enqueueGiftAnimation(p, isSender){
-  UI.giftQueue.push({p:p, isSender:isSender});
-  if(!UI.playingGift) drainGiftQueue();
-}
+    $("searchBox").addEventListener("input", renderAll);
+    $("groupFilter").addEventListener("change", renderAll);
 
-function drainGiftQueue(){
-  var next = UI.giftQueue.shift();
-  if(!next){ UI.playingGift = false; document.getElementById("giftStage").innerHTML=""; return; }
-  UI.playingGift = true;
-  var p = next.p;
-  var cfg = DB.animConfig[p.level] || DB.animConfig[1];
-  var stage = document.getElementById("giftStage");
-  var roleNote = next.isSender
-    ? ("Göndərildi · -" + p.cost + " 🪙 · Balans: " + (DB.balances[UI.user]||0))
-    : (p.recipient === UI.user ? ("Sənə hədiyyə gəldi: " + p.sender) : (p.sender + " → " + p.recipient));
-
-  stage.innerHTML =
-    '<div style="display:flex;flex-direction:column;align-items:center;gap:10px">'+
-      '<div class="gift-banner"><span>' + esc(p.icon) + '</span><span>' + esc(roleNote) + '</span></div>' +
-      '<div class="gift-hero ' + (p.level===4?'lv4':'') + '" style="--g-dur:' + cfg.duration + 'ms;transform:scale(' + cfg.scale + ')">' +
-        esc(p.icon) +
-        '<small>' + esc(p.giftName) + ' · ' + p.cost + ' 🪙 · LV' + p.level + '</small>' +
-      '</div>' +
-    '</div>';
-
-  playTone(cfg.sound, 320, cfg.intensity * 0.2);
-  if(navigator.vibrate && !UI.reduceFx && p.level >= 3) navigator.vibrate([80,40,120]);
-
-  setTimeout(drainGiftQueue, UI.reduceFx ? 700 : cfg.duration);
-}
-
-if(chan){
-  chan.onmessage = function(msg){
-    if(msg && msg.data && msg.data.kind === "EVENT"){
-      applyEventToClient(msg.data.ev, false);
-    }
-  };
-}
-
-/* === 28. GÖRÜNÜŞ TƏTBİQİ === */
-function applyRoomVisualVars(){
-  var r = DB.room;
-  document.documentElement.style.setProperty("--room-overlay", THEMES[UI.draftTheme || r.theme] || THEMES.eagle);
-  document.documentElement.style.setProperty("--seat-radius", (UI.draftSeatStyle || r.seatStyle) === "square" ? "16px" : "50%");
-  var frame = UI.draftSeatFrame || r.seatFrame;
-  document.documentElement.style.setProperty("--seat-border", frame === "neon" ? "#28e7ff" : (frame === "rose" ? "#ff6b9d" : "#ffd978"));
-  var cbg = UI.draftChatBg || r.chatBg;
-  var bgMap = { transparent:"transparent", black:"rgba(0,0,0,.62)", white:"rgba(255,255,255,.14)", gold:"rgba(120,82,16,.24)" };
-  document.documentElement.style.setProperty("--chat-bg", bgMap[cbg] || "transparent");
-  document.documentElement.style.setProperty("--chat-opacity", String(UI.chatOpacity));
-  document.documentElement.style.setProperty("--chat-scale", UI.chatScale + "px");
-  document.body.classList.toggle("reduce-fx", !!UI.reduceFx);
-}
-
-/* === SHEETS === */
-function openSheet(html, cls){
-  var box=document.getElementById("sheetBox");
-  box.className="sheet"+(cls?" "+cls:"");
-  box.innerHTML=html;
-  document.getElementById("sheetBg").classList.add("open");
-}
-window.closeSheet = function(){
-  UI.draftTheme = UI.draftMsgStyle = UI.draftChatBg = UI.draftSeatStyle = UI.draftSeatFrame = UI.draftDecor = UI.draftFx = null;
-  applyRoomVisualVars();
-  document.getElementById("sheetBg").classList.remove("open");
-};
-
-/* === 31. OTAĞA GİRİŞ / ÇIXIŞ === */
-window.enterRoom = function(){
-  if(DB.room.bannedUsers[UI.user] && DB.room.bannedUsers[UI.user] > Date.now()){
-    return toast("Müvəqqəti bloklanmısınız");
-  }
-  UI.inRoom = true;
-  document.body.classList.add("in-room");
-  HusoServer.emitEvent("ROOM_JOINED", { user: UI.user });
-  renderRoom(false);
-};
-
-window.leaveRoom = function(){
-  UI.micOn = false;
-  UI.voiceConnected = false;
-  DB.seats.forEach(function(s){ if(s.user===UI.user){ s.user=null; s.speaking=false; } });
-  HusoServer.emitEvent("ROOM_LEFT", { user: UI.user });
-  UI.inRoom = false;
-  document.body.classList.remove("in-room");
-  document.getElementById("roomLayer").innerHTML = "";
-  UI.nav = "oda";
-  renderApp();
-};
-
-/* === OTUACAQ MENYUSU & 30. YÖNƏTİCİ İCAZƏLƏRİ === */
-window.onSeatClick = function(idx){
-  var s = DB.seats[idx]; if(!s) return;
-  var myRole = getRole(UI.user);
-  var canMod = (myRole === "owner" || myRole === "mod");
-  var perms = DB.room.modPerms;
-  var lbl = s.num === "Host" ? "Host (King ELİK)" : ("Oturacaq #" + s.num);
-
-  var html = '<div class="seat-menu"><div class="seat-menu-title">' + esc(lbl) + (s.user?' · '+esc(s.user):'') + '</div>' +
-    '<button onclick="seatAction(\'invite\','+idx+')">Sohbet Daveti</button>' +
-    '<button onclick="seatAction(\'sit\','+idx+')">' + (s.user===UI.user?'Oturacaqdan düş':'Otur') + '</button>' +
-    '<button onclick="seatAction(\'mic\','+idx+')">' + (s.muted?'Mikrofonu aç':'Mikrofonu bağla') + '</button>';
-
-  if(canMod && perms.lockSeat){
-    html += '<button onclick="seatAction(\'lock\','+idx+')">' + (s.locked?'Aç':'Bağla') + '</button>';
-  }
-  if(canMod && s.user && s.user!==UI.user && perms.clearSeat){
-    html += '<button onclick="seatAction(\'clear\','+idx+')">Oturacağı boşalt</button>';
-  }
-  if(myRole === "owner" && s.user && s.user!==UI.user){
-    html += '<button onclick="seatAction(\'mod\','+idx+')">' + (s.role==='mod'?'Yönətici vəzifədən çıxar':'Yönətici təyin et') + '</button>';
-  }
-  if(canMod && s.user && s.user!==UI.user && perms.warn){
-    html += '<button onclick="seatAction(\'warn\','+idx+')">Xəbərdarlıq göndər</button>';
-  }
-  if(canMod && s.user && s.user!==UI.user && perms.kick){
-    html += '<button onclick="seatAction(\'kick\','+idx+')">Otaqdan çıxar</button>';
-  }
-  if(canMod && s.user && s.user!==UI.user && perms.tempBan){
-    html += '<button onclick="seatAction(\'ban\','+idx+')">Müvəqqəti blokla (60s)</button>';
-  }
-  html += '<button class="cancel" onclick="closeSheet()">İptal et</button></div>';
-  openSheet(html, "light seat-sheet");
-};
-
-function getRole(user){
-  var found = DB.seats.find(function(s){return s.user===user;});
-  if(found && found.role==="owner") return "owner";
-  if(found && found.role==="mod") return "mod";
-  return user === "King ELİK" ? "owner" : "member";
-}
-
-window.seatAction = function(act, idx){
-  var s = DB.seats[idx]; if(!s) return;
-  closeSheet();
-  if(act==="invite") pushSysMsg("📩 " + (s.num==="Host"?"Host":s.num) + " oturacağına dəvət göndərildi");
-  if(act==="sit"){
-    if(s.locked){ s.locked=false; HusoServer.emitEvent("SEAT_UNLOCKED",{num:s.num}); }
-    if(s.user===UI.user){ s.user=null; s.speaking=false; HusoServer.emitEvent("SEAT_RELEASED",{num:s.num}); }
-    else{
-      DB.seats.forEach(function(x){if(x.user===UI.user){x.user=null;x.speaking=false;}});
-      s.user=UI.user; s.lv=64; s.muted=!UI.micOn; s.speaking=true;
-      HusoServer.emitEvent("SEAT_TAKEN",{user:UI.user,num:s.num});
-    }
-  }
-  if(act==="mic"){ s.muted=!s.muted; if(s.user===UI.user)UI.micOn=!s.muted; HusoServer.emitEvent(s.muted?"MIC_OFF":"MIC_ON",{user:s.user||UI.user,num:s.num}); }
-  if(act==="lock"){ s.locked=!s.locked; if(s.locked)s.user=null; HusoServer.emitEvent(s.locked?"SEAT_LOCKED":"SEAT_UNLOCKED",{num:s.num}); }
-  if(act==="clear"){ var old=s.user; s.user=null; HusoServer.emitEvent("SEAT_RELEASED",{num:s.num,prev:old}); }
-  if(act==="mod"){ var nextR=s.role==="mod"?"member":"mod"; s.role=nextR; HusoServer.emitEvent(nextR==="mod"?"MODERATOR_ASSIGNED":"MODERATOR_REMOVED",{actor:UI.user,target:s.user}); }
-  if(act==="warn"){ pushSysMsg("⚠️ " + s.user + " xəbərdarlıq aldı"); }
-  if(act==="kick"){ var t=s.user; s.user=null; HusoServer.emitEvent("USER_KICKED",{actor:UI.user,target:t,tempBan:false}); }
-  if(act==="ban"){ var b=s.user; s.user=null; HusoServer.emitEvent("USER_KICKED",{actor:UI.user,target:b,tempBan:true}); }
-  saveDB(); renderRoom(true);
-};
-
-/* === 29. MESAJ PANELİ & PROFİL === */
-window.sendChat = function(){
-  var inp = document.getElementById("roomChatInp"); if(!inp) return;
-  var t = inp.value.trim(); if(!t) return;
-  inp.value = "";
-  var msg = { id:uid("m"), user:UI.user, lv:64, style:DB.room.msgStyle||"gold", kind:"text", text:t };
-  HusoServer.emitEvent("MESSAGE_SENT", { msg:msg });
-};
-
-window.openMsgActions = function(msgId){
-  var m = DB.messages.find(function(x){return x.id===msgId;}); if(!m) return;
-  var canDel = getRole(UI.user)!=="member" && DB.room.modPerms.deleteMsg;
-  openSheet(
-    '<div class="row"><b>' + esc(m.user) + '</b><button class="btn-ghost" onclick="closeSheet()">✕</button></div>' +
-    '<p class="muted">Səviyyə: Lv.' + m.lv + ' · Balans: ' + (DB.balances[m.user]||1000) + ' 🪙</p>' +
-    '<div class="grid2">' +
-      '<button class="btn-gold" onclick="closeSheet();openDMByUser(\''+esc(m.user).replace(/'/g,"")+'\')">Şəxsi Mesaj</button>' +
-      (canDel ? '<button class="btn-ghost" onclick="deleteMsg(\''+m.id+'\')">Mesajı Sil</button>' : '<button class="btn-ghost" onclick="closeSheet()">Bağla</button>') +
-    '</div>'
-  );
-};
-window.deleteMsg = function(id){ closeSheet(); HusoServer.emitEvent("MESSAGE_DELETED",{msgId:id}); };
-
-window.openChatPanelSettings = function(){
-  openSheet(
-    '<div class="row"><b>Mesaj Paneli Ayarları</b><button class="btn-ghost" onclick="closeSheet()">✕</button></div>' +
-    '<label class="muted">Şəffaflıq ('+Math.round(UI.chatOpacity*100)+'%)</label>' +
-    '<input type="range" min="0.25" max="1" step="0.05" value="'+UI.chatOpacity+'" oninput="UI.chatOpacity=Number(this.value);applyRoomVisualVars()">' +
-    '<label class="muted" style="display:block;margin-top:8px">Ölçü ('+UI.chatScale+'px)</label>' +
-    '<input type="range" min="11" max="20" step="1" value="'+UI.chatScale+'" oninput="UI.chatScale=Number(this.value);applyRoomVisualVars()">' +
-    '<div class="grid2" style="margin-top:12px">' +
-      '<button class="btn-ghost" onclick="UI.chatVisible=!UI.chatVisible;closeSheet();renderRoom(true)">'+(UI.chatVisible?'Paneli Gizlə':'Paneli Aç')+'</button>' +
-      '<button class="btn-ghost" onclick="UI.reduceFx=!UI.reduceFx;applyRoomVisualVars();closeSheet();renderRoom(true)">'+(UI.reduceFx?'Animasiyanı Aç':'Animasiyanı Azalt')+'</button>' +
-      '<button class="btn-ghost" onclick="UI.chatMuted=!UI.chatMuted;closeSheet();toast(UI.chatMuted?\'Bildirişlər səssizdə\':\'Bildirişlər aktiv\')">'+(UI.chatMuted?'Səsi Aç':'Səssizə Al')+'</button>' +
-      '<button class="btn-gold" onclick="closeSheet()">Hazır</button>' +
-    '</div>'
-  );
-};
-
-/* === 28. OTAQ GÖRÜNÜŞÜ STUDİYASI (Önizləmə + Təsdiq) === */
-window.openAppearanceStudio = function(){
-  UI.draftTheme = UI.draftTheme || DB.room.theme;
-  UI.draftMsgStyle = UI.draftMsgStyle || DB.room.msgStyle;
-  UI.draftChatBg = UI.draftChatBg || DB.room.chatBg;
-  UI.draftSeatStyle = UI.draftSeatStyle || DB.room.seatStyle;
-  UI.draftSeatFrame = UI.draftSeatFrame || DB.room.seatFrame;
-  applyRoomVisualVars();
-
-  openSheet(
-    '<div class="row"><b>Otaq Görünüşü (Önizləmə)</b><button class="btn-ghost" onclick="closeSheet()">✕</button></div>' +
-    '<div class="muted" style="margin-top:8px">Arxa fon</div>' +
-    '<div class="grid4">' + ["eagle","gold","emerald","neon"].map(function(k){
-      return '<button class="tile '+(UI.draftTheme===k?'on':'')+'" onclick="UI.draftTheme=\''+k+'\';applyRoomVisualVars();openAppearanceStudio()">'+k+'</button>';
-    }).join("") + '</div>' +
-    '<div class="muted" style="margin-top:8px">Oturacaq forması &amp; çərçivə</div>' +
-    '<div class="grid2">' +
-      '<button class="btn-ghost" onclick="UI.draftSeatStyle=UI.draftSeatStyle===\'round\'?\'square\':\'round\';applyRoomVisualVars();openAppearanceStudio()">Forma: '+UI.draftSeatStyle+'</button>' +
-      '<button class="btn-ghost" onclick="UI.draftSeatFrame=UI.draftSeatFrame===\'gold\'?\'neon\':\'gold\';applyRoomVisualVars();openAppearanceStudio()">Çərçivə: '+UI.draftSeatFrame+'</button>' +
-    '</div>' +
-    '<div class="muted" style="margin-top:8px">Mesaj dizaynı &amp; fonu</div>' +
-    '<div class="grid4">' + ["transparent","black","white","gold","neon","gradient","framed","animated"].map(function(s){
-      return '<button class="tile '+(UI.draftMsgStyle===s?'on':'')+'" onclick="UI.draftMsgStyle=\''+s+'\';openAppearanceStudio()">'+s+'</button>';
-    }).join("") + '</div>' +
-    '<div class="grid2" style="margin-top:12px">' +
-      '<button class="btn-ghost" onclick="closeSheet()">Ləğv et</button>' +
-      '<button class="btn-gold" onclick="confirmAppearance()">Təsdiqlə və Saxla</button>' +
-    '</div>'
-  );
-};
-
-window.confirmAppearance = function(){
-  HusoServer.emitEvent("ROOM_SETTINGS_UPDATED", {
-    settings: {
-      theme: UI.draftTheme || DB.room.theme,
-      seatStyle: UI.draftSeatStyle || DB.room.seatStyle,
-      seatFrame: UI.draftSeatFrame || DB.room.seatFrame,
-      msgStyle: UI.draftMsgStyle || DB.room.msgStyle,
-      chatBg: UI.draftChatBg || DB.room.chatBg
-    }
-  });
-  closeSheet();
-};
-
-/* === HƏDİYYƏ PANELİ (23, 24, 25, 26) === */
-window.openGiftModal = function(){
-  var bal = DB.balances[UI.user] || 0;
-  var list = GIFTS[UI.giftTab] || GIFTS.Populyar;
-  var g = list[UI.giftPick] || list[0];
-  var cost = g[2] * UI.giftQty;
-  var recipients = ["Hamı"].concat(DB.seats.filter(function(s){return s.user && s.user!==UI.user;}).map(function(s){return s.user;}));
-  if(recipients.indexOf(UI.giftTo)<0) UI.giftTo = "Hamı";
-
-  openSheet(
-    '<div class="row"><b>Hədiyyə Göndər</b><span class="pill">🪙 ' + bal + '</span></div>' +
-    '<div class="chips">' + Object.keys(GIFTS).map(function(k){return '<button class="chip '+(UI.giftTab===k?'active':'')+'" onclick="UI.giftTab=\''+k+'\';UI.giftPick=0;openGiftModal()">'+k+'</button>';}).join("") + '</div>' +
-    '<div class="grid4">' + list.map(function(item,i){
-      return '<button class="tile '+(UI.giftPick===i?'on':'')+'" onclick="UI.giftPick='+i+';openGiftModal()"><span style="font-size:26px">'+item[0]+'</span><b>'+esc(item[1])+'</b><span>🪙'+item[2]+' · LV'+item[3]+'</span></button>';
-    }).join("") + '</div>' +
-    '<div class="chips">' + [1,7,77].map(function(q){return '<button class="chip '+(UI.giftQty===q?'active':'')+'" onclick="UI.giftQty='+q+';openGiftModal()">×'+q+'</button>';}).join("") + '</div>' +
-    '<select class="sel" onchange="UI.giftTo=this.value">' + recipients.map(function(r){return '<option '+(UI.giftTo===r?'selected':'')+'>'+esc(r)+'</option>';}).join("") + '</select>' +
-    '<div class="row" style="margin-top:10px"><span class="muted">Qiymət: <b>'+cost+' 🪙</b></span><button class="btn-gold" id="sendGiftBtn" onclick="submitGift()">Təsdiqlə və Göndər</button></div>'
-  );
-};
-
-window.submitGift = function(){
-  var btn = document.getElementById("sendGiftBtn");
-  if(btn && btn.disabled) return;
-  if(btn) btn.disabled = true;
-  var list = GIFTS[UI.giftTab] || GIFTS.Populyar;
-  var g = list[UI.giftPick] || list[0];
-  var cost = g[2] * UI.giftQty;
-  var res = HusoServer.sendGiftAtomic({
-    sender: UI.user, recipient: UI.giftTo, name: g[1], icon: g[0], cost: cost, level: g[3],
-    idempotencyKey: "gift_" + UI.user + "_" + g[1] + "_" + cost + "_" + Math.floor(Date.now()/1200)
-  });
-  closeSheet();
-  if(!res.ok) toast("❌ " + res.status + ": " + res.error);
-};
-
-/* === 30 & 35. SAHİB / YÖNƏTİCİ & ADMİN PANEL === */
-window.openOwnerPanel = function(){
-  var p = DB.room.modPerms;
-  var keys = [["kick","Otaqdan çıxarma"],["muteMic","Mikrofon bağlama"],["clearSeat","Oturacaq boşaltma"],["lockSeat","Oturacaq kilidləmə"],["deleteMsg","Mesaj silmə"],["warn","Xəbərdarlıq"],["tempBan","Müvəqqəti blok"]];
-  openSheet(
-    '<div class="row"><b>Sahib &amp; Yönətici İcazələri</b><button class="btn-ghost" onclick="closeSheet()">✕</button></div>' +
-    keys.map(function(k){
-      return '<div class="row" style="padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08)"><span>'+k[1]+'</span><button class="chip '+(p[k[0]]?'active':'')+'" onclick="DB.room.modPerms.'+k[0]+'=!DB.room.modPerms.'+k[0]+';saveDB();openOwnerPanel()">'+(p[k[0]]?'Aktiv':'Deaktiv')+'</button></div>';
-    }).join("") +
-    '<div class="muted" style="margin-top:10px">Audit Tarixçəsi</div>' +
-    (DB.modAudit.slice(0,6).map(function(a){return '<div class="log-row">'+esc(a.actor)+': '+esc(a.action)+' → '+esc(a.target)+'</div>';}).join("") || '<div class="muted">Qeyd yoxdur</div>')
-  );
-};
-
-window.openAdminPanel = function(){
-  var rows = [1,2,3,4].map(function(lv){
-    var cfg = DB.animConfig[lv];
-    return '<div class="card"><div class="row"><b>LV'+lv+' · '+cfg.name+'</b><span class="muted">'+cfg.duration+'ms</span></div>' +
-      '<input type="range" min="800" max="6000" step="200" value="'+cfg.duration+'" oninput="DB.animConfig['+lv+'].duration=Number(this.value);saveDB();openAdminPanel()">' +
-      '<div class="muted">Ölçü: '+cfg.scale+' · Səs: '+cfg.sound+'Hz</div></div>';
-  }).join("");
-  var txRows = DB.ledger.slice(-8).reverse().map(function(t){
-    return '<div class="log-row"><b>'+esc(t.status)+'</b> · '+esc(t.user)+' · -'+t.amount+' 🪙 · '+esc(t.idempotencyKey.slice(-8))+'</div>';
-  }).join("") || '<div class="muted">Maliyyə qeydi yoxdur</div>';
-  openSheet('<div class="row"><b>Admin Panel (Animasiya &amp; Ledger)</b><button class="btn-ghost" onclick="closeSheet()">✕</button></div>'+rows+'<div class="muted">Son Maliyyə Əməliyyatları</div>'+txRows);
-};
-
-/* === MESAJLAR (Otağa qaytarmadan birbaşa DM açır) === */
-window.openMessages = function(){
-  openSheet(
-    '<div class="row"><b>Mesajlar</b><button class="btn-ghost" onclick="closeSheet()">✕</button></div>' +
-    DB.inbox.map(function(m,i){
-      return '<div class="card" style="cursor:pointer" onclick="openDM('+i+')"><div class="row"><b>'+esc(m.title)+'</b><span class="muted">'+esc(m.time)+'</span></div><div class="muted">'+esc(m.sub)+'</div></div>';
-    }).join(""),
-    "light"
-  );
-};
-window.openDMByUser = function(name){
-  var idx = DB.inbox.findIndex(function(m){return m.title===name;});
-  if(idx<0){ DB.inbox.unshift({title:name,sub:"Yeni söhbət",time:"İndi",unread:false,msgs:[]}); idx=0; }
-  openDM(idx);
-};
-window.openDM = function(i){
-  var m = DB.inbox[i]; m.unread = false; saveDB();
-  openSheet(
-    '<div class="row"><button class="btn-ghost" onclick="openMessages()">‹</button><b>'+esc(m.title)+'</b><button class="btn-ghost" onclick="closeSheet()">✕</button></div>' +
-    m.msgs.map(function(t){return '<div class="log-row" style="color:#1b1e2a">'+esc(t)+'</div>';}).join("") +
-    '<input class="inp" id="dmInp" placeholder="Mesaj yaz...">' +
-    '<button class="btn-gold" style="width:100%" onclick="sendDM('+i+')">Göndər</button>',
-    "light"
-  );
-};
-window.sendDM = function(i){
-  var inp=document.getElementById("dmInp"); if(!inp||!inp.value.trim()) return;
-  var t=inp.value.trim(); DB.inbox[i].msgs.push("Sən: "+t); DB.inbox[i].sub=t; saveDB(); openDM(i);
-};
-
-/* === RENDER === */
-function renderRoom(keepScroll){
-  applyRoomVisualVars();
-  var r = DB.room, c = DB.cannon;
-  var pct = Math.min(100, Math.round((c.current/Math.max(1,c.target))*100));
-  var layer = document.getElementById("roomLayer");
-  var prevLog = document.getElementById("chatLog");
-  var draft = document.getElementById("roomChatInp") ? document.getElementById("roomChatInp").value : "";
-
-  layer.innerHTML =
-    '<section class="room-stage '+(keepScroll?'no-anim':'')+'">' +
-      '<div class="room-bg"></div>' +
-      '<header class="room-top">' +
-        '<button class="btn-ghost" onclick="leaveRoom()">‹</button>' +
-        '<div class="room-hdr" onclick="openAppearanceStudio()"><div><b>'+esc(r.name)+'</b><small>ID:'+esc(r.id)+' · '+(UI.voiceConnected?'Səs ON':'Səs OFF')+'</small></div></div>' +
-        '<div class="top-r">' +
-          '<button class="btn-ghost" onclick="openOwnerPanel()">Sahib</button>' +
-          '<button class="btn-ghost" onclick="openAdminPanel()">Admin</button>' +
-        '</div>' +
-      '</header>' +
-      '<div class="room-meta">' +
-        '<div style="display:flex;gap:5px;flex-wrap:wrap"><span class="bpill">'+esc(r.titleBadge)+'</span><span class="bpill">Lv.'+r.levelNum+'</span><span class="bpill">🪙 '+(DB.balances[UI.user]||0)+'</span></div>' +
-        '<button class="bpill" onclick="UI.offlineSim=!UI.offlineSim;renderRoom(true)">'+(UI.offlineSim?'⚠️ Offline':'🌐 Online')+'</button>' +
-      '</div>' +
-      '<div class="net-banner '+(UI.offlineSim?'show':'')+'">Şəbəkə zəifdir — hadisələr müvəqqəti dayandırılıb</div>' +
-      '<div class="seats">' + DB.seats.map(function(s,idx){
-        var inner = s.locked ? "🔒" : (s.user ? "👑" : "+");
-        var lbl = s.num==="Host" ? "King ELİK" : (s.user || String(s.num));
-        return '<div class="seat '+(s.user?'occ':'')+' '+(s.speaking&&!s.muted?'spk':'')+'" onclick="onSeatClick('+idx+')">' +
-          '<div class="seat-c"><span style="font-size:22px">'+inner+'</span>'+(s.muted&&!s.locked?'<span class="seat-mic">🔇</span>':'')+'</div>' +
-          '<span class="seat-lbl">'+esc(lbl)+'</span></div>';
-      }).join("") + '</div>' +
-      '<div class="room-mid">' +
-        '<div class="chat-panel '+(UI.chatVisible?'':'hidden')+'" id="chatLog">' + DB.messages.map(function(m){
-          return '<div class="msg" onclick="openMsgActions(\''+m.id+'\')">' +
-            '<div class="msg-hdr"><b>'+esc(m.user)+'</b><span class="bpill">Lv.'+m.lv+'</span></div>' +
-            '<div class="msg-b '+esc(m.style||r.msgStyle)+'">'+esc(m.text)+'</div></div>';
-        }).join("") + '</div>' +
-        '<div class="side-w">' +
-          '<div class="sw">🚀<div class="sw-bar"><i style="width:'+pct+'%"></i></div>LV'+c.lv+' · '+pct+'%</div>' +
-          '<div class="sw" onclick="openAppearanceStudio()">🎨 Tema</div>' +
-          '<div class="sw" onclick="openChatPanelSettings()">⚙️ Çat</div>' +
-        '</div>' +
-      '</div>' +
-      '<footer class="room-bar">' +
-        '<button class="rbtn '+(UI.speakerOn?'on':'')+'" onclick="UI.speakerOn=!UI.speakerOn;HusoServer.emitEvent(\'SPEAKER_MUTED\',{muted:!UI.speakerOn});renderRoom(true)">'+(UI.speakerOn?'🔊':'🔇')+'</button>' +
-        '<button class="rbtn '+(UI.micOn?'on':'')+'" onclick="UI.micOn=!UI.micOn;HusoServer.emitEvent(UI.micOn?\'MIC_ON\':\'MIC_OFF\',{user:UI.user});renderRoom(true)">'+(UI.micOn?'🎙️':'🎤')+'</button>' +
-        '<input class="rinp" id="roomChatInp" placeholder="Mesaj yaz..." onkeydown="if(event.key===\'Enter\')sendChat()">' +
-        '<button class="rbtn" onclick="openChatPanelSettings()">☰</button>' +
-        '<button class="rbtn on" onclick="openGiftModal()">🎁</button>' +
-        '<button class="rbtn badge" data-cnt="'+DB.inbox.filter(function(x){return x.unread;}).length+'" onclick="openMessages()">💬</button>' +
-      '</footer>' +
-    '</section>';
-
-  var inp = document.getElementById("roomChatInp");
-  if(inp) inp.value = draft;
-  var log = document.getElementById("chatLog");
-  if(log) log.scrollTop = log.scrollHeight;
-  if(prevLog && !keepScroll) log.scrollTop = log.scrollHeight;
-}
-
-function renderApp(){
-  var app = document.getElementById("app");
-  var bal = DB.balances[UI.user] || 0;
-  var unread = DB.inbox.filter(function(x){return x.unread;}).length;
-
-  var body =
-    '<header class="topbar">' +
-      '<div class="brand">🔥 HuSo</div>' +
-      '<div class="top-r">' +
-        '<span class="pill">🪙 ' + bal + '</span>' +
-        '<button class="btn-ghost" onclick="DB.balances[UI.user]=(DB.balances[UI.user]||0)+500;saveDB();renderApp()">+500</button>' +
-        '<button class="btn-ghost" onclick="openAdminPanel()">Admin</button>' +
-      '</div>' +
-    '</header>' +
-    '<div class="card gold">' +
-      '<div class="row"><div><b>' + esc(DB.room.name) + '</b><div class="muted">ID: ' + esc(DB.room.id) + ' · Lv.' + DB.room.levelNum + ' · Top LV' + DB.cannon.lv + '</div></div>' +
-      '<button class="btn-gold" onclick="enterRoom()">Otağa Gir</button></div>' +
-    '</div>' +
-    '<div class="card">' +
-      '<div class="row"><b>Son Maliyyə Əməliyyatları</b><span class="muted">' + DB.ledger.length + ' əməliyyat</span></div>' +
-      (DB.ledger.slice(-3).reverse().map(function(t){return '<div class="log-row">'+esc(t.status)+' · -'+t.amount+' 🪙</div>';}).join("") || '<div class="muted">Hələ hədiyyə göndərilməyib</div>') +
-    '</div>' +
-    '<nav class="nav">' +
-      '<button class="'+(UI.nav==='huso'?'active':'')+'" onclick="UI.nav=\'huso\';renderApp()">🎲<span>HuSo</span></button>' +
-      '<button class="'+(UI.nav==='oda'?'active':'')+'" onclick="UI.nav=\'oda\';renderApp()">🚀<span>Oda</span></button>' +
-      '<button onclick="openAppearanceStudio()">🎨<span>Tema</span></button>' +
-      '<button onclick="openMessages()">💬<span>Mesaj ('+unread+')</span></button>' +
-      '<button onclick="openOwnerPanel()">🛡️<span>İdarə</span></button>' +
-    '</nav>';
-  app.innerHTML = body;
-}
-
-renderApp();
-})();
-</script>
+    rebuildFilters();
+    renderAll();
+  </script>
 </body>
 </html>
