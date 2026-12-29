@@ -8,12 +8,10 @@
 <style>
 :root{
   --bg:#080a08;
-  --panel:#0e1714;
-  --surface:#141510;
-  --line:rgba(218,176,84,.24);
+  --line:rgba(218,176,84,.26);
   --gold:#e8be5a;
-  --gold-hi:#ffe494;
-  --gold-dk:#9e6d16;
+  --gold-hi:#ffe89e;
+  --gold-dk:#9c6b17;
   --text:#f4f4ef;
   --muted:#a3aaa4;
 }
@@ -21,62 +19,73 @@
 html,body{
   margin:0;min-height:100%;
   background:
-    radial-gradient(circle at 50% -10%,rgba(212,164,58,.16),transparent 45%),
-    radial-gradient(circle at 82% 35%,rgba(28,68,54,.24),transparent 44%),
+    radial-gradient(circle at 50% -10%,rgba(212,164,58,.18),transparent 45%),
+    radial-gradient(circle at 82% 35%,rgba(28,68,54,.26),transparent 44%),
     var(--bg);
   color:var(--text);
   font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
   overflow-x:hidden;
 }
 body{padding-bottom:84px}
+body.in-room{padding-bottom:0;overflow:hidden}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 
-.app{max-width:460px;margin:0 auto;min-height:100vh;padding:12px 14px 20px}
+.app{max-width:460px;margin:0 auto;min-height:100vh;padding:12px 14px 20px;animation:pageIn .24s cubic-bezier(.22,1,.36,1)}
+@keyframes pageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Realistic sticker/3D SVG motion */
+.stk{display:inline-grid;place-items:center;filter:drop-shadow(0 6px 10px rgba(0,0,0,.62)) drop-shadow(0 0 1px rgba(255,245,210,.55))}
+.stk svg{width:100%;height:100%;display:block}
+.stk-float{animation:stkFloat 2.8s ease-in-out infinite}
+.stk-pulse{animation:stkPulse 2.1s ease-in-out infinite}
+.stk-tilt{animation:stkTilt 3.4s ease-in-out infinite}
+@keyframes stkFloat{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+@keyframes stkPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes stkTilt{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 
 /* Huso Top Bar */
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 2px 12px}
 .top-left{display:flex;align-items:center;gap:10px}
-.ava-wrap{position:relative;width:44px;height:44px;flex:0 0 44px}
-.ava-ring{width:100%;height:100%;border-radius:50%;padding:2px;background:linear-gradient(145deg,var(--gold-hi),var(--gold-dk));display:grid;place-items:center;overflow:hidden}
-.ava-inner{width:100%;height:100%;border-radius:50%;background:linear-gradient(160deg,#2c2516,#12110d);display:grid;place-items:center;font-size:20px;font-weight:900}
-.vip-tag{position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);background:linear-gradient(90deg,#b87d19,#ffd978,#b87d19);color:#151006;font-size:8px;font-weight:900;padding:1px 6px;border-radius:999px;letter-spacing:.4px}
-.brand-logo{display:flex;align-items:center;gap:6px;font-size:22px;font-weight:800}
-.brand-flame{color:var(--gold);font-size:20px}
+.ava-wrap{position:relative;width:46px;height:46px;flex:0 0 46px}
+.ava-ring{width:100%;height:100%;border-radius:50%;padding:2px;background:linear-gradient(145deg,var(--gold-hi),var(--gold-dk));display:grid;place-items:center;overflow:hidden;box-shadow:0 0 16px rgba(232,190,90,.28)}
+.ava-inner{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 25%,#3b3019,#100f0b);display:grid;place-items:center}
+.vip-tag{position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);background:linear-gradient(90deg,#b87d19,#ffd978,#b87d19);color:#151006;font-size:8px;font-weight:900;padding:1px 7px;border-radius:999px;letter-spacing:.5px}
+.brand-logo{display:flex;align-items:center;gap:7px;font-size:22px;font-weight:900}
 .top-right{display:flex;align-items:center;gap:7px}
-.coin-pill{display:flex;align-items:center;gap:6px;background:rgba(28,27,20,.92);border:1px solid var(--line);border-radius:999px;padding:5px 10px 5px 6px;font-size:12px;font-weight:800;color:var(--gold-hi)}
-.coin-dot{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2b2,#d19522);color:#1b1304;font-size:10px;display:grid;place-items:center;font-weight:900}
+.coin-pill{display:flex;align-items:center;gap:6px;background:rgba(28,27,20,.94);border:1px solid var(--line);border-radius:999px;padding:5px 10px 5px 6px;font-size:12px;font-weight:800;color:var(--gold-hi)}
 .coin-plus{color:var(--gold);font-size:15px;line-height:1}
-.icon-btn{width:34px;height:34px;border-radius:50%;background:rgba(26,27,21,.9);border:1px solid rgba(255,255,255,.1);display:grid;place-items:center;font-size:15px;color:#e8e3d5}
+.icon-btn{width:35px;height:35px;border-radius:50%;background:rgba(26,27,21,.92);border:1px solid rgba(255,255,255,.12);display:grid;place-items:center;color:#e8e3d5}
 
 /* Huso Hero */
 .hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:10px}
-.live-card{background:linear-gradient(160deg,#1a1d17,#10120e);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:13px;display:flex;flex-direction:column;justify-content:space-between;min-height:166px;text-align:left}
-.live-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.live-badge{background:#df4b4b;color:#fff;font-size:10px;font-weight:900;padding:3px 8px;border-radius:999px;display:inline-flex;align-items:center;gap:4px}
+.live-card{position:relative;overflow:hidden;background:linear-gradient(160deg,#1c2019,#0e100c);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:13px;display:flex;flex-direction:column;justify-content:space-between;min-height:168px;text-align:left}
+.live-card::after{content:"";position:absolute;inset:-40% -60%;background:linear-gradient(115deg,transparent 42%,rgba(255,232,158,.11) 50%,transparent 58%);animation:sheen 4.8s ease-in-out infinite;pointer-events:none}
+@keyframes sheen{0%{transform:translateX(-35%)}100%{transform:translateX(35%)}}
+.live-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;position:relative;z-index:1}
+.live-badge{background:linear-gradient(90deg,#ff4d5a,#c92a3d);color:#fff;font-size:10px;font-weight:900;padding:3px 8px;border-radius:999px;display:inline-flex;align-items:center;gap:4px}
 .mini-avs{display:flex;margin-left:auto}
-.mini-avs span{width:20px;height:20px;border-radius:50%;border:1.5px solid #141510;margin-left:-6px;background:#2a261c;display:grid;place-items:center;font-size:10px}
-.live-card h3{margin:12px 0 3px;font-size:16px;font-weight:800}
-.live-card p{margin:0;font-size:11px;color:var(--muted)}
-.live-cta{margin-top:12px;align-self:flex-start;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);border-radius:11px;padding:6px 11px;font-size:11px;font-weight:700;color:#efe9d8}
+.mini-avs span{width:22px;height:22px;border-radius:50%;border:1.5px solid #e8be5a;margin-left:-6px;background:#1d1b15;display:grid;place-items:center;overflow:hidden}
+.live-card h3{margin:12px 0 3px;font-size:16px;font-weight:800;position:relative;z-index:1}
+.live-card p{margin:0;font-size:11px;color:var(--muted);position:relative;z-index:1}
+.live-cta{position:relative;z-index:1;margin-top:12px;align-self:flex-start;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);border-radius:11px;padding:6px 11px;font-size:11px;font-weight:700;color:#efe9d8}
 .right-stack{display:grid;grid-template-rows:1fr 1fr;gap:10px}
-.create-btn{border-radius:20px;padding:14px 15px;background:linear-gradient(135deg,#f8df90 0%,#dfb045 55%,#b78222 100%);color:#171207;display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:900;box-shadow:0 8px 24px rgba(219,176,69,.22)}
-.create-left{display:flex;align-items:center;gap:9px}
-.quick-btn{border-radius:20px;padding:13px 15px;background:linear-gradient(160deg,#1a1c16,#10120d);border:1px solid rgba(255,255,255,.1);text-align:left;display:flex;align-items:center;gap:11px}
-.bolt{color:var(--gold);font-size:24px;line-height:1}
+.create-btn{position:relative;overflow:hidden;border-radius:20px;padding:13px 14px;background:linear-gradient(135deg,#fff0b3 0%,#e2b243 52%,#ad771b 100%);color:#171207;display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:900;box-shadow:0 10px 26px rgba(219,176,69,.28)}
+.create-left{display:flex;align-items:center;gap:8px}
+.quick-btn{border-radius:20px;padding:12px 14px;background:linear-gradient(160deg,#1a1c16,#10120d);border:1px solid rgba(255,255,255,.11);text-align:left;display:flex;align-items:center;gap:10px}
 .quick-btn strong{display:block;font-size:15px}
 .quick-btn small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
 
 .sec-hdr,.sec-title{display:flex;align-items:center;justify-content:space-between;margin:16px 2px 10px;font-size:16px;font-weight:800}
-.sec-icons{display:flex;gap:10px;color:var(--gold-hi);font-size:17px}
+.sec-icons{display:flex;gap:8px;align-items:center}
 .friends-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
 .friends-row::-webkit-scrollbar{display:none}
 .friend{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;cursor:pointer}
-.friend-ring{width:56px;height:56px;border-radius:50%;padding:2px;background:linear-gradient(145deg,#ffe28a,#9a6914);box-shadow:0 0 12px rgba(232,190,90,.24)}
-.friend-ring div{width:100%;height:100%;border-radius:50%;background:#1e1d17;display:grid;place-items:center;font-size:22px}
-.friend-wave{margin-top:-9px;background:#171812;border:1px solid rgba(232,190,90,.45);border-radius:999px;padding:1px 6px;display:inline-flex;align-items:center;gap:2px;height:15px}
-.friend-wave i{width:2px;border-radius:2px;background:var(--gold-hi);display:block}
-.friend-wave i:nth-child(1){height:5px}.friend-wave i:nth-child(2){height:10px}.friend-wave i:nth-child(3){height:7px}
+.friend-ring{width:58px;height:58px;border-radius:50%;padding:2px;background:linear-gradient(145deg,#ffe89e,#9a6914);box-shadow:0 0 14px rgba(232,190,90,.28)}
+.friend-ring div{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 30% 25%,#2d2b24,#12120e);display:grid;place-items:center}
+.friend-wave{margin-top:-9px;background:#171812;border:1px solid rgba(232,190,90,.5);border-radius:999px;padding:1px 6px;display:inline-flex;align-items:center;gap:2px;height:15px}
+.friend-wave i{width:2px;border-radius:2px;background:var(--gold-hi);display:block;animation:wv 1s ease-in-out infinite}
+.friend-wave i:nth-child(2){animation-delay:.2s}.friend-wave i:nth-child(3){animation-delay:.4s}
 
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
@@ -85,9 +94,8 @@ button{cursor:pointer;border:0;background:none}
 
 .games-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px}
 .g-tile{text-align:center;cursor:pointer}
-.g-art{aspect-ratio:1/1;border-radius:20px;background:linear-gradient(160deg,#1c1e18,#10110d);border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.38)}
-.g-art .big{font-size:38px}
-.g-art .ribbon{margin-top:4px;padding:2px 7px;border-radius:8px;font-size:10px;font-weight:900;background:rgba(0,0,0,.58);color:#ffe494;border:1px solid rgba(232,190,90,.35)}
+.g-art{aspect-ratio:1/1;border-radius:20px;background:linear-gradient(160deg,#1e211a,#10110d);border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative;overflow:hidden;box-shadow:0 10px 20px rgba(0,0,0,.44)}
+.g-art .ribbon{padding:2px 8px;border-radius:8px;font-size:9.5px;font-weight:900;background:rgba(0,0,0,.62);color:#ffe89e;border:1px solid rgba(232,190,90,.4)}
 .g-tile strong{display:block;margin-top:7px;font-size:13px;font-weight:700;color:#ece7d8}
 
 /* Oda Sub-tabs & Cards */
@@ -96,27 +104,27 @@ button{cursor:pointer;border:0;background:none}
 .sub-tab{position:relative;padding:6px 0 10px;font-size:17px;font-weight:700;color:#9da59f}
 .sub-tab.active{color:#fff;font-weight:800}
 .sub-tab.active::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--gold-dk),var(--gold-hi),var(--gold-dk))}
-.sub-actions{display:flex;align-items:center;gap:12px;font-size:20px;color:#e7e5dc}
+.sub-actions{display:flex;align-items:center;gap:10px;color:#e7e5dc}
 
-.my-room-box{background:linear-gradient(160deg,#16231d,#0c1310);border:1px solid rgba(223,178,75,.42);border-radius:18px;padding:12px;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.my-room-box{background:linear-gradient(160deg,#16231d,#0c1310);border:1px solid rgba(223,178,75,.45);border-radius:18px;padding:12px;box-shadow:0 10px 26px rgba(0,0,0,.45)}
 .my-room-top{display:flex;gap:11px;align-items:flex-start}
-.room-thumb{width:72px;height:72px;flex:0 0 72px;border-radius:13px;background:linear-gradient(145deg,#1d3658,#0d1524);border:1px solid rgba(223,178,75,.4);display:grid;place-items:center;font-size:32px}
+.room-thumb{width:72px;height:72px;flex:0 0 72px;border-radius:14px;background:radial-gradient(circle at 30% 25%,#2d4d7a,#0c1422);border:1px solid rgba(223,178,75,.48);display:grid;place-items:center}
 .my-room-meta{flex:1;min-width:0}
 .my-room-head{display:flex;justify-content:space-between;align-items:center;gap:6px}
 .my-room-head b{font-size:15px;font-weight:900;color:#ffe69c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.listeners{font-size:12px;color:#cfd6d2;white-space:nowrap}
+.listeners{font-size:12px;color:#cfd6d2;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
 .my-room-sub{font-size:12px;color:#c3cbc6;margin-top:3px}
 .tag-pill{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:7px;background:rgba(255,255,255,.08);color:#d7ddd9;font-size:11px;font-weight:600}
 .my-room-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px}
 
-.btn-outline-gold{border:1px solid rgba(223,178,75,.6);color:#ffe28e;background:rgba(223,178,75,.07);border-radius:11px;padding:7px 13px;font-size:12px;font-weight:800}
+.btn-outline-gold{border:1px solid rgba(223,178,75,.6);color:#ffe28e;background:rgba(223,178,75,.08);border-radius:11px;padding:7px 13px;font-size:12px;font-weight:800}
 .btn-solid-gold{border-radius:11px;padding:7px 14px;font-size:12px;font-weight:900;background:linear-gradient(135deg,#f4d178,#c38b24);color:#161106}
 .pill-btn{background:linear-gradient(135deg,#f5d379,#c8922b);color:#171106;font-weight:900;border-radius:12px;padding:10px 14px;font-size:13px}
 .ghost-btn{background:#20231a;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px 14px;font-size:13px;font-weight:700}
 
 .room-list{display:flex;flex-direction:column;gap:10px}
 .room-card{background:linear-gradient(160deg,#101c17,#0a110e);border:1px solid rgba(255,255,255,.09);border-radius:17px;padding:12px;display:flex;align-items:center;gap:11px}
-.room-ava{width:52px;height:52px;flex:0 0 52px;border-radius:14px;background:linear-gradient(145deg,#25332d,#101815);border:1px solid rgba(223,178,75,.25);display:grid;place-items:center;font-size:24px}
+.room-ava{width:54px;height:54px;flex:0 0 54px;border-radius:15px;background:radial-gradient(circle at 30% 25%,#2d3e37,#0d1411);border:1px solid rgba(223,178,75,.28);display:grid;place-items:center}
 .room-ava.round{border-radius:50%}
 .room-body{flex:1;min-width:0}
 .room-title{font-size:14px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -124,19 +132,20 @@ button{cursor:pointer;border:0;background:none}
 .room-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
 .room-tags span{font-size:10px;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.07);color:#cfd6d2}
 .room-side{display:flex;flex-direction:column;align-items:flex-end;gap:7px;flex:0 0 auto}
-.room-stat{font-size:11px;color:#c7cfca;text-align:right;line-height:1.25}
+.room-stat{font-size:11px;color:#c7cfca;text-align:right;line-height:1.25;display:inline-flex;align-items:center;gap:4px}
 .join-btn{border-radius:10px;padding:6px 14px;font-size:12px;font-weight:900;background:linear-gradient(135deg,#f4d178,#c38b24);color:#161106}
 
 .wave{display:inline-flex;align-items:center;gap:2px;height:14px}
-.wave i{display:block;width:2px;border-radius:2px;background:var(--gold-hi)}
-.wave i:nth-child(1){height:5px}.wave i:nth-child(2){height:12px}.wave i:nth-child(3){height:8px}.wave i:nth-child(4){height:14px}.wave i:nth-child(5){height:6px}
+.wave i{display:block;width:2px;border-radius:2px;background:var(--gold-hi);animation:wv 1.1s ease-in-out infinite}
+.wave i:nth-child(1){height:5px;animation-delay:0s}.wave i:nth-child(2){height:12px;animation-delay:.15s}.wave i:nth-child(3){height:8px;animation-delay:.3s}.wave i:nth-child(4){height:14px;animation-delay:.1s}.wave i:nth-child(5){height:6px;animation-delay:.25s}
+@keyframes wv{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1.25)}}
 
-.trend-banner{border-radius:18px;padding:16px;background:linear-gradient(90deg,rgba(12,18,15,.94) 0%,rgba(12,18,15,.72) 55%,rgba(12,18,15,.35) 100%),radial-gradient(circle at 88% 50%,rgba(223,178,75,.34),#1f190e 70%);border:1px solid rgba(223,178,75,.36)}
+.trend-banner{border-radius:18px;padding:16px;background:linear-gradient(90deg,rgba(12,18,15,.94) 0%,rgba(12,18,15,.72) 55%,rgba(12,18,15,.35) 100%),radial-gradient(circle at 88% 50%,rgba(223,178,75,.36),#1f190e 70%);border:1px solid rgba(223,178,75,.4)}
 .trend-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .trend-top h3{margin:0;font-size:20px;font-weight:900}
 .trend-top p{margin:4px 0 0;font-size:13px;color:#e6e2d5}
 .trend-avs{display:flex;align-items:center;gap:6px;margin-top:12px}
-.trend-avs span{width:34px;height:34px;border-radius:50%;border:2px solid var(--gold);background:#1b231f;display:grid;place-items:center;font-size:16px}
+.trend-avs span{width:36px;height:36px;border-radius:50%;border:2px solid var(--gold);background:#1b231f;display:grid;place-items:center}
 .trend-foot{margin-top:10px;font-size:12px;color:#e3dfd2;display:flex;align-items:center;gap:6px}
 .live-dot{color:#ff6363;font-weight:900}
 
@@ -145,22 +154,159 @@ button{cursor:pointer;border:0;background:none}
 .baku-banner p{margin:5px 0 12px;font-size:13px;color:#cfd8d3}
 .baku-pin{display:inline-flex;align-items:center;gap:5px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700}
 
+/* LIVE VOICE ROOM */
+.room-stage{position:fixed;inset:0;z-index:40;max-width:460px;margin:0 auto;background:#050606;display:flex;flex-direction:column;overflow:hidden;animation:roomEnter .28s cubic-bezier(.18,.95,.3,1)}
+@keyframes roomEnter{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+.room-bg-layer{position:absolute;inset:0;pointer-events:none;opacity:.62;background-position:center;background-size:cover;transition:opacity .35s ease}
+.room-bg-eagle{background-image:radial-gradient(circle at 50% 42%,rgba(255,255,255,.08),rgba(0,0,0,.92) 74%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 460 700'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f4f7fa' stop-opacity='.34'/%3E%3Cstop offset='1' stop-color='%2366707a' stop-opacity='.06'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='url(%23g)' stroke='%23e5ebf0' stroke-opacity='.28' stroke-width='2'%3E%3Cpath d='M75 260 Q230 110 398 275 Q345 450 245 530 Q145 445 75 260 Z'/%3E%3Cpath d='M255 275 L415 335 L295 395 Z'/%3E%3Ccircle cx='208' cy='282' r='26' fill='%230b0d0e'/%3E%3Ccircle cx='212' cy='282' r='9' fill='%23ffe89e'/%3E%3C/g%3E%3C/svg%3E")}
+.room-bg-gold{background:radial-gradient(circle at 50% 25%,rgba(232,190,90,.42),rgba(12,10,6,.96) 72%)}
+.room-bg-emerald{background:radial-gradient(circle at 50% 30%,rgba(45,145,112,.42),rgba(7,14,12,.96) 72%)}
+
+.room-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px 6px}
+.room-top-l{display:flex;align-items:center;gap:8px;min-width:0}
+.back-ico{font-size:26px;line-height:1;padding:2px 4px}
+.room-hdr-card{display:flex;align-items:center;gap:8px;background:rgba(24,24,26,.82);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:3px 10px 3px 3px;min-width:0}
+.room-hdr-ava{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#ffe28a,#6e470c);display:grid;place-items:center;flex:0 0 34px}
+.room-hdr-txt b{display:block;font-size:12px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:126px}
+.room-hdr-txt small{display:block;font-size:10px;color:#b8bdb9}
+.follow-crown{width:34px;height:34px;border-radius:50%;background:rgba(223,178,75,.2);border:1px solid rgba(223,178,75,.55);display:grid;place-items:center}
+.room-top-r{display:flex;align-items:center;gap:5px}
+.mini-stack{display:flex;align-items:center}
+.mini-stack span{width:25px;height:25px;border-radius:50%;border:1.5px solid rgba(255,255,255,.28);margin-left:-6px;background:#1c211e;display:grid;place-items:center;font-size:11px;font-weight:800}
+
+.room-badges{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:2px 14px 8px;gap:8px;font-size:11px}
+.badge-pills{display:flex;gap:6px;flex-wrap:wrap}
+.bpill{padding:2px 8px;border-radius:999px;font-weight:800;font-size:10px;background:rgba(20,40,48,.88);border:1px solid rgba(110,190,220,.45);color:#d7f2ff}
+.room-degree{color:#ffe69c;font-weight:800;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+
+.gift-toast{position:relative;z-index:6;margin:0 14px 6px;padding:7px 14px;border-radius:999px;background:linear-gradient(90deg,rgba(36,92,66,.96),rgba(19,58,86,.96));border:1px solid rgba(255,222,126,.75);display:none;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:800;box-shadow:0 10px 26px rgba(0,0,0,.55)}
+.gift-toast.show{display:flex;animation:flyGift 3.1s cubic-bezier(.16,.9,.28,1)}
+@keyframes flyGift{0%{opacity:0;transform:translateX(75px) scale(.86)}16%{opacity:1;transform:translateX(0) scale(1.03)}84%{opacity:1;transform:translateX(0) scale(1)}100%{opacity:0;transform:translateX(-75px) scale(.92)}}
+
+.seats-grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:10px 8px;padding:4px 12px 6px}
+.seat{display:flex;flex-direction:column;align-items:center;gap:3px;position:relative;cursor:pointer}
+.seat-circle{width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 30% 25%,rgba(52,58,56,.82),rgba(14,16,15,.9));border:1.5px solid rgba(255,255,255,.18);display:grid;place-items:center;position:relative;transition:transform .16s ease}
+.seat:active .seat-circle{transform:scale(.92)}
+.seat.occupied .seat-circle{border-color:var(--gold-hi);box-shadow:0 0 16px rgba(232,190,90,.34)}
+.seat.speaking .seat-circle{animation:spk 1.1s ease-in-out infinite}
+@keyframes spk{0%,100%{box-shadow:0 0 0 0 rgba(255,228,148,.6)}50%{box-shadow:0 0 0 8px rgba(255,228,148,0)}}
+.seat-mute{position:absolute;right:-2px;bottom:-2px;width:20px;height:20px;border-radius:50%;background:#181416;border:1.5px solid #ff5c6c;display:grid;place-items:center}
+.seat-num{font-size:11px;color:#c2c7c3;font-weight:700;max-width:68px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.room-mid{position:relative;z-index:2;flex:1;min-height:0;display:flex;flex-direction:column;padding:4px 12px 8px;gap:6px}
+.room-filter-row{display:flex;align-items:center;justify-content:space-between}
+.all-chip{background:rgba(30,32,33,.84);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800}
+.online-pill{background:rgba(24,26,27,.84);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700}
+.room-body-split{flex:1;min-height:0;display:grid;grid-template-columns:1fr 84px;gap:8px;align-items:end}
+.chat-log{max-height:192px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;padding-right:2px;scrollbar-width:none}
+.chat-log::-webkit-scrollbar{display:none}
+.msg-item{animation:msgIn .2s ease}
+@keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.msg-hdr{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:800;flex-wrap:wrap}
+.msg-ava{width:22px;height:22px;border-radius:50%;background:#2b2820;display:inline-grid;place-items:center;overflow:hidden}
+.lv-tag{background:#2d6796;color:#fff;font-size:9px;padding:1px 5px;border-radius:999px;font-weight:900}
+.msg-bubble{display:inline-block;margin-top:3px;padding:6px 11px;border-radius:12px;font-size:12px;font-weight:700;max-width:100%}
+.msg-bubble.gold{background:linear-gradient(90deg,#8d6214,#d6a338,#8d6214);color:#fff;border:1px solid #ffe28c}
+.msg-bubble.green{background:linear-gradient(90deg,#15523b,#227d5a);color:#e7fff5;border:1px solid rgba(115,235,180,.45)}
+
+.side-widgets{display:flex;flex-direction:column;gap:7px;align-items:center}
+.sw-card{width:78px;border-radius:14px;background:rgba(20,21,23,.88);border:1px solid rgba(255,255,255,.16);padding:6px 4px;text-align:center;font-size:10px;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:2px}
+.sw-bar{width:86%;height:4px;border-radius:4px;background:rgba(255,255,255,.16);overflow:hidden}
+.sw-bar i{display:block;height:100%;background:linear-gradient(90deg,#23d18b,#ffe27a);transition:width .35s ease}
+
+.room-bar{position:relative;z-index:2;display:flex;align-items:center;gap:7px;padding:8px 12px max(12px,env(safe-area-inset-bottom));background:rgba(8,9,10,.9);backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.08)}
+.room-ico-btn{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;flex:0 0 35px;background:rgba(255,255,255,.05)}
+.room-ico-btn.mic-on{background:rgba(232,190,90,.24);border:1px solid var(--gold)}
+.room-inp{flex:1;min-width:0;height:36px;border-radius:999px;padding:0 13px;background:rgba(30,32,34,.92);border:1px solid rgba(255,255,255,.12);font-size:12px}
+.gift-btn{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#ff9ec7,#b8296a);display:grid;place-items:center;box-shadow:0 4px 16px rgba(255,105,165,.4)}
+.badge-dot{position:relative}
+.badge-dot::after{content:"7";position:absolute;top:-2px;right:-2px;width:15px;height:15px;border-radius:50%;background:#e43f5a;color:#fff;font-size:9px;font-weight:900;display:grid;place-items:center}
+
 /* Bottom Nav */
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(8,11,9,.96);backdrop-filter:blur(12px);border-top:1px solid rgba(255,255,255,.08);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px max(10px,env(safe-area-inset-bottom))}
 .nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:#939b96;font-weight:600}
 .nav button .ico{font-size:20px;line-height:1}
 .nav button.active{color:var(--gold-hi);font-weight:800}
 
-/* Sheet */
-.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:50;display:none;align-items:flex-end;justify-content:center}
+/* Sheets & Modals */
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:60;display:none;align-items:flex-end;justify-content:center}
 .sheet-bg.open{display:flex}
-.sheet{width:100%;max-width:460px;background:#0e1714;border-top:1px solid var(--line);border-radius:22px 22px 0 0;padding:18px 16px 28px}
+.sheet{width:100%;max-width:460px;max-height:90vh;overflow-y:auto;background:#1d1b24;border-top:1px solid rgba(255,255,255,.14);border-radius:24px 24px 0 0;padding:18px 16px 26px;animation:sheetUp .24s cubic-bezier(.22,1,.36,1)}
+.sheet.dark-settings{background:#17181c}
+.sheet.cannon-sheet{background:radial-gradient(circle at 50% 18%,#1b3c9e 0%,#081136 62%,#05091d 100%);border-top:1px solid rgba(110,185,255,.35)}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
 .sheet-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .inp{width:100%;margin-top:10px;padding:11px 12px;border-radius:12px;background:#080d0b;border:1px solid rgba(255,255,255,.14)}
+
+/* Oda Topu UI */
+.cannon-hdr-badge{display:inline-block;padding:4px 16px;border-radius:8px;background:linear-gradient(90deg,#1a48b8,#3386ff,#1a48b8);border:1px solid rgba(165,220,255,.5);font-size:13px;font-weight:900;letter-spacing:.6px}
+.cannon-lv{display:inline-block;margin:8px auto 0;padding:3px 14px;border-radius:6px;background:rgba(28,118,228,.35);border:1px solid #59b6ff;color:#9ee3ff;font-size:12px;font-weight:900}
+.cannon-stage{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0 8px;min-height:175px}
+.cannon-side{opacity:.42;transform:scale(.76);filter:blur(.5px)}
+.cannon-main{position:relative;z-index:2;transition:transform .2s ease}
+.cannon-main.blast{animation:cannonBlast .65s cubic-bezier(.2,.9,.3,1)}
+@keyframes cannonBlast{
+  0%{transform:scale(1) rotate(0)}
+  25%{transform:scale(1.18) rotate(-8deg)}
+  60%{transform:scale(.92) rotate(5deg)}
+  100%{transform:scale(1) rotate(0)}
+}
+.blast-ring{position:absolute;inset:12px;border-radius:50%;border:4px solid #ffd66b;opacity:0;pointer-events:none}
+.cannon-main.blast .blast-ring{animation:ringBoom .7s ease-out}
+@keyframes ringBoom{0%{opacity:1;transform:scale(.5)}100%{opacity:0;transform:scale(1.85)}}
+.cannon-status{text-align:center;font-size:18px;font-weight:900;color:#ffe89e;margin-bottom:6px}
+.cannon-bar{height:8px;border-radius:999px;background:rgba(255,255,255,.16);overflow:hidden;border:1px solid rgba(130,200,255,.35)}
+.cannon-bar i{display:block;height:100%;background:linear-gradient(90deg,#18e08e,#ffe26a);transition:width .35s ease}
+.cannon-meta{display:flex;justify-content:space-between;font-size:12px;color:#cde4ff;margin:7px 0 12px;font-weight:700}
+.cannon-send-btn{width:100%;padding:12px;border-radius:999px;background:linear-gradient(90deg,#24a8ff,#5f6bff);color:#fff;font-size:15px;font-weight:900;box-shadow:0 8px 24px rgba(55,140,255,.45)}
+.cannon-send-btn small{display:block;font-size:11px;font-weight:600;opacity:.92;margin-top:2px}
+.rank-tabs{display:flex;justify-content:center;gap:14px;margin:14px 0 10px;font-size:12px;font-weight:800;color:#9cb8e8}
+.rank-tabs button.active{color:#ffe89e;text-decoration:underline;text-underline-offset:5px}
+.podium{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:8px;align-items:end;margin-bottom:14px}
+.pod-card{background:linear-gradient(180deg,rgba(36,86,185,.55),rgba(10,24,68,.88));border:1px solid rgba(120,185,255,.35);border-radius:14px;padding:10px 6px;text-align:center}
+.pod-card.top1{background:linear-gradient(180deg,rgba(194,142,36,.52),rgba(36,24,6,.9));border-color:#ffd777;padding-bottom:16px}
+.pod-ava{width:46px;height:46px;border-radius:50%;margin:4px auto 6px;background:#192030;border:2px solid #ffd777;display:grid;place-items:center;overflow:hidden}
+.pool-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pool-card{background:rgba(16,44,118,.68);border:1px solid rgba(118,185,255,.32);border-radius:12px;padding:10px;display:flex;align-items:center;gap:9px;text-align:left}
+.pool-card.wide{grid-column:1/-1;background:linear-gradient(90deg,rgba(130,90,18,.7),rgba(32,24,8,.85));border-color:#e5b244}
+.pool-card b{display:block;font-size:12px}
+.pool-card small{display:block;font-size:10px;color:#b7d1ff}
+
+/* Messages Drawer (1000267957 style) */
+.msg-row{display:flex;align-items:center;gap:11px;padding:11px 6px;border-bottom:1px solid rgba(255,255,255,.07);text-align:left;width:100%}
+.msg-row-ava{width:48px;height:48px;border-radius:50%;background:#2d283d;display:grid;place-items:center;flex:0 0 48px;overflow:hidden}
+.msg-row-body{flex:1;min-width:0}
+.msg-row-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.msg-row-top b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg-badge{font-size:10px;padding:1px 6px;border-radius:5px;background:#265b88;color:#d6f0ff;font-weight:800;margin-left:4px}
+.msg-row-sub{font-size:11px;color:#b8b4c6;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg-time{font-size:11px;color:#9390a3;flex:0 0 auto}
+
+/* Room Info & Settings */
+.info-head{display:flex;gap:12px;align-items:center}
+.info-cover{width:68px;height:68px;border-radius:14px;background:#2a2736;display:grid;place-items:center;flex:0 0 68px}
+.info-stats{display:grid;grid-template-columns:1.25fr .9fr .9fr;gap:8px;margin:14px 0}
+.info-stat{background:rgba(255,255,255,.06);border-radius:14px;padding:10px;text-align:center}
+.info-stat b{display:block;font-size:13px;color:#ffe494}
+.info-stat small{display:block;font-size:11px;color:#b4b0c2;margin-top:2px}
+.members-row{display:flex;gap:12px;overflow-x:auto;padding:6px 0 12px;scrollbar-width:none}
+.member-item{flex:0 0 auto;text-align:center;font-size:11px}
+.member-ava{width:48px;height:48px;border-radius:50%;background:#322e42;display:grid;place-items:center;margin:0 auto 4px}
+.role-tag{display:inline-block;padding:1px 7px;border-radius:999px;font-size:9px;font-weight:900;background:#c42468;color:#fff}
+.role-tag.mod{background:#e2a21b;color:#171206}
+.notice-box{font-size:12px;line-height:1.65;color:#e3e0ec;background:rgba(255,255,255,.04);border-radius:14px;padding:12px}
+.group-card{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border-radius:14px;padding:10px;margin-top:8px}
+.sheet-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.btn-dark{background:#343142;color:#fff;padding:12px;border-radius:999px;font-weight:800;font-size:14px}
+.btn-purple{background:linear-gradient(90deg,#6c56c8,#4f3ca8);color:#fff;padding:12px;border-radius:999px;font-weight:800;font-size:14px}
+.settings-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px;padding:6px 0 10px}
+.st-item{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:#e6e8ec;text-align:center}
+.st-ico{width:54px;height:54px;border-radius:50%;background:#2b2c32;display:grid;place-items:center;border:1px solid rgba(255,255,255,.1)}
 </style>
 </head>
 <body>
 <div class="app" id="app"></div>
+<div id="roomLayer"></div>
 <div class="sheet-bg" id="sheetBg" onclick="if(event.target===this)closeSheet()">
   <div class="sheet" id="sheetBox"></div>
 </div>
@@ -176,71 +322,148 @@ function sSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return c==="&"?"&amp;":c==="<"?"&lt;":c===">"?"&gt;":c==='"'?"&quot;":"&#39;";});}
 function waveHTML(){return '<span class="wave"><i></i><i></i><i></i><i></i><i></i></span>';}
 
+var STK_DEFS = {
+  crown: '<svg viewBox="0 0 64 64"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4b8"/><stop offset=".5" stop-color="#e3ad2b"/><stop offset="1" stop-color="#8b5608"/></linearGradient></defs><path d="M9 46 L14 19 L25 32 L32 14 L39 32 L50 19 L55 46 Z" fill="url(#cg)" stroke="#fff8d6" stroke-width="2.2" stroke-linejoin="round"/><rect x="11" y="47" width="42" height="8" rx="4" fill="url(#cg)" stroke="#5c3603" stroke-width="1.5"/><circle cx="32" cy="36" r="3.6" fill="#ff3b6b"/><circle cx="20" cy="39" r="2.6" fill="#3be0ff"/><circle cx="44" cy="39" r="2.6" fill="#3be0ff"/></svg>',
+  flame: '<svg viewBox="0 0 64 64"><defs><linearGradient id="fg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff4500"/><stop offset=".6" stop-color="#ffae00"/><stop offset="1" stop-color="#fff3a1"/></linearGradient></defs><path d="M33 8 C42 19 50 26 50 38 C50 49 41 56 31 56 C21 56 14 48 14 38 C14 30 19 25 22 21 C22 26 25 29 27 29 C24 21 27 13 33 8 Z" fill="url(#fg)" stroke="#fff2b2" stroke-width="1.8"/></svg>',
+  coin: '<svg viewBox="0 0 64 64"><defs><radialGradient id="cog" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff5c0"/><stop offset=".55" stop-color="#dfa72c"/><stop offset="1" stop-color="#7c4c07"/></radialGradient></defs><circle cx="32" cy="32" r="24" fill="url(#cog)" stroke="#ffe89e" stroke-width="2.5"/><path d="M23 23 H41 M32 23 V44 M25 32 H39" stroke="#3c2202" stroke-width="4.5" stroke-linecap="round"/></svg>',
+  rose: '<svg viewBox="0 0 64 64"><defs><radialGradient id="rg" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ff85a8"/><stop offset=".6" stop-color="#d4144c"/><stop offset="1" stop-color="#6e0523"/></radialGradient></defs><path d="M32 36 V56" stroke="#2fb869" stroke-width="4" stroke-linecap="round"/><ellipse cx="25" cy="48" rx="7" ry="4" transform="rotate(-24 25 48)" fill="#229c56"/><circle cx="32" cy="27" r="15" fill="url(#rg)" stroke="#ffb8ce" stroke-width="1.8"/></svg>',
+  car: '<svg viewBox="0 0 64 64"><defs><linearGradient id="crg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#36e2ff"/><stop offset=".5" stop-color="#ffe07d"/><stop offset="1" stop-color="#ff4b8b"/></linearGradient></defs><path d="M10 38 L16 25 L44 24 L55 35 L54 44 L10 44 Z" fill="url(#crg)" stroke="#fff" stroke-width="1.8"/><circle cx="20" cy="44" r="6.5" fill="#181a1f" stroke="#ffd870" stroke-width="2.2"/><circle cx="46" cy="44" r="6.5" fill="#181a1f" stroke="#ffd870" stroke-width="2.2"/></svg>',
+  diamond: '<svg viewBox="0 0 64 64"><defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3ffff"/><stop offset=".5" stop-color="#38d6ff"/><stop offset="1" stop-color="#1959c9"/></linearGradient></defs><polygon points="18,14 46,14 56,27 32,54 8,27" fill="url(#dg)" stroke="#fff" stroke-width="2"/></svg>',
+  cannon: '<svg viewBox="0 0 88 64"><defs><linearGradient id="b1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2ad49c"/><stop offset="1" stop-color="#0d6649"/></linearGradient><linearGradient id="b2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f7dff"/><stop offset="1" stop-color="#10368c"/></linearGradient><linearGradient id="b3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d45cff"/><stop offset="1" stop-color="#691b99"/></linearGradient><linearGradient id="b4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3e4659"/><stop offset="1" stop-color="#101218"/></linearGradient><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a6"/><stop offset=".55" stop-color="#d89e24"/><stop offset="1" stop-color="#7c4e07"/></linearGradient></defs><path d="M18 35 L60 15 L72 34 L27 50 Z" fill="url(#b1)" stroke="#ffd978" stroke-width="2"/><ellipse cx="66" cy="24.5" rx="9" ry="13" transform="rotate(-24 66 24.5)" fill="url(#gd)" stroke="#fff2b2" stroke-width="1.8"/><circle cx="28" cy="48" r="10" fill="none" stroke="url(#gd)" stroke-width="4.5"/><circle cx="54" cy="41" r="10" fill="none" stroke="url(#gd)" stroke-width="4.5"/></svg>',
+  cannon2: '<svg viewBox="0 0 88 64"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a6"/><stop offset=".55" stop-color="#d89e24"/><stop offset="1" stop-color="#7c4e07"/></linearGradient></defs><path d="M18 35 L60 15 L72 34 L27 50 Z" fill="#2769e8" stroke="#ffd978" stroke-width="2"/><ellipse cx="66" cy="24.5" rx="9" ry="13" transform="rotate(-24 66 24.5)" fill="url(#g2)" stroke="#fff2b2" stroke-width="1.8"/><circle cx="28" cy="48" r="10" fill="none" stroke="url(#g2)" stroke-width="4.5"/><circle cx="54" cy="41" r="10" fill="none" stroke="url(#g2)" stroke-width="4.5"/></svg>',
+  cannon3: '<svg viewBox="0 0 88 64"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a6"/><stop offset=".55" stop-color="#d89e24"/><stop offset="1" stop-color="#7c4e07"/></linearGradient></defs><path d="M18 35 L60 15 L72 34 L27 50 Z" fill="#b442e8" stroke="#ffd978" stroke-width="2"/><path d="M36 24 L40 12 L46 21 L52 12 L54 23 Z" fill="url(#g3)"/><ellipse cx="66" cy="24.5" rx="9" ry="13" transform="rotate(-24 66 24.5)" fill="url(#g3)"/><circle cx="28" cy="48" r="10" fill="none" stroke="url(#g3)" stroke-width="4.5"/><circle cx="54" cy="41" r="10" fill="none" stroke="url(#g3)" stroke-width="4.5"/></svg>',
+  cannon4: '<svg viewBox="0 0 88 64"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a6"/><stop offset=".55" stop-color="#d89e24"/><stop offset="1" stop-color="#7c4e07"/></linearGradient></defs><path d="M18 35 L60 15 L72 34 L27 50 Z" fill="#181b22" stroke="#ffd978" stroke-width="2.2"/><path d="M36 24 L40 12 L46 21 L52 12 L54 23 Z" fill="url(#g4)"/><ellipse cx="66" cy="24.5" rx="9" ry="13" transform="rotate(-24 66 24.5)" fill="url(#g4)"/><circle cx="28" cy="48" r="10" fill="none" stroke="url(#g4)" stroke-width="4.5"/><circle cx="54" cy="41" r="10" fill="none" stroke="url(#g4)" stroke-width="4.5"/></svg>',
+  mic: '<svg viewBox="0 0 64 64"><rect x="22" y="10" width="20" height="30" rx="10" fill="#ffe28a" stroke="#fff" stroke-width="2"/><path d="M15 30 A17 17 0 0 0 49 30" fill="none" stroke="#ffd466" stroke-width="3.5" stroke-linecap="round"/><path d="M32 47 V56 M23 56 H41" stroke="#ffd466" stroke-width="3.5" stroke-linecap="round"/></svg>',
+  speaker: '<svg viewBox="0 0 64 64"><path d="M14 25 H25 L39 13 V51 L25 39 H14 Z" fill="#ffe28a" stroke="#fff" stroke-width="1.8"/><path d="M46 22 Q54 32 46 42" fill="none" stroke="#6ce5ff" stroke-width="3.5" stroke-linecap="round"/></svg>',
+  lock: '<svg viewBox="0 0 64 64"><rect x="15" y="29" width="34" height="24" rx="6" fill="#ffcf5c" stroke="#fff" stroke-width="2"/><path d="M22 29 V20 A10 10 0 0 1 42 20 V29" fill="none" stroke="#ffeab0" stroke-width="4.5"/></svg>',
+  gear: '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="14" fill="none" stroke="#ffe28a" stroke-width="6.5" stroke-dasharray="9 6"/><circle cx="32" cy="32" r="6" fill="#fff"/></svg>',
+  palette: '<svg viewBox="0 0 64 64"><path d="M32 10 C19 10 10 20 10 32 C10 44 19 54 30 54 C35 54 37 49 34 45 C32 42 36 39 40 39 H48 C53 39 55 34 53 28 C50 17 42 10 32 10 Z" fill="#ff8f5c" stroke="#fff" stroke-width="1.8"/><circle cx="23" cy="28" r="3" fill="#fff"/><circle cx="35" cy="22" r="3" fill="#ffe89e"/></svg>',
+  brush: '<svg viewBox="0 0 64 64"><path d="M46 10 L54 18 L31 41 L23 33 Z" fill="#5ce1ff" stroke="#fff" stroke-width="1.6"/><path d="M22 34 C14 38 11 46 10 54 C18 53 26 50 30 42 Z" fill="#ffbe44"/></svg>',
+  rocket: '<svg viewBox="0 0 64 64"><path d="M34 9 C48 13 54 26 54 30 L34 50 L20 36 Z" fill="#ff6b8b" stroke="#fff" stroke-width="1.8"/><circle cx="39" cy="25" r="5" fill="#9cf2ff"/><path d="M16 48 L24 40 L24 48 Z" fill="#ffd85c"/></svg>',
+  card: '<svg viewBox="0 0 64 64"><rect x="13" y="10" width="26" height="38" rx="5" transform="rotate(-10 26 29)" fill="#ff4b5c" stroke="#fff" stroke-width="2"/><rect x="25" y="14" width="26" height="38" rx="5" transform="rotate(11 38 33)" fill="#ffe066" stroke="#fff" stroke-width="2"/></svg>',
+  domino: '<svg viewBox="0 0 64 64"><rect x="18" y="8" width="28" height="48" rx="6" fill="#fff6dc" stroke="#e3ad2b" stroke-width="2.5"/><line x1="20" y1="32" x2="44" y2="32" stroke="#222" stroke-width="2.5"/><circle cx="32" cy="20" r="3.5" fill="#d4144c"/></svg>',
+  candy: '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="15" fill="#ff5ca8" stroke="#fff" stroke-width="2"/><path d="M17 32 L8 23 V41 Z M47 32 L56 23 V41 Z" fill="#ffe07d"/></svg>',
+  bubble: '<svg viewBox="0 0 64 64"><circle cx="26" cy="36" r="16" fill="rgba(90,225,255,.36)" stroke="#b8f5ff" stroke-width="2.4"/><circle cx="44" cy="20" r="8" fill="rgba(255,140,210,.42)" stroke="#ffd6ee" stroke-width="2"/></svg>',
+  music: '<svg viewBox="0 0 64 64"><path d="M16 36 V28 A16 16 0 0 1 48 28 V36" fill="none" stroke="#6ce5ff" stroke-width="5"/><rect x="11" y="34" width="11" height="17" rx="5" fill="#ffe28a"/><rect x="42" y="34" width="11" height="17" rx="5" fill="#ffe28a"/></svg>',
+  dice: '<svg viewBox="0 0 64 64"><rect x="12" y="12" width="40" height="40" rx="10" fill="#fff4cf" stroke="#d49b24" stroke-width="2.5"/><circle cx="32" cy="32" r="4.5" fill="#d4144c"/></svg>',
+  avMan: '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#232830"/><circle cx="32" cy="26" r="11" fill="#f0c7a5"/><path d="M15 54 C17 42 24 38 32 38 C40 38 47 42 49 54 Z" fill="#c99a32"/></svg>',
+  avWoman: '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#33202c"/><circle cx="32" cy="27" r="11" fill="#f8d2bc"/><path d="M19 25 C20 13 44 13 45 25 L46 44 H18 Z" fill="#3a1c28"/><path d="M16 55 C19 43 25 40 32 40 C39 40 45 43 48 55 Z" fill="#e85d96"/></svg>',
+  avVip: '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#261d0e"/><path d="M16 22 L23 12 L32 19 L41 12 L48 22 Z" fill="#ffd978"/><circle cx="32" cy="36" r="12" fill="#e5b88f"/><path d="M16 58 C18 48 25 45 32 45 C39 45 46 48 48 58 Z" fill="#9c6b17"/></svg>'
+};
+
+function stk(id, size, cls){
+  var s = size || 28;
+  var svg = STK_DEFS[id] || STK_DEFS.crown;
+  return '<span class="stk '+(cls||"")+'" style="width:'+s+'px;height:'+s+'px">'+svg+'</span>';
+}
+
 var appState = {
   nav: "huso",
   chip: "Söhbət",
-  coins: Number(sGet("huso_coins","1250")) || 1250,
+  coins: Number(sGet("huso_coins","2500")) || 2500,
   user: "King ELİK",
   odaTab: "menim",
   mySub: "takib",
   kesfetChip: "Tövsiyə",
   bakuChip: "Hamısı",
-  activeRoom: null,
+  inRoom: false,
+  micOn: false,
+  speakerOn: true,
+  roomBg: "eagle",
+  giftToast: "",
+  giftStk: "car",
+  cannonBlast: false,
+  rankTab: "katki",
+  cannon: {
+    lv: 1,
+    current: 1200,
+    target: 2000,
+    myContrib: 0,
+    explodedCount: 0,
+    top1: { name:"Xasancan...", v:"V2", pts:66900, stk:"avMan" },
+    top2: { name:"King isi", v:"V6", pts:23000, stk:"avVip" },
+    top3: { name:"Boş koltuq...", v:"", pts:0, stk:"avWoman" }
+  },
   myRoom: {
-    name: "HUSO KING & QUEEN",
+    name: "KING & QUEEN",
+    id: "6618861",
+    levelNum: 31,
+    likes: 783,
+    giftScore: 1358,
     desc: "Mənim rəsmi otağım · Xoş gəlmisiniz!",
     tag: "Sahibi: Mən",
     listeners: 0,
-    ico: "👑"
+    stk: "crown",
+    notice: "King & Queen otağına xoş gəlmisiniz! Hörmət, səmimiyyət və əyləncə məkanı. Bir-birinizə qarşı nəzakətli olun. Oyunlarda hər kəsə uğurlar!"
   },
+  inboxChats: [
+    { title:"KING & QUEEN", badge:"Oda Grubu", sub:"queenSusqun: Seni parti odasına dave...", time:"15:52", stk:"crown", unread:true },
+    { title:"KQ | YÖNƏTİM", badge:"", sub:"queenSusqun: Seni parti odasına dave...", time:"15:52", stk:"avVip", unread:false },
+    { title:"King Queen", badge:"Klan Grubu", sub:"queenSusqun: Seni parti odasına dave...", time:"15:52", stk:"crown", unread:false },
+    { title:"\"Həbsdən Qaçış\" Oyunu Bəylər.", badge:"", sub:"HD AGAM: Təcili 1", time:"01:10", stk:"avMan", unread:false },
+    { title:"\"Həbsdən Qaçış\" Oyunu Xanı...", badge:"", sub:"queen Nova: sohbet grubunu terk etti", time:"26-12-21", stk:"avWoman", unread:false },
+    { title:"queenSusqun", badge:"5", sub:"Aminnn", time:"16:34", stk:"avWoman", unread:false },
+    { title:"Xasancanali", badge:"", sub:"Mesaj alındı", time:"16:27", stk:"avMan", unread:false }
+  ],
+  seats: [
+    {num:1,user:null,muted:true,locked:false,speaking:false},{num:2,user:null,muted:true,locked:false,speaking:false},
+    {num:3,user:null,muted:true,locked:false,speaking:false},{num:4,user:null,muted:true,locked:false,speaking:false},
+    {num:5,user:null,muted:true,locked:false,speaking:false},{num:6,user:null,muted:true,locked:false,speaking:false},
+    {num:7,user:null,muted:true,locked:false,speaking:false},{num:8,user:null,muted:true,locked:false,speaking:false},
+    {num:9,user:null,muted:true,locked:false,speaking:false},{num:10,user:null,muted:true,locked:false,speaking:false},
+    {num:11,user:null,muted:true,locked:false,speaking:false},{num:12,user:null,muted:true,locked:false,speaking:false},
+    {num:13,user:"queenSusqu",stk:"avWoman",lv:13,muted:true,locked:false,speaking:true},
+    {num:14,user:null,muted:true,locked:true,speaking:false},{num:15,user:null,muted:true,locked:true,speaking:false},
+    {num:"Host",user:"King ELİK",stk:"avMan",lv:64,muted:false,locked:false,speaking:true}
+  ],
+  messages: [
+    {user:"queenSusqu",stk:"avWoman",lv:53,style:"gold",text:"adam var isi"},
+    {user:"King ELİK",stk:"avMan",lv:64,style:"green",text:"burdasan ?"}
+  ],
   friends: [
-    { name:"Murad", ico:"🧔🏻", topic:"Musiqi otağında" },
-    { name:"Tariq", ico:"🕶️", topic:"Mafiya gecəsi" },
-    { name:"Zəhra", ico:"👩🏼", topic:"Canlı yayım" },
-    { name:"Ayla", ico:"👩🏻", topic:"Söhbət" },
-    { name:"Leyla", ico:"👱🏽‍♀️", topic:"VIP masa" }
+    { name:"Murad", stk:"avMan", topic:"Musiqi otağında" },
+    { name:"Tariq", stk:"avVip", topic:"Mafiya gecəsi" },
+    { name:"Zəhra", stk:"avWoman", topic:"Canlı yayım" },
+    { name:"Ayla", stk:"avWoman", topic:"Söhbət" },
+    { name:"Leyla", stk:"avVip", topic:"VIP masa" }
   ],
   games: [
-    { id:"ono", title:"ONO", ribbon:"NO MERCY", ico:"🃏", bg:"linear-gradient(155deg,#2a1912,#12130e)" },
-    { id:"domino", title:"Domino 50", ribbon:"DOMINO", ico:"🁣", bg:"linear-gradient(155deg,#292112,#12130e)" },
-    { id:"candy", title:"Candy Boom", ribbon:"CANDY", ico:"🍬", bg:"linear-gradient(155deg,#2f1629,#12130e)" },
-    { id:"bubble", title:"Bubble Boom", ribbon:"BUBBLE", ico:"🫧", bg:"linear-gradient(155deg,#182433,#12130e)" },
-    { id:"song", title:"Şarkıyı Bul", ribbon:"MUSIC", ico:"🎧", bg:"linear-gradient(155deg,#1b2434,#12130e)" },
-    { id:"ludo", title:"Ludo", ribbon:"LUDO", ico:"🎲", bg:"linear-gradient(155deg,#2c2311,#12130e)" }
+    { id:"ono", title:"ONO", ribbon:"NO MERCY", stk:"card", bg:"linear-gradient(155deg,#2a1912,#12130e)" },
+    { id:"domino", title:"Domino 50", ribbon:"DOMINO", stk:"domino", bg:"linear-gradient(155deg,#292112,#12130e)" },
+    { id:"candy", title:"Candy Boom", ribbon:"CANDY", stk:"candy", bg:"linear-gradient(155deg,#2f1629,#12130e)" },
+    { id:"bubble", title:"Bubble Boom", ribbon:"BUBBLE", stk:"bubble", bg:"linear-gradient(155deg,#182433,#12130e)" },
+    { id:"song", title:"Şarkıyı Bul", ribbon:"MUSIC", stk:"music", bg:"linear-gradient(155deg,#1b2434,#12130e)" },
+    { id:"ludo", title:"Ludo", ribbon:"LUDO", stk:"dice", bg:"linear-gradient(155deg,#2c2311,#12130e)" }
   ],
   followed: [
-    { id:"dostluq", title:"🌸 Dostluq Dünyası 🌸", desc:"Salam, hər kəs xoş gəldi! Səmimi söhbət", tags:["Söhbət","Musiqi","Dostluq"], count:28, live:true, ico:"🌸" },
-    { id:"yonetim", title:"⚜️ HUSO YÖNƏTİM ⚜️", desc:"Xoş gəlmisiniz, hörmətlə səsli söhbət", tags:["Söhbət","Rəsmi","Dostlar"], count:42, live:true, ico:"⚜️" },
-    { id:"night", title:"✨ NIGHT BAKU ✨", desc:"Gecə söhbətləri, musiqi və xoş anlar", tags:["Musiqi","Gecə","Söhbət"], count:18, live:true, ico:"🌃" }
+    { id:"dostluq", title:"Dostluq Dünyası", desc:"Salam, hər kəs xoş gəldi! Səmimi söhbət", tags:["Söhbət","Musiqi","Dostluq"], count:28, live:true, stk:"rose" },
+    { id:"yonetim", title:"HUSO YÖNƏTİM", desc:"Xoş gəlmisiniz, hörmətlə səsli söhbət", tags:["Söhbət","Rəsmi","Dostlar"], count:42, live:true, stk:"crown" },
+    { id:"night", title:"NIGHT BAKU", desc:"Gecə söhbətləri, musiqi və xoş anlar", tags:["Musiqi","Gecə","Söhbət"], count:18, live:true, stk:"diamond" }
   ],
-  joined: [
-    { id:"stars", title:"★ HUSO STARS ☀️", desc:"Günün ən aktiv söhbət otağı", tags:["VIP","Söhbət"], count:120, live:true, ico:"🌟" }
-  ],
-  visited: [
-    { id:"ludo", title:"🎲 Ludo & Domino Axşamı", desc:"Səsli oyun otağı, komanda gəlsin", tags:["Oyun","Səsli","Dostlar"], count:180, live:false, ico:"🎲" }
-  ],
+  joined: [{ id:"stars", title:"HUSO STARS", desc:"Günün ən aktiv söhbət otağı", tags:["VIP","Söhbət"], count:120, live:true, stk:"crown" }],
+  visited: [{ id:"ludo", title:"Ludo & Domino Axşamı", desc:"Səsli oyun otağı, komanda gəlsin", tags:["Oyun","Səsli","Dostlar"], count:180, live:false, stk:"dice" }],
   popular: [
-    { id:"diamond", title:"💎 DIAMOND CLUB 💎", desc:"Canlı musiqi gecəsi və xoş söhbət", tags:["VIP","Musiqi"], count:115, live:true, ico:"💎" },
-    { id:"qarabag", title:"AZE_QARABAĞ", desc:"Vətən sevgisi, söhbət və dostluq otağı", tags:["Söhbət","Dostluq"], count:84, live:false, ico:"🏔️" }
+    { id:"diamond", title:"DIAMOND CLUB", desc:"Canlı musiqi gecəsi və xoş söhbət", tags:["VIP","Musiqi"], count:115, live:true, stk:"diamond" },
+    { id:"qarabag", title:"AZE_QARABAĞ", desc:"Vətən sevgisi, söhbət və dostluq otağı", tags:["Söhbət","Dostluq"], count:84, live:false, stk:"crown" }
   ],
   discoverRooms: [
-    { id:"azeri", title:"🔥 AZERİ POP & RETRO", desc:"Sevilən mahnılar və səmimi söhbət", host:"Nigar_A", tags:["Musiqi","Retro","Söhbət"], stat:"540 dinləyici · 6 danışan", cat:"Musiqi", ico:"🎤" },
-    { id:"cay", title:"☕ Çay Bəhanə, Söhbət Şahə", desc:"Hər kəs gəlsin, xoş gəldiniz", host:"Farid_Baku", tags:["Söhbət","Dostluq"], stat:"320 dinləyici", cat:"Söhbət", ico:"☕" },
-    { id:"ludo2", title:"🎲 Ludo & Domino Axşamı", desc:"Səsli oyun otağı, komanda gəlsin", host:"Orxan_VIP", tags:["Oyun","Səsli","Dostlar"], stat:"180 dinləyici", cat:"Oyun", ico:"🎲" },
-    { id:"gece", title:"🌙 Gecə Düşüncələri", desc:"Sakit musiqi və dərdləşmə", host:"Aysel_M", tags:["Söhbət","Musiqi","Gecə"], stat:"145 dinləyici", cat:"VIP", ico:"🌙" },
-    { id:"stars2", title:"★ HUSO STARS ☀️", desc:"Günün ən aktiv söhbət otağı", host:"Elvin_VIP", tags:["VIP","Canlı"], stat:"120 dinləyici", cat:"Yeni Otaqlar", ico:"⭐" }
+    { id:"azeri", title:"AZERİ POP & RETRO", desc:"Sevilən mahnılar və səmimi söhbət", host:"Nigar_A", tags:["Musiqi","Retro","Söhbət"], stat:"540 dinləyici · 6 danışan", cat:"Musiqi", stk:"music" },
+    { id:"cay", title:"Çay Bəhanə, Söhbət Şahə", desc:"Hər kəs gəlsin, xoş gəldiniz", host:"Farid_Baku", tags:["Söhbət","Dostluq"], stat:"320 dinləyici", cat:"Söhbət", stk:"avMan" },
+    { id:"ludo2", title:"Ludo & Domino Axşamı", desc:"Səsli oyun otağı, komanda gəlsin", host:"Orxan_VIP", tags:["Oyun","Səsli","Dostlar"], stat:"180 dinləyici", cat:"Oyun", stk:"dice" },
+    { id:"gece", title:"Gecə Düşüncələri", desc:"Sakit musiqi və dərdləşmə", host:"Aysel_M", tags:["Söhbət","Musiqi","Gecə"], stat:"145 dinləyici", cat:"VIP", stk:"avWoman" }
   ],
   bakuRooms: [
-    { id:"baku1", title:"🏙️ BAKU CITY · Gecə Söhbətləri", desc:"Bakı gəncləri yığışır, xoş gəlmisiniz!", host:"Emin_Baku", vip:true, tags:["Bakı","Söhbət","Gənclər"], stat:"412 dinləyici · 8 danışan", cat:"Gənclər", live:true },
-    { id:"baku2", title:"☕ Tarqovi Söhbətləri · Bakı", desc:"Hər axşam canlı söhbət və musiqi", host:"Leyla_Baku", vip:false, tags:["Bakı","Söhbət","Tarqovi"], stat:"295 dinləyici", cat:"Söhbət", live:true },
-    { id:"baku3", title:"🎸 Bakı Akustik & Gitara", desc:"Canlı yerli ifalar, akustik gecə", host:"Murad_Music", vip:false, tags:["Musiqi","Bakı","Canlı"], stat:"230 dinləyici", cat:"Musiqi", live:true },
-    { id:"baku4", title:"🎓 BDU & Tələbə Söhbətləri", desc:"Bakı tələbələrinin ortaq məkanı", host:"Aytən_Student", vip:false, tags:["Tələbə","Bakı","Söhbət"], stat:"165 dinləyici", cat:"Tələbələr", live:true },
-    { id:"baku5", title:"🌊 Bakı Bulvarı · Gəzinti Söhbəti", desc:"Bakıdan hər kəsə salamlar, səmimi müzakirə", host:"Ramil_012", vip:false, tags:["Bakı","Bulvar","Dostluq"], stat:"140 dinləyici", cat:"Müzakirə", live:false }
+    { id:"baku1", title:"BAKU CITY · Gecə Söhbətləri", desc:"Bakı gəncləri yığışır, xoş gəlmisiniz!", host:"Emin_Baku", vip:true, tags:["Bakı","Söhbət","Gənclər"], stat:"412 dinləyici · 8 danışan", cat:"Gənclər", live:true },
+    { id:"baku2", title:"Tarqovi Söhbətləri · Bakı", desc:"Hər axşam canlı söhbət və musiqi", host:"Leyla_Baku", vip:false, tags:["Bakı","Söhbət","Tarqovi"], stat:"295 dinləyici", cat:"Söhbət", live:true },
+    { id:"baku3", title:"Bakı Akustik & Gitara", desc:"Canlı yerli ifalar, akustik gecə", host:"Murad_Music", vip:false, tags:["Musiqi","Bakı","Canlı"], stat:"230 dinləyici", cat:"Musiqi", live:true },
+    { id:"baku4", title:"BDU & Tələbə Söhbətləri", desc:"Bakı tələbələrinin ortaq məkanı", host:"Aytən_Student", vip:false, tags:["Tələbə","Bakı","Söhbət"], stat:"165 dinləyici", cat:"Tələbələr", live:true }
   ]
 };
 
-function openSheet(html){
-  document.getElementById("sheetBox").innerHTML = html;
+function openSheet(html, cls){
+  var box = document.getElementById("sheetBox");
+  box.className = "sheet" + (cls ? " " + cls : "");
+  box.innerHTML = html;
   document.getElementById("sheetBg").classList.add("open");
 }
 function closeSheet(){document.getElementById("sheetBg").classList.remove("open");}
@@ -252,186 +475,226 @@ function addCoins(n){
   openSheet('<div class="sheet-hdr"><b>+'+n+' Jeton əlavə olundu</b><button class="ghost-btn" onclick="closeSheet()">Bağla</button></div><p style="color:var(--muted);font-size:13px">Balans: '+appState.coins.toLocaleString("az-AZ")+' jeton.</p>');
 }
 
+function applyGiftToRoomAndCannon(cost, giftName, stkId){
+  if(appState.coins < cost) return false;
+  appState.coins -= cost;
+  sSet("huso_coins", String(appState.coins));
+  appState.myRoom.giftScore += cost;
+  appState.cannon.current += cost;
+  appState.cannon.myContrib += cost;
+  appState.cannon.top1.pts += cost;
+
+  var exploded = false;
+  while(appState.cannon.current >= appState.cannon.target){
+    appState.cannon.current -= appState.cannon.target;
+    appState.cannon.explodedCount += 1;
+    appState.myRoom.levelNum += 1;
+    exploded = true;
+    if(appState.cannon.lv < 4){
+      appState.cannon.lv += 1;
+      appState.cannon.target = appState.cannon.lv === 2 ? 5000 : (appState.cannon.lv === 3 ? 12000 : 25000);
+    } else {
+      appState.cannon.lv = 1;
+      appState.cannon.target = 2000;
+    }
+  }
+
+  appState.giftStk = stkId || "car";
+  appState.giftToast = exploded
+    ? ("TOP PARTLADI! LV" + appState.cannon.lv + " · Oda Lv." + appState.myRoom.levelNum)
+    : (giftName + " → Oda Topu +" + cost);
+  appState.messages.push({
+    user:appState.user, stk:"avVip", lv:64, style:"gold",
+    text: exploded ? ("TOP PATLADI! Otaq Lv." + appState.myRoom.levelNum + " oldu!") : (giftName + " göndərildi (" + cost + " jeton)")
+  });
+  return exploded;
+}
+
+function fireCannon(cost){
+  if(appState.coins < cost){ addCoins(1000); return; }
+  var boom = applyGiftToRoomAndCannon(cost, "Top Zərbəsi", "cannon");
+  appState.cannonBlast = boom;
+  openCannonModal();
+  if(appState.inRoom) renderRoom();
+  setTimeout(function(){appState.cannonBlast=false;},700);
+}
+
+function openCannonModal(){
+  var c = appState.cannon;
+  var stkId = c.lv === 1 ? "cannon" : (c.lv === 2 ? "cannon2" : (c.lv === 3 ? "cannon3" : "cannon4"));
+  var pct = Math.min(100, Math.round((c.current / Math.max(1, c.target)) * 100));
+  var rem = Math.max(0, c.target - c.current);
+  var pool = c.lv === 1
+    ? [["car","Araç","Top1 only"],["crown","Avatar çərçivəsi","LV1"],["diamond","Madalya","Ödül"],["rose","Hediye","Ödül"],["coin","Jetonlar","Bonus"]]
+    : c.lv === 2
+    ? [["car","Araç","Top1 only"],["crown","Avatar çərçivəsi","LV2"],["diamond","Madalya","Ödül"],["rocket","Hediye","Ödül"],["coin","Jetonlar","Bonus"]]
+    : c.lv === 3
+    ? [["car","Araç","Top1 only"],["crown","Ses dalgası","LV3"],["diamond","Avatar çərçivəsi","LV3"],["coin","Jetonlar","Bonus"]]
+    : [["car","Araç","Top1 only"],["diamond","Avatar çərçivəsi","LV4"],["crown","Ses dalgası","LV4"],["coin","Jetonlar","Bonus"]];
+
+  openSheet(
+    '<div class="sheet-hdr"><button class="ghost-btn" onclick="closeSheet()">‹</button><span class="cannon-hdr-badge">Oda Topu</span><button class="ghost-btn" onclick="closeSheet()">?</button></div>'+
+    '<div style="text-align:center"><span class="cannon-lv">LV'+c.lv+'</span></div>'+
+    '<div class="cannon-stage">'+
+      '<div class="cannon-side">'+stk(stkId,68)+'</div>'+
+      '<div class="cannon-main '+(appState.cannonBlast?'blast':'')+'">'+stk(stkId,132,"stk-float")+'<div class="blast-ring"></div></div>'+
+      '<div class="cannon-side">'+stk(stkId,68)+'</div>'+
+    '</div>'+
+    '<div class="cannon-status">'+(appState.cannonBlast?'Patladı!':('Daha lazım '+rem.toLocaleString("az-AZ")))+'</div>'+
+    '<div class="cannon-bar"><i style="width:'+pct+'%"></i></div>'+
+    '<div class="cannon-meta"><span>Katkın: '+c.myContrib.toLocaleString("az-AZ")+'</span><span>1 jeton = 1 enerji · Balans: '+appState.coins.toLocaleString("az-AZ")+'</span></div>'+
+    '<button class="cannon-send-btn" onclick="fireCannon(500)">Hediye gönder (500 Jeton)<small>Topu partlat · Oda Lv.'+appState.myRoom.levelNum+'</small></button>'+
+    '<div class="rank-tabs"><button class="'+(appState.rankTab==='sans'?'active':'')+'" onclick="appState.rankTab=\'sans\';openCannonModal()">Şans sıralaması &gt;</button><button class="'+(appState.rankTab==='katki'?'active':'')+'" onclick="appState.rankTab=\'katki\';openCannonModal()">Katkı sıralaması</button></div>'+
+    '<div class="podium">'+
+      '<div class="pod-card"><div>Top2</div><div class="pod-ava">'+stk(c.top2.stk,42)+'</div><b>'+esc(c.top2.name)+'</b><div style="color:#65f09d;font-size:11px;font-weight:800">'+(c.top2.pts/1000).toFixed(1)+'k</div></div>'+
+      '<div class="pod-card top1"><div>Top1</div><div class="pod-ava">'+stk(c.top1.stk,46)+'</div><b>'+esc(c.top1.name)+'</b><div style="color:#ffe494;font-size:12px;font-weight:900">'+(c.top1.pts/1000).toFixed(1)+'k</div></div>'+
+      '<div class="pod-card"><div>Top3</div><div class="pod-ava">'+stk(c.top3.stk,42)+'</div><b>'+esc(c.top3.name)+'</b><div style="color:#9cb8e8;font-size:11px">0</div></div>'+
+    '</div>'+
+    '<div style="text-align:center;font-size:13px;font-weight:900;margin-bottom:8px">Ödül Havuzu</div>'+
+    '<div class="pool-grid">'+pool.map(function(p,i){
+      return '<div class="pool-card '+(i===0?'wide':'')+'">'+stk(p[0],34,"stk-float")+'<div><b>'+p[1]+'</b><small>'+p[2]+'</small></div></div>';
+    }).join("")+'</div>',
+    "cannon-sheet"
+  );
+}
+
+function openMessagesDrawer(){
+  openSheet(
+    '<div class="sheet-hdr"><b style="font-size:17px">Mesajlar</b><button class="ghost-btn" onclick="closeSheet()">✕</button></div>'+
+    appState.inboxChats.map(function(m){
+      return '<button class="msg-row" onclick="closeSheet();enterLiveRoom(\''+esc(m.title).replace(/'/g,"")+'\')">'+
+        '<div class="msg-row-ava">'+stk(m.stk,46)+'</div>'+
+        '<div class="msg-row-body"><div class="msg-row-top"><b>'+esc(m.title)+(m.badge?'<span class="msg-badge">'+esc(m.badge)+'</span>':'')+'</b><span class="msg-time">'+esc(m.time)+'</span></div><div class="msg-row-sub">'+esc(m.sub)+'</div></div>'+
+      '</button>';
+    }).join("")
+  );
+}
+
 function openCreateRoom(){
-  openSheet(
-    '<div class="sheet-hdr"><b>Otaq Yarat</b><button class="ghost-btn" onclick="closeSheet()">✕</button></div>'+
-    '<input class="inp" id="newRoomInp" value="'+esc(appState.myRoom.name)+'" placeholder="Otaq adını yaz...">'+
-    '<div style="display:flex;gap:8px;margin-top:12px">'+
-      '<button class="pill-btn" style="flex:1" onclick="saveAndEnterMyRoom()">Otağa Keç</button>'+
-    '</div>'
-  );
+  openSheet('<div class="sheet-hdr"><b>Otaq Yarat</b><button class="ghost-btn" onclick="closeSheet()">✕</button></div><input class="inp" id="newRoomInp" value="'+esc(appState.myRoom.name)+'"><div style="display:flex;gap:8px;margin-top:12px"><button class="pill-btn" style="flex:1" onclick="saveAndEnterMyRoom()">Otağa Keç</button></div>');
+}
+function saveAndEnterMyRoom(){var inp=document.getElementById("newRoomInp");if(inp&&inp.value.trim())appState.myRoom.name=inp.value.trim();closeSheet();enterLiveRoom(appState.myRoom.name);}
+function enterLiveRoom(name){if(name)appState.myRoom.name=name;appState.inRoom=true;document.body.classList.add("in-room");renderRoom();}
+function leaveLiveRoom(){appState.inRoom=false;document.body.classList.remove("in-room");document.getElementById("roomLayer").innerHTML="";appState.nav="oda";renderApp();}
+
+function onSeatClick(idx){
+  var s=appState.seats[idx]; if(!s)return;
+  if(s.locked){s.locked=false;renderRoom();return;}
+  if(s.user===appState.user){s.user=null;s.muted=true;s.speaking=false;}
+  else if(!s.user){appState.seats.forEach(function(it){if(it.user===appState.user){it.user=null;it.speaking=false;}});s.user=appState.user;s.stk="avVip";s.lv=64;s.muted=!appState.micOn;s.speaking=true;}
+  else{s.muted=!s.muted;}
+  renderRoom();
 }
 
-function saveAndEnterMyRoom(){
-  var inp = document.getElementById("newRoomInp");
-  if(inp && inp.value.trim()) appState.myRoom.name = inp.value.trim();
-  appState.nav = "oda";
-  appState.odaTab = "menim";
-  closeSheet();
-  renderApp();
-  enterRoom(appState.myRoom.name, "Sahib");
+function sendRoomChat(){
+  var inp=document.getElementById("roomChatInp"); if(!inp)return;
+  var txt=inp.value.trim(); if(!txt)return;
+  appState.messages.push({user:appState.user,stk:"avVip",lv:64,style:appState.messages.length%2?"gold":"green",text:txt});
+  inp.value=""; renderRoom();
+  var log=document.getElementById("chatLog"); if(log)log.scrollTop=log.scrollHeight;
 }
 
-function enterRoom(title, role){
-  appState.activeRoom = { title: title, role: role || "Dinləyici" };
-  openSheet(
-    '<div class="sheet-hdr"><b>🎙️ '+esc(title)+'</b><button class="btn-outline-gold" onclick="closeSheet()">Çıx</button></div>'+
-    '<p style="color:var(--muted);font-size:13px;margin:0 0 12px">Rol: '+esc(appState.activeRoom.role)+' · Səsli otaq aktivdir.</p>'+
-    '<div style="display:flex;gap:8px">'+
-      '<button class="btn-solid-gold" style="flex:1" onclick="closeSheet()">Mikrofon İstə</button>'+
-      '<button class="btn-outline-gold" onclick="closeSheet()">Bağla</button>'+
-    '</div>'
-  );
+function sendGift(giftName, cost, stkId){
+  if(!applyGiftToRoomAndCannon(cost, giftName, stkId)){ addCoins(1000); return; }
+  closeSheet(); renderRoom();
+  setTimeout(function(){appState.giftToast="";var t=document.getElementById("giftToast");if(t)t.classList.remove("show");},3100);
 }
 
-function openGamePreview(idx){
-  var g = appState.games[idx];
-  if(!g) return;
-  openSheet(
-    '<div class="sheet-hdr"><b>'+g.ico+' '+esc(g.title)+'</b><button class="ghost-btn" onclick="closeSheet()">✕</button></div>'+
-    '<p style="color:var(--muted);font-size:13px;margin:0 0 14px"><b>'+esc(g.title)+'</b> kartı hazırdır. Növbəti mərhələdə oyun ekranını tam qoşacağıq.</p>'+
-    '<button class="pill-btn" style="width:100%" onclick="closeSheet()">Tamam</button>'
-  );
+function openGiftSheet(){
+  var gifts=[["rose","Qızıl Stiker",50],["crown","Kral Tacı",250],["car","Hiper Avto",500],["diamond","Kristal",1000]];
+  openSheet('<div class="sheet-hdr"><b>Stiker Hədiyyə Göndər</b><button class="ghost-btn" onclick="closeSheet()">✕</button></div><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px">'+gifts.map(function(g){return '<button class="room-card" style="justify-content:center;flex-direction:column;gap:5px" onclick="sendGift(\''+g[1]+'\','+g[2]+',\''+g[0]+'\')">'+stk(g[0],48,"stk-float")+'<b>'+g[1]+'</b><small style="color:var(--gold-hi)">'+g[2]+' jeton · Top +'+g[2]+'</small></button>';}).join("")+'</div>');
 }
+
+function openRoomInfo(){
+  var r=appState.myRoom;
+  var members=[["avMan","Sahip",""],["avVip","Yönetici","mod"],["avWoman","Yönetici","mod"],["avMan","Yönetici","mod"],["avWoman","Yönetici","mod"]];
+  openSheet('<div class="info-head"><div class="info-cover">'+stk("crown",46,"stk-float")+'</div><div style="flex:1;min-width:0"><b style="font-size:17px">'+esc(r.name)+'</b><div style="display:flex;gap:8px;margin-top:6px;flex-wrap:wrap"><span class="tag-pill" style="margin:0">ID:'+esc(r.id)+'</span><span class="tag-pill" style="margin:0;color:#ff89a8" onclick="appState.myRoom.likes++;openRoomInfo()">♥ '+r.likes+' &gt;</span></div></div></div><div class="info-stats"><div class="info-stat"><b>King Queen...</b><small>Klan</small></div><div class="info-stat"><b>Lv.'+r.levelNum+'</b><small>Oda Sevi...</small></div><div class="info-stat"><b>Apartm...</b><small>Geçerli</small></div></div><div class="sheet-hdr" style="margin-bottom:4px"><b>Üyeler</b><span style="font-size:12px;color:#b4b0c2">210/500 &gt;</span></div><div class="members-row">'+members.map(function(m){return '<div class="member-item"><div class="member-ava">'+stk(m[0],44)+'</div><span class="role-tag '+m[2]+'">'+m[1]+'</span></div>';}).join("")+'</div><b style="display:block;margin-bottom:6px">Oda duyurusu</b><div class="notice-box">'+esc(r.notice)+'</div><div class="sheet-actions"><button class="btn-dark" onclick="closeSheet();openRoomSettings()">Ayar</button><button class="btn-purple" onclick="closeSheet()">Paylaş</button></div>');
+}
+
+function openRoomSettings(){
+  var items=[["gear","Ayar","openRoomInfo()"],["palette","Arka plan","cycleRoomBg()"],["lock","Kilit","toggleSeatLocks()"],["rocket","Oda Topu","closeSheet();openCannonModal()"],["brush","Sohbeti temizle","clearRoomChat()"],["rocket","Yükselt","addCoins(500)"],["crown","Tema","cycleRoomBg()"],["avVip","Oda Avatarı","closeSheet()"]];
+  openSheet('<div class="settings-grid">'+items.map(function(it){return '<button class="st-item" onclick="'+it[2]+'"><span class="st-ico">'+stk(it[0],34,"stk-tilt")+'</span><span>'+it[1]+'</span></button>';}).join("")+'</div>',"dark-settings");
+}
+function cycleRoomBg(){var o=["eagle","gold","emerald"];appState.roomBg=o[(o.indexOf(appState.roomBg)+1)%o.length];closeSheet();renderRoom();}
+function toggleSeatLocks(){var v=!(appState.seats[13].locked&&appState.seats[14].locked);appState.seats[13].locked=v;appState.seats[14].locked=v;closeSheet();renderRoom();}
+function clearRoomChat(){appState.messages=[];closeSheet();renderRoom();}
+
+function renderRoom(){
+  var r=appState.myRoom, c=appState.cannon;
+  var bgClass=appState.roomBg==="gold"?"room-bg-gold":(appState.roomBg==="emerald"?"room-bg-emerald":"room-bg-eagle");
+  var pct=Math.min(100,Math.round((c.current/Math.max(1,c.target))*100));
+  var seatsHTML=appState.seats.map(function(s,idx){
+    var inner=s.locked?stk("lock",28,"stk-pulse"):(s.user?stk(s.stk||"avVip",52):'<span style="font-size:28px;font-weight:300;color:#d6dcd8">+</span>');
+    var lbl=s.num==="Host"?"King ELİK":(s.user?s.user:String(s.num));
+    var muteBadge=s.muted&&!s.locked?'<span class="seat-mute">'+stk("mic",12)+'</span>':"";
+    return '<div class="seat '+(s.user?'occupied':'')+' '+(s.speaking&&!s.muted?'speaking':'')+'" onclick="onSeatClick('+idx+')"><div class="seat-circle">'+inner+muteBadge+'</div><span class="seat-num">'+esc(lbl)+'</span></div>';
+  }).join("");
+  var msgsHTML=appState.messages.map(function(m){return '<div class="msg-item"><div class="msg-hdr"><span class="msg-ava">'+stk(m.stk||"avMan",22)+'</span><span>'+esc(m.user)+'</span><span class="lv-tag">Lv.'+m.lv+'</span></div><div class="msg-bubble '+m.style+'">'+esc(m.text)+'</div></div>';}).join("");
+
+  document.getElementById("roomLayer").innerHTML=
+    '<section class="room-stage">'+
+      '<div class="room-bg-layer '+bgClass+'"></div>'+
+      '<header class="room-top"><div class="room-top-l"><button class="back-ico" onclick="leaveLiveRoom()">‹</button><div class="room-hdr-card" onclick="openRoomInfo()"><div class="room-hdr-ava">'+stk(r.stk,24,"stk-float")+'</div><div class="room-hdr-txt"><b>'+esc(r.name)+'</b><small>ID:'+esc(r.id)+'</small></div></div><button class="follow-crown" onclick="openCannonModal()">'+stk("cannon",24,"stk-pulse")+'</button></div><div class="room-top-r"><div class="mini-stack"><span>1</span><span>2</span><span>3</span></div><button class="icon-btn" onclick="openRoomSettings()">•••</button></div></header>'+
+      '<div class="room-badges"><div class="badge-pills"><span class="bpill">3 King Q</span><span class="bpill">Lv.'+r.levelNum+'</span></div><div class="room-degree" onclick="openCannonModal()">'+stk("rose",16,"stk-tilt")+' Odası hediye '+r.giftScore+'</div></div>'+
+      '<div class="gift-toast '+(appState.giftToast?'show':'')+'" id="giftToast"><span>'+esc(appState.giftToast)+'</span>'+stk(appState.giftStk,30,"stk-float")+'</div>'+
+      '<div class="seats-grid">'+seatsHTML+'</div>'+
+      '<div class="room-mid"><div class="room-filter-row"><span class="all-chip">ALL ⌄</span><span class="online-pill">0</span></div><div class="room-body-split"><div class="chat-log" id="chatLog">'+msgsHTML+'</div><div class="side-widgets"><div class="sw-card" onclick="openCannonModal()">'+stk("cannon",28,"stk-float")+'<div class="sw-bar"><i style="width:'+pct+'%"></i></div>LV'+c.lv+' · '+pct+'%</div><div class="sw-card" style="background:linear-gradient(160deg,#5b2887,#2a1647)">'+stk("diamond",24,"stk-pulse")+'<b>Etkinlik</b></div><div class="sw-card" style="background:linear-gradient(160deg,#6e4c10,#2b1c06);color:#ffe494">'+stk("crown",24,"stk-float")+'<b>Noble</b></div></div></div></div>'+
+      '<footer class="room-bar"><button class="room-ico-btn" onclick="appState.speakerOn=!appState.speakerOn;renderRoom()">'+stk("speaker",22)+'</button><button class="room-ico-btn '+(appState.micOn?'mic-on':'')+'" onclick="appState.micOn=!appState.micOn;renderRoom()">'+stk("mic",22,"stk-pulse")+'</button><button class="room-ico-btn" onclick="sendRoomChat()">'+stk("avVip",22)+'</button><input class="room-inp" id="roomChatInp" placeholder="Bir şey sö..." onkeydown="if(event.key===\'Enter\')sendRoomChat()"><button class="room-ico-btn" onclick="openRoomSettings()">'+stk("gear",20)+'</button><button class="gift-btn" onclick="openGiftSheet()">'+stk("rose",26,"stk-float")+'</button><button class="room-ico-btn badge-dot" onclick="openMessagesDrawer()">'+stk("diamond",20)+'</button></footer>'+
+    '</section>';
+}
+
+function openGamePreview(idx){var g=appState.games[idx];if(!g)return;openSheet('<div class="sheet-hdr"><div style="display:flex;align-items:center;gap:8px">'+stk(g.stk,32,"stk-float")+'<b>'+esc(g.title)+'</b></div><button class="ghost-btn" onclick="closeSheet()">✕</button></div><p style="color:var(--muted);font-size:13px;margin:0 0 14px"><b>'+esc(g.title)+'</b> kartı hazırdır.</p><button class="pill-btn" style="width:100%" onclick="closeSheet()">Tamam</button>');}
 
 function renderHuso(){
-  var chips = ["Söhbət","Oyun","Canlı","VIP","Musiqi"];
-  var friendsHTML = appState.friends.map(function(f){
-    return '<div class="friend" onclick="openSheet(\'<div class=sheet-hdr><b>'+f.ico+' '+esc(f.name)+'</b><button class=ghost-btn onclick=closeSheet()>✕</button></div><p style=color:var(--muted);font-size:13px>'+esc(f.topic)+'</p>\')"><div class="friend-ring"><div>'+f.ico+'</div></div><div class="friend-wave"><i></i><i></i><i></i></div></div>';
-  }).join("");
-
-  var chipsHTML = chips.map(function(c){
-    return '<button class="chip '+(appState.chip===c?'active':'')+'" onclick="appState.chip=\''+c+'\';renderApp()">'+c+'</button>';
-  }).join("");
-
-  var gamesHTML = appState.games.map(function(g,idx){
-    return '<div class="g-tile" onclick="openGamePreview('+idx+')"><div class="g-art" style="background:'+g.bg+'"><div class="big">'+g.ico+'</div><div class="ribbon">'+g.ribbon+'</div></div><strong>'+esc(g.title)+'</strong></div>';
-  }).join("");
-
-  return (
-    '<header class="topbar">'+
-      '<div class="top-left">'+
-        '<div class="ava-wrap" onclick="appState.nav=\'men\';renderApp()"><div class="ava-ring"><div class="ava-inner">👑</div></div><span class="vip-tag">VIP</span></div>'+
-        '<div class="brand-logo"><span class="brand-flame">🔥</span>Huso</div>'+
-      '</div>'+
-      '<div class="top-right">'+
-        '<button class="coin-pill" onclick="addCoins(250)"><span class="coin-dot">₺</span><span>'+appState.coins.toLocaleString("az-AZ")+'</span><span class="coin-plus">+</span></button>'+
-        '<button class="icon-btn" onclick="openSheet(\'<div class=sheet-hdr><b>Axtarış</b><button class=ghost-btn onclick=closeSheet()>✕</button></div><input class=inp placeholder=Otaq,_oyun_və_ya_dost_axtar...>\')">🔍</button>'+
-        '<button class="icon-btn" onclick="openSheet(\'<div class=sheet-hdr><b>Bildirişlər</b><button class=ghost-btn onclick=closeSheet()>✕</button></div><p style=color:var(--muted);font-size:13px>Yeni bildiriş yoxdur.</p>\')">🔔</button>'+
-      '</div>'+
-    '</header>'+
-    '<section class="hero-grid">'+
-      '<button class="live-card" onclick="appState.nav=\'oda\';renderApp()">'+
-        '<div><div class="live-top"><span class="live-badge">● CANLI</span>'+waveHTML()+'<span class="mini-avs"><span>🧔🏻</span><span>👩🏼</span><span>👑</span></span></div><h3>Canlı Səs Otaqları</h3><p>Söhbət, Musiqi &amp; Mafiya · 1.4k canlı</p></div>'+
-        '<span class="live-cta">Otaqlara Bax &gt;</span>'+
-      '</button>'+
-      '<div class="right-stack">'+
-        '<button class="create-btn" onclick="openCreateRoom()"><span class="create-left">🎙️ <span>Otaq Yarat</span></span><span style="font-size:22px">+</span></button>'+
-        '<button class="quick-btn" onclick="appState.nav=\'oda\';appState.odaTab=\'kesfet\';renderApp()"><span class="bolt">⚡</span><span><strong>Sürətli Giriş</strong><small>Təsadüfi otağa qoşul</small></span></button>'+
-      '</div>'+
-    '</section>'+
-    '<div class="sec-hdr"><h2>Arkadaşlar</h2><span>&gt;</span></div>'+
-    '<div class="friends-row">'+friendsHTML+'</div>'+
-    '<div class="chips">'+chipsHTML+'</div>'+
-    '<div class="sec-hdr"><h2>Oyunlar &amp; Otaqlar</h2><span style="font-size:13px;color:var(--muted)">Hamısı &gt;</span></div>'+
-    '<div class="games-grid">'+gamesHTML+'</div>'
-  );
+  var chips=["Söhbət","Oyun","Canlı","VIP","Musiqi"];
+  var friendsHTML=appState.friends.map(function(f){return '<div class="friend" onclick="openSheet(\'<div class=sheet-hdr><b>'+esc(f.name)+'</b><button class=ghost-btn onclick=closeSheet()>✕</button></div><p style=color:var(--muted);font-size:13px>'+esc(f.topic)+'</p>\')"><div class="friend-ring"><div>'+stk(f.stk,50)+'</div></div><div class="friend-wave"><i></i><i></i><i></i></div></div>';}).join("");
+  var chipsHTML=chips.map(function(c){return '<button class="chip '+(appState.chip===c?'active':'')+'" onclick="appState.chip=\''+c+'\';renderApp()">'+c+'</button>';}).join("");
+  var gamesHTML=appState.games.map(function(g,idx){return '<div class="g-tile" onclick="openGamePreview('+idx+')"><div class="g-art" style="background:'+g.bg+'">'+stk(g.stk,54,"stk-float")+'<div class="ribbon">'+g.ribbon+'</div></div><strong>'+esc(g.title)+'</strong></div>';}).join("");
+  return '<header class="topbar"><div class="top-left"><div class="ava-wrap" onclick="appState.nav=\'men\';renderApp()"><div class="ava-ring"><div class="ava-inner">'+stk("avVip",40,"stk-pulse")+'</div></div><span class="vip-tag">VIP</span></div><div class="brand-logo">'+stk("flame",26,"stk-float")+'Huso</div></div><div class="top-right"><button class="coin-pill" onclick="addCoins(500)">'+stk("coin",20)+'<span>'+appState.coins.toLocaleString("az-AZ")+'</span><span class="coin-plus">+</span></button><button class="icon-btn" onclick="openCannonModal()">'+stk("cannon",22)+'</button><button class="icon-btn" onclick="openMessagesDrawer()">'+stk("diamond",18)+'</button></div></header>'+
+    '<section class="hero-grid"><button class="live-card" onclick="appState.nav=\'oda\';renderApp()"><div><div class="live-top"><span class="live-badge">CANLI</span>'+waveHTML()+'<span class="mini-avs"><span>'+stk("avMan",20)+'</span><span>'+stk("avWoman",20)+'</span><span>'+stk("avVip",20)+'</span></span></div><h3>Canlı Səs Otaqları</h3><p>Söhbət, Musiqi &amp; Mafiya · 1.4k canlı</p></div><span class="live-cta">Otaqlara Bax &gt;</span></button><div class="right-stack"><button class="create-btn" onclick="openCreateRoom()"><span class="create-left">'+stk("mic",26,"stk-tilt")+'<span>Otaq Yarat</span></span><span style="font-size:22px">+</span></button><button class="quick-btn" onclick="enterLiveRoom(appState.myRoom.name)">'+stk("rocket",28,"stk-float")+'<span><strong>Sürətli Giriş</strong><small>Səsli otağa daxil ol</small></span></button></div></section>'+
+    '<div class="sec-hdr"><h2>Arkadaşlar</h2><span>&gt;</span></div><div class="friends-row">'+friendsHTML+'</div><div class="chips">'+chipsHTML+'</div><div class="sec-hdr"><h2>Oyunlar &amp; Otaqlar</h2><span style="font-size:13px;color:var(--muted)">Hamısı &gt;</span></div><div class="games-grid">'+gamesHTML+'</div>';
 }
 
 function renderRoomRow(r, btnLabel, roundAva){
-  var safeTitle = esc(r.title).replace(/'/g,"");
-  return (
-    '<div class="room-card">'+
-      '<div class="room-ava'+(roundAva?' round':'')+'">'+(r.ico||'🎙️')+'</div>'+
-      '<div class="room-body"><div class="room-title">'+esc(r.title)+'</div><div class="room-desc">'+esc(r.desc)+'</div><div class="room-tags">'+r.tags.map(function(t){return '<span>'+esc(t)+'</span>';}).join("")+'</div></div>'+
-      '<div class="room-side"><div class="room-stat">'+(r.live?waveHTML()+' ':'')+'🎧 '+esc(r.count||'')+'</div><button class="join-btn" onclick="enterRoom(\''+safeTitle+'\',\'İştirakçı\')">'+esc(btnLabel)+'</button></div>'+
-    '</div>'
-  );
+  var safeTitle=esc(r.title).replace(/'/g,"");
+  return '<div class="room-card"><div class="room-ava'+(roundAva?' round':'')+'">'+stk(r.stk||"crown",34,"stk-float")+'</div><div class="room-body"><div class="room-title">'+esc(r.title)+'</div><div class="room-desc">'+esc(r.desc)+'</div><div class="room-tags">'+r.tags.map(function(t){return '<span>'+esc(t)+'</span>';}).join("")+'</div></div><div class="room-side"><div class="room-stat">'+(r.live?waveHTML()+' ':'')+esc(r.count||'')+'</div><button class="join-btn" onclick="enterLiveRoom(\''+safeTitle+'\')">'+esc(btnLabel)+'</button></div></div>';
 }
 
 function renderOda(){
-  var topHtml =
-    '<div class="sub-top">'+
-      '<div class="sub-tabs">'+
-        '<button class="sub-tab '+(appState.odaTab==="menim"?"active":"")+'" onclick="appState.odaTab=\'menim\';renderApp()">Mənim</button>'+
-        '<button class="sub-tab '+(appState.odaTab==="kesfet"?"active":"")+'" onclick="appState.odaTab=\'kesfet\';renderApp()">Kəşf et</button>'+
-        '<button class="sub-tab '+(appState.odaTab==="baki"?"active":"")+'" onclick="appState.odaTab=\'baki\';renderApp()">Bakı ▾</button>'+
-      '</div>'+
-      '<div class="sub-actions">'+
-        '<button onclick="openSheet(\'<div class=sheet-hdr><b>Axtarış</b><button class=btn-outline-gold onclick=closeSheet()>✕</button></div><input class=inp placeholder=Otaq_adı_axtar...>\')">🔍</button>'+
-        '<button onclick="appState.odaTab=\'kesfet\';renderApp()">🎚️</button>'+
-      '</div>'+
-    '</div>';
-
-  if(appState.odaTab === "menim"){
-    var subList = appState.mySub==="takib" ? appState.followed : (appState.mySub==="qosuldugum" ? appState.joined : appState.visited);
-    var safeMy = esc(appState.myRoom.name).replace(/'/g,"");
-    return topHtml +
-      '<div class="sec-title"><span>Öz Otağım</span><span class="sec-icons">👑 ⚙️</span></div>'+
-      '<div class="my-room-box">'+
-        '<div class="my-room-top"><div class="room-thumb">👑</div><div class="my-room-meta"><div class="my-room-head"><b>'+esc(appState.myRoom.name)+'</b><span class="listeners">🎧 '+appState.myRoom.listeners+'</span></div><div class="my-room-sub">'+esc(appState.myRoom.desc)+'</div><span class="tag-pill">'+esc(appState.myRoom.tag)+'</span></div></div>'+
-        '<div class="my-room-foot"><button class="btn-outline-gold" onclick="enterRoom(\''+safeMy+'\',\'Sahib\')">Otağı Aç →</button><div style="display:flex;align-items:center;gap:8px">'+waveHTML()+'<button class="btn-solid-gold" onclick="enterRoom(\''+safeMy+'\',\'Sahib\')">Otağa Daxil Ol</button></div></div>'+
-      '</div>'+
-      '<div class="sec-title"><span>Takib Edilən Otaqlar</span></div>'+
-      '<div class="chips">'+
-        '<button class="chip '+(appState.mySub==="takib"?"active":"")+'" onclick="appState.mySub=\'takib\';renderApp()">Takib edilən</button>'+
-        '<button class="chip '+(appState.mySub==="qosuldugum"?"active":"")+'" onclick="appState.mySub=\'qosuldugum\';renderApp()">Qoşulduğum</button>'+
-        '<button class="chip '+(appState.mySub==="ziyaret"?"active":"")+'" onclick="appState.mySub=\'ziyaret\';renderApp()">Ziyarət edilən</button>'+
-      '</div>'+
-      '<div class="room-list">'+subList.map(function(r){return renderRoomRow(r,"Qoşul",false);}).join("")+'</div>'+
-      '<div class="sec-title"><span>Kəşf Et · Populyar Otaqlar</span></div>'+
-      '<div class="room-list">'+appState.popular.map(function(r){return renderRoomRow(r,"Qoşul",false);}).join("")+'</div>';
+  var topHtml='<div class="sub-top"><div class="sub-tabs"><button class="sub-tab '+(appState.odaTab==="menim"?"active":"")+'" onclick="appState.odaTab=\'menim\';renderApp()">Mənim</button><button class="sub-tab '+(appState.odaTab==="kesfet"?"active":"")+'" onclick="appState.odaTab=\'kesfet\';renderApp()">Kəşf et</button><button class="sub-tab '+(appState.odaTab==="baki"?"active":"")+'" onclick="appState.odaTab=\'baki\';renderApp()">Bakı ▾</button></div><div class="sub-actions"><button onclick="openCannonModal()">'+stk("cannon",24)+'</button><button onclick="openRoomSettings()">'+stk("palette",20)+'</button></div></div>';
+  if(appState.odaTab==="menim"){
+    var subList=appState.mySub==="takib"?appState.followed:(appState.mySub==="qosuldugum"?appState.joined:appState.visited);
+    var safeMy=esc(appState.myRoom.name).replace(/'/g,"");
+    return topHtml+'<div class="sec-title"><span>Öz Otağım (Lv.'+appState.myRoom.levelNum+')</span><span class="sec-icons"><button onclick="openCannonModal()">'+stk("cannon",24,"stk-pulse")+'</button><button onclick="openRoomSettings()">'+stk("gear",22)+'</button></span></div>'+
+      '<div class="my-room-box"><div class="my-room-top"><div class="room-thumb">'+stk("crown",48,"stk-float")+'</div><div class="my-room-meta"><div class="my-room-head"><b>'+esc(appState.myRoom.name)+'</b><span class="listeners">'+stk("speaker",14)+' '+appState.myRoom.listeners+'</span></div><div class="my-room-sub">'+esc(appState.myRoom.desc)+'</div><span class="tag-pill">'+esc(appState.myRoom.tag)+' · Top LV'+appState.cannon.lv+'</span></div></div><div class="my-room-foot"><button class="btn-outline-gold" onclick="openCannonModal()">Oda Topu →</button><div style="display:flex;align-items:center;gap:8px">'+waveHTML()+'<button class="btn-solid-gold" onclick="enterLiveRoom(\''+safeMy+'\')">Otağa Daxil Ol</button></div></div></div>'+
+      '<div class="sec-title"><span>Takib Edilən Otaqlar</span></div><div class="chips"><button class="chip '+(appState.mySub==="takib"?"active":"")+'" onclick="appState.mySub=\'takib\';renderApp()">Takib edilən</button><button class="chip '+(appState.mySub==="qosuldugum"?"active":"")+'" onclick="appState.mySub=\'qosuldugum\';renderApp()">Qoşulduğum</button><button class="chip '+(appState.mySub==="ziyaret"?"active":"")+'" onclick="appState.mySub=\'ziyaret\';renderApp()">Ziyarət edilən</button></div><div class="room-list">'+subList.map(function(r){return renderRoomRow(r,"Qoşul",false);}).join("")+'</div>';
   }
-
-  if(appState.odaTab === "kesfet"){
-    var kChips = ["Tövsiyə","Yeni Otaqlar","Musiqi","Söhbət","Oyun","VIP"];
-    var filtered = appState.discoverRooms.filter(function(r){return appState.kesfetChip==="Tövsiyə"||r.cat===appState.kesfetChip||r.tags.indexOf(appState.kesfetChip)!==-1;});
-    return topHtml +
-      '<div class="sec-title"><span>Kəşf et</span></div>'+
-      '<div class="trend-banner">'+
-        '<div class="trend-top"><div><h3>Həftənin Trend Otağı</h3><p>🎵 Canlı Akustik &amp; Gitar Gecəsi</p></div><button class="btn-solid-gold" onclick="enterRoom(\'Həftənin Trend Otağı\',\'Dinləyici\')">Qoşul</button></div>'+
-        '<div class="trend-avs"><span>👑</span><span>👩🏻</span><span>🧔🏻</span><span>👩🏼</span><span>🧑🏽</span>'+waveHTML()+'</div>'+
-        '<div class="trend-foot">🎧 1.5k dinləyici · <span class="live-dot">CANLI</span></div>'+
-      '</div>'+
-      '<div class="chips">'+kChips.map(function(c){return '<button class="chip '+(appState.kesfetChip===c?"active":"")+'" onclick="appState.kesfetChip=\''+c+'\';renderApp()">'+c+'</button>';}).join("")+'</div>'+
-      '<div class="sec-title"><span>Canlı Kəşf et</span></div>'+
-      '<div class="room-list">'+filtered.map(function(r){
-        var st = esc(r.title).replace(/'/g,"");
-        return '<div class="room-card"><div style="text-align:center;flex:0 0 60px"><div class="room-ava round" style="margin:0 auto">'+r.ico+'</div><div style="font-size:10px;color:#cfd6d2;margin-top:4px">'+esc(r.host)+'</div></div><div class="room-body"><div class="room-title">'+esc(r.title)+'</div><div class="room-desc">'+esc(r.desc)+'</div><div class="room-tags">'+r.tags.map(function(t){return '<span>'+esc(t)+'</span>';}).join("")+'</div></div><div class="room-side"><div class="room-stat">🎧 '+esc(r.stat)+'</div><button class="join-btn" onclick="enterRoom(\''+st+'\',\'Dinləyici\')">Qatıl</button></div></div>';
-      }).join("")+'</div>';
+  if(appState.odaTab==="kesfet"){
+    var kChips=["Tövsiyə","Yeni Otaqlar","Musiqi","Söhbət","Oyun","VIP"];
+    var filtered=appState.discoverRooms.filter(function(r){return appState.kesfetChip==="Tövsiyə"||r.cat===appState.kesfetChip||r.tags.indexOf(appState.kesfetChip)!==-1;});
+    return topHtml+'<div class="sec-title"><span>Kəşf et</span></div><div class="trend-banner"><div class="trend-top"><div><h3>Həftənin Trend Otağı</h3><p>Canlı Akustik &amp; Gitar Gecəsi</p></div><button class="btn-solid-gold" onclick="enterLiveRoom(\'Həftənin Trend Otağı\')">Qoşul</button></div><div class="trend-avs"><span>'+stk("crown",26)+'</span><span>'+stk("avWoman",26)+'</span><span>'+stk("avMan",26)+'</span><span>'+stk("avVip",26)+'</span>'+waveHTML()+'</div><div class="trend-foot">1.5k dinləyici · <span class="live-dot">CANLI</span></div></div><div class="chips">'+kChips.map(function(c){return '<button class="chip '+(appState.kesfetChip===c?"active":"")+'" onclick="appState.kesfetChip=\''+c+'\';renderApp()">'+c+'</button>';}).join("")+'</div><div class="room-list">'+filtered.map(function(r){return renderRoomRow(r,"Qatıl",true);}).join("")+'</div>';
   }
-
-  var bChips = ["Hamısı","Söhbət","Gənclər","Tələbələr","Musiqi","Müzakirə"];
-  var bFiltered = appState.bakuRooms.filter(function(r){return appState.bakuChip==="Hamısı"||r.cat===appState.bakuChip;});
-  return topHtml +
-    '<div class="sec-title"><span>Bakı</span></div>'+
-    '<div class="baku-banner"><h3>Bakıda Canlı Səsli Otaqlar</h3><p>Bakı vaxtı ilə · 186 aktiv otaq</p><span class="baku-pin">📍 Bakı · Yerli</span></div>'+
-    '<div class="chips">'+bChips.map(function(c){return '<button class="chip '+(appState.bakuChip===c?"active":"")+'" onclick="appState.bakuChip=\''+c+'\';renderApp()">'+c+'</button>';}).join("")+'</div>'+
-    '<div class="room-list">'+bFiltered.map(function(r){
-      var st = esc(r.title).replace(/'/g,"");
-      return '<div class="room-card"><div class="room-body"><div class="room-title">'+esc(r.title)+'</div><div class="room-desc">'+esc(r.desc)+'</div><div class="room-tags">'+r.tags.map(function(t){return '<span>'+esc(t)+'</span>';}).join("")+'</div><div style="font-size:11px;color:#cfd6d2;margin-top:7px">🎧 '+esc(r.stat)+'</div></div><div class="room-side"><div style="font-size:11px;color:#ffe494;font-weight:700">'+esc(r.host)+(r.vip?' <span style="background:#dfb24b;color:#151107;padding:1px 4px;border-radius:4px;font-size:9px;font-weight:900">VIP</span>':'')+'</div><div style="display:flex;align-items:center;gap:6px">'+(r.live?waveHTML():'')+'<button class="join-btn" onclick="enterRoom(\''+st+'\',\'Dinləyici\')">Qoşul</button></div></div></div>';
-    }).join("")+'</div>';
+  var bChips=["Hamısı","Söhbət","Gənclər","Tələbələr","Musiqi"];
+  var bFiltered=appState.bakuRooms.filter(function(r){return appState.bakuChip==="Hamısı"||r.cat===appState.bakuChip;});
+  return topHtml+'<div class="sec-title"><span>Bakı</span></div><div class="baku-banner"><h3>Bakıda Canlı Səsli Otaqlar</h3><p>Bakı vaxtı ilə · 186 aktiv otaq</p><span class="baku-pin">Bakı · Yerli</span></div><div class="chips">'+bChips.map(function(c){return '<button class="chip '+(appState.bakuChip===c?"active":"")+'" onclick="appState.bakuChip=\''+c+'\';renderApp()">'+c+'</button>';}).join("")+'</div><div class="room-list">'+bFiltered.map(function(r){var st=esc(r.title).replace(/'/g,"");return '<div class="room-card"><div class="room-body"><div class="room-title">'+esc(r.title)+'</div><div class="room-desc">'+esc(r.desc)+'</div><div class="room-tags">'+r.tags.map(function(t){return '<span>'+esc(t)+'</span>';}).join("")+'</div><div style="font-size:11px;color:#cfd6d2;margin-top:7px">'+esc(r.stat)+'</div></div><div class="room-side"><div style="font-size:11px;color:#ffe494;font-weight:700">'+esc(r.host)+'</div><button class="join-btn" onclick="enterLiveRoom(\''+st+'\')">Qoşul</button></div></div>';}).join("")+'</div>';
 }
 
 function renderNav(){
-  var items = [["huso","🎮","Huso"],["oda","🎛️","Oda"],["anlar","🧭","Anlar"],["mesajlar","💬","Mesajlar"],["men","👤","Mən"]];
+  var items=[["huso","dice","Huso"],["oda","cannon","Oda"],["anlar","diamond","Anlar"],["mesajlar","rose","Mesajlar"],["men","avVip","Mən"]];
   return '<nav class="nav">'+items.map(function(it){
-    return '<button class="'+(appState.nav===it[0]?"active":"")+'" onclick="appState.nav=\''+it[0]+'\';renderApp()"><span class="ico">'+it[1]+'</span><span>'+it[2]+'</span></button>';
+    var act=appState.nav===it[0]?"active":"";
+    var fn=it[0]==="mesajlar"?"openMessagesDrawer()":"appState.nav='"+it[0]+"';renderApp()";
+    return '<button class="'+act+'" onclick="'+fn+'">'+stk(it[1],22,act?"stk-pulse":"")+'<span>'+it[2]+'</span></button>';
   }).join("")+'</nav>';
 }
 
 function renderApp(){
-  var app = document.getElementById("app");
-  if(!app) return;
-  if(appState.nav === "huso") app.innerHTML = renderHuso() + renderNav();
-  else if(appState.nav === "oda") app.innerHTML = renderOda() + renderNav();
-  else {
-    var names = { anlar:"Anlar", mesajlar:"Mesajlar", men:"Mən" };
-    var label = names[appState.nav] || "Huso";
-    app.innerHTML =
-      '<div class="sub-top"><div class="sub-tabs"><span class="sub-tab active">'+label+'</span></div><button class="btn-outline-gold" onclick="appState.nav=\'huso\';renderApp()">Huso</button></div>'+
-      '<div class="my-room-box" style="margin-top:14px"><b>'+label+' bölməsi</b><p class="my-room-sub">Bu hissəni növbəti birləşdirmədə tam əlavə edəcəyik.</p></div>'+
-      renderNav();
+  var app=document.getElementById("app"); if(!app)return;
+  if(appState.nav==="huso")app.innerHTML=renderHuso()+renderNav();
+  else if(appState.nav==="oda")app.innerHTML=renderOda()+renderNav();
+  else{
+    var names={anlar:"Anlar",men:"Mən"}; var label=names[appState.nav]||"Huso";
+    app.innerHTML='<div class="sub-top"><div class="sub-tabs"><span class="sub-tab active">'+label+'</span></div><button class="btn-outline-gold" onclick="appState.nav=\'huso\';renderApp()">Huso</button></div><div class="my-room-box" style="margin-top:14px"><b>'+label+' · Oda Lv.'+appState.myRoom.levelNum+'</b><p class="my-room-sub">Jeton balansı: '+appState.coins.toLocaleString("az-AZ")+' · Top LV'+appState.cannon.lv+'</p></div>'+renderNav();
   }
 }
 
